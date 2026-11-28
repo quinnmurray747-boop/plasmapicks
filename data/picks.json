@@ -884,6 +884,133 @@
   "label": "Saturday, Nov. 28",
   "picks": [
    {
+    "n": "Franz Wagner",
+    "t": "ORL",
+    "st": "pra",
+    "side": "OVER",
+    "line": 40.5,
+    "mult": 1.917,
+    "p": 0.5903,
+    "edge": 6.87,
+    "proj": 46.73,
+    "h": "34.3 (7)",
+    "repick": "Replaced after injury news"
+   },
+   {
+    "n": "Moussa Diabaté",
+    "t": "CHA",
+    "st": "pts",
+    "side": "OVER",
+    "line": 9.5,
+    "mult": 1.926,
+    "p": 0.6423,
+    "edge": 12.31,
+    "proj": 13.46,
+    "h": "11.9 (9)"
+   },
+   {
+    "n": "Michael Porter Jr.",
+    "t": "BKN",
+    "st": "pts",
+    "side": "UNDER",
+    "line": 18.5,
+    "mult": 1.935,
+    "p": 0.6308,
+    "edge": 11.4,
+    "proj": 16.15,
+    "h": "20.0 (6)"
+   },
+   {
+    "n": "Shai Gilgeous-Alexander",
+    "t": "OKC",
+    "st": "pts",
+    "side": "OVER",
+    "line": 31.5,
+    "mult": 1.926,
+    "p": 0.6008,
+    "edge": 8.16,
+    "proj": 37.93,
+    "h": "31.5 (4)"
+   },
+   {
+    "n": "Brandon Miller",
+    "t": "CHA",
+    "st": "pts",
+    "side": "OVER",
+    "line": 21.5,
+    "mult": 1.877,
+    "p": 0.6141,
+    "edge": 8.14,
+    "proj": 27.19,
+    "h": "21.4 (5)"
+   },
+   {
+    "n": "Jabari Smith Jr.",
+    "t": "HOU",
+    "st": "pr",
+    "side": "OVER",
+    "line": 20.5,
+    "mult": 1.935,
+    "p": 0.5952,
+    "edge": 7.84,
+    "proj": 22.73,
+    "h": "22.5 (4)"
+   },
+   {
+    "n": "Josh Giddey",
+    "t": "CHI",
+    "st": "ra",
+    "side": "OVER",
+    "line": 15.5,
+    "mult": 1.862,
+    "p": 0.602,
+    "edge": 6.5,
+    "proj": 18.91,
+    "h": "13.3 (7)"
+   },
+   {
+    "n": "Ajay Mitchell",
+    "t": "OKC",
+    "st": "pra",
+    "side": "UNDER",
+    "line": 25.5,
+    "mult": 1.926,
+    "p": 0.5799,
+    "edge": 6.07,
+    "proj": 22.91,
+    "h": "16.0 (2)"
+   }
+  ],
+  "locked": true,
+  "first_tip": "2026-11-28T22:00:00.000+00:00",
+  "lock_at": "2026-11-28T05:00:00+00:00",
+  "repicks": [
+   {
+    "at": "2026-11-28T00:36-06:00",
+    "dropped": [
+     "Jalen Smith",
+     "Josh Giddey",
+     "Matas Buzelis"
+    ]
+   },
+   {
+    "at": "2026-11-28T12:09-06:00",
+    "dropped": [
+     "Alperen Şengün",
+     "Jabari Smith Jr."
+    ]
+   },
+   {
+    "at": "2026-11-28T15:27-06:00",
+    "dropped": [
+     "Anthony Davis",
+     "Jalen Suggs",
+     "Tristan Da Silva"
+    ]
+   }
+  ],
+  "overnight": [
+   {
     "n": "Brandon Miller",
     "t": "CHA",
     "st": "pts",
@@ -1014,33 +1141,7 @@
     "repick": "Replaced after injury news"
    }
   ],
-  "locked": true,
-  "first_tip": "2026-11-28T22:00:00.000+00:00",
-  "lock_at": "2026-11-28T05:00:00+00:00",
-  "repicks": [
-   {
-    "at": "2026-11-28T00:36-06:00",
-    "dropped": [
-     "Jalen Smith",
-     "Josh Giddey",
-     "Matas Buzelis"
-    ]
-   },
-   {
-    "at": "2026-11-28T12:09-06:00",
-    "dropped": [
-     "Alperen Şengün",
-     "Jabari Smith Jr."
-    ]
-   },
-   {
-    "at": "2026-11-28T15:27-06:00",
-    "dropped": [
-     "Anthony Davis",
-     "Jalen Suggs",
-     "Tristan Da Silva"
-    ]
-   }
-  ]
+  "final": true,
+  "final_at": "2026-11-28T16:07-06:00"
  }
 }
