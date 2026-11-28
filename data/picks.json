@@ -884,42 +884,6 @@
   "label": "Saturday, Nov. 28",
   "picks": [
    {
-    "n": "Tristan Da Silva",
-    "t": "ORL",
-    "st": "pts",
-    "side": "OVER",
-    "line": 11.5,
-    "mult": 1.901,
-    "p": 0.6317,
-    "edge": 10.56,
-    "proj": 15.64,
-    "h": "11.1 (9)"
-   },
-   {
-    "n": "Jalen Suggs",
-    "t": "ORL",
-    "st": "pr",
-    "side": "UNDER",
-    "line": 15.5,
-    "mult": 1.971,
-    "p": 0.6101,
-    "edge": 10.27,
-    "proj": 14.14,
-    "h": "14.8 (5)"
-   },
-   {
-    "n": "Anthony Davis",
-    "t": "WAS",
-    "st": "pa",
-    "side": "OVER",
-    "line": 25.5,
-    "mult": 1.952,
-    "p": 0.5852,
-    "edge": 7.29,
-    "proj": 30.25,
-    "h": "27.3 (4)"
-   },
-   {
     "n": "Brandon Miller",
     "t": "CHA",
     "st": "pts",
@@ -1009,6 +973,45 @@
     "proj": 39.33,
     "h": "31.5 (4)",
     "repick": "Replaced after injury news"
+   },
+   {
+    "n": "Ajay Mitchell",
+    "t": "OKC",
+    "st": "pra",
+    "side": "UNDER",
+    "line": 25.5,
+    "mult": 1.926,
+    "p": 0.62,
+    "edge": 10.08,
+    "proj": 22.91,
+    "h": "16.0 (2)",
+    "repick": "Replaced after injury news"
+   },
+   {
+    "n": "Myles Turner",
+    "t": "MIL",
+    "st": "reb",
+    "side": "OVER",
+    "line": 6.5,
+    "mult": 2.07,
+    "p": 0.5566,
+    "edge": 7.35,
+    "proj": 8.1,
+    "h": "8.0 (2)",
+    "repick": "Replaced after injury news"
+   },
+   {
+    "n": "Franz Wagner",
+    "t": "ORL",
+    "st": "pra",
+    "side": "OVER",
+    "line": 40.5,
+    "mult": 1.917,
+    "p": 0.5903,
+    "edge": 6.87,
+    "proj": 46.73,
+    "h": "34.3 (7)",
+    "repick": "Replaced after injury news"
    }
   ],
   "locked": true,
@@ -1028,6 +1031,14 @@
     "dropped": [
      "Alperen Şengün",
      "Jabari Smith Jr."
+    ]
+   },
+   {
+    "at": "2026-11-28T15:27-06:00",
+    "dropped": [
+     "Anthony Davis",
+     "Jalen Suggs",
+     "Tristan Da Silva"
     ]
    }
   ]
