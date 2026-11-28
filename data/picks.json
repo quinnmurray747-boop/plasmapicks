@@ -957,18 +957,6 @@
     "h": "22.5 (4)"
    },
    {
-    "n": "Josh Giddey",
-    "t": "CHI",
-    "st": "ra",
-    "side": "OVER",
-    "line": 15.5,
-    "mult": 1.862,
-    "p": 0.602,
-    "edge": 6.5,
-    "proj": 18.91,
-    "h": "13.3 (7)"
-   },
-   {
     "n": "Ajay Mitchell",
     "t": "OKC",
     "st": "pra",
@@ -979,6 +967,45 @@
     "edge": 6.07,
     "proj": 22.91,
     "h": "16.0 (2)"
+   },
+   {
+    "n": "Jalen Smith",
+    "t": "CHI",
+    "st": "pr",
+    "side": "OVER",
+    "line": 22.5,
+    "mult": 1.952,
+    "p": 0.5864,
+    "edge": 7.42,
+    "proj": 24.98,
+    "h": "19.3 (4)",
+    "repick": "Replaced after injury news"
+   },
+   {
+    "n": "Aaron Nesmith",
+    "t": "IND",
+    "st": "ra",
+    "side": "OVER",
+    "line": 5.5,
+    "mult": 1.82,
+    "p": 0.6002,
+    "edge": 5.07,
+    "proj": 7.31,
+    "h": "7.0 (3)",
+    "repick": "Replaced after injury news"
+   },
+   {
+    "n": "Jared McCain",
+    "t": "OKC",
+    "st": "tpm",
+    "side": "UNDER",
+    "line": 2.5,
+    "mult": 1.787,
+    "p": 0.6045,
+    "edge": 4.49,
+    "proj": 1.87,
+    "h": "N/A",
+    "repick": "Replaced after injury news"
    }
   ],
   "locked": true,
@@ -1006,6 +1033,12 @@
      "Anthony Davis",
      "Jalen Suggs",
      "Tristan Da Silva"
+    ]
+   },
+   {
+    "at": "2026-11-28T17:33-06:00",
+    "dropped": [
+     "Josh Giddey"
     ]
    }
   ],
