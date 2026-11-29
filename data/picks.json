@@ -894,7 +894,9 @@
     "edge": 6.87,
     "proj": 46.73,
     "h": "34.3 (7)",
-    "repick": "Replaced after injury news"
+    "repick": "Replaced after injury news",
+    "result": "L",
+    "actual": 33
    },
    {
     "n": "Moussa Diabaté",
