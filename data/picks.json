@@ -1201,6 +1201,131 @@
   "label": "Sunday, Nov. 29",
   "picks": [
    {
+    "n": "De'Aaron Fox",
+    "t": "SAS",
+    "st": "pa",
+    "side": "UNDER",
+    "line": 17.5,
+    "mult": 1.909,
+    "p": 0.6635,
+    "edge": 13.96,
+    "proj": 13.11,
+    "h": "29.7 (3)"
+   },
+   {
+    "n": "Miles Bridges",
+    "t": "PHX",
+    "st": "ra",
+    "side": "OVER",
+    "line": 9.5,
+    "mult": 2.06,
+    "p": 0.616,
+    "edge": 13.05,
+    "proj": 10.81,
+    "h": "13.4 (5)"
+   },
+   {
+    "n": "Donovan Mitchell",
+    "t": "CLE",
+    "st": "pts",
+    "side": "OVER",
+    "line": 25.5,
+    "mult": 1.909,
+    "p": 0.6456,
+    "edge": 12.18,
+    "proj": 33.44,
+    "h": "22.7 (7)"
+   },
+   {
+    "n": "Payton Pritchard",
+    "t": "BOS",
+    "st": "pts",
+    "side": "UNDER",
+    "line": 12.5,
+    "mult": 1.952,
+    "p": 0.6267,
+    "edge": 11.44,
+    "proj": 9.84,
+    "h": "7.0 (2)"
+   },
+   {
+    "n": "James Harden",
+    "t": "CLE",
+    "st": "pts",
+    "side": "OVER",
+    "line": 20.5,
+    "mult": 1.943,
+    "p": 0.626,
+    "edge": 11.13,
+    "proj": 26.17,
+    "h": "20.7 (7)"
+   },
+   {
+    "n": "Karl-Anthony Towns",
+    "t": "NYK",
+    "st": "pr",
+    "side": "OVER",
+    "line": 34.5,
+    "mult": 1.943,
+    "p": 0.6235,
+    "edge": 10.88,
+    "proj": 42.56,
+    "h": "41.2 (7)"
+   },
+   {
+    "n": "Desmond Bane",
+    "t": "ORL",
+    "st": "pra",
+    "side": "UNDER",
+    "line": 24.5,
+    "mult": 1.943,
+    "p": 0.6201,
+    "edge": 10.55,
+    "proj": 21.92,
+    "h": "30.6 (7)"
+   },
+   {
+    "n": "Saddiq Bey",
+    "t": "NOP",
+    "st": "pts",
+    "side": "UNDER",
+    "line": 14.5,
+    "mult": 1.855,
+    "p": 0.6441,
+    "edge": 10.5,
+    "proj": 11.19,
+    "h": "18.3 (3)"
+   },
+   {
+    "n": "Zion Williamson",
+    "t": "NOP",
+    "st": "pts",
+    "side": "UNDER",
+    "line": 20.5,
+    "mult": 1.901,
+    "p": 0.6295,
+    "edge": 10.35,
+    "proj": 17.84,
+    "h": "20.0 (4)"
+   },
+   {
+    "n": "Mikal Bridges",
+    "t": "NYK",
+    "st": "reb",
+    "side": "OVER",
+    "line": 3.5,
+    "mult": 2.01,
+    "p": 0.5953,
+    "edge": 9.77,
+    "proj": 5.16,
+    "h": "3.2 (8)"
+   }
+  ],
+  "locked": true,
+  "first_tip": "2026-11-29T20:30:00.000+00:00",
+  "lock_at": "2026-11-29T05:00:00+00:00",
+  "overnight": [
+   {
     "n": "Donovan Mitchell",
     "t": "CLE",
     "st": "pts",
@@ -1237,8 +1362,7 @@
     "h": "7.2 (5)"
    }
   ],
-  "locked": true,
-  "first_tip": "2026-11-29T20:30:00.000+00:00",
-  "lock_at": "2026-11-29T05:00:00+00:00"
+  "final": true,
+  "final_at": "2026-11-29T14:01-06:00"
  }
 }
