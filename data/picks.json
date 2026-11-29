@@ -935,7 +935,9 @@
     "p": 0.6008,
     "edge": 8.16,
     "proj": 37.93,
-    "h": "31.5 (4)"
+    "h": "31.5 (4)",
+    "result": "L",
+    "actual": 31
    },
    {
     "n": "Brandon Miller",
@@ -961,7 +963,9 @@
     "p": 0.5952,
     "edge": 7.84,
     "proj": 22.73,
-    "h": "22.5 (4)"
+    "h": "22.5 (4)",
+    "result": "W",
+    "actual": 23
    },
    {
     "n": "Ajay Mitchell",
@@ -973,7 +977,9 @@
     "p": 0.5799,
     "edge": 6.07,
     "proj": 22.91,
-    "h": "16.0 (2)"
+    "h": "16.0 (2)",
+    "result": "L",
+    "actual": 34
    },
    {
     "n": "Jalen Smith",
@@ -986,7 +992,9 @@
     "edge": 7.42,
     "proj": 24.98,
     "h": "19.3 (4)",
-    "repick": "Replaced after injury news"
+    "repick": "Replaced after injury news",
+    "result": "L",
+    "actual": 21
    },
    {
     "n": "Aaron Nesmith",
@@ -1014,7 +1022,9 @@
     "edge": 4.49,
     "proj": 1.87,
     "h": "N/A",
-    "repick": "Replaced after injury news"
+    "repick": "Replaced after injury news",
+    "result": "W",
+    "actual": 1
    }
   ],
   "locked": true,
@@ -1184,6 +1194,7 @@
    }
   ],
   "final": true,
-  "final_at": "2026-11-28T16:07-06:00"
+  "final_at": "2026-11-28T16:07-06:00",
+  "graded": true
  }
 }
