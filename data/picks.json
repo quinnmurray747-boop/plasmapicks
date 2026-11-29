@@ -1285,30 +1285,6 @@
     "h": "30.6 (7)"
    },
    {
-    "n": "Saddiq Bey",
-    "t": "NOP",
-    "st": "pts",
-    "side": "UNDER",
-    "line": 14.5,
-    "mult": 1.855,
-    "p": 0.6441,
-    "edge": 10.5,
-    "proj": 11.19,
-    "h": "18.3 (3)"
-   },
-   {
-    "n": "Zion Williamson",
-    "t": "NOP",
-    "st": "pts",
-    "side": "UNDER",
-    "line": 20.5,
-    "mult": 1.901,
-    "p": 0.6295,
-    "edge": 10.35,
-    "proj": 17.84,
-    "h": "20.0 (4)"
-   },
-   {
     "n": "Jalen Suggs",
     "t": "ORL",
     "st": "pts",
@@ -1319,6 +1295,32 @@
     "edge": 15.03,
     "proj": 7.36,
     "h": "10.8 (8)",
+    "repick": "Replaced after injury news"
+   },
+   {
+    "n": "Mikal Bridges",
+    "t": "NYK",
+    "st": "reb",
+    "side": "OVER",
+    "line": 3.5,
+    "mult": 1.98,
+    "p": 0.6295,
+    "edge": 12.45,
+    "proj": 5.74,
+    "h": "3.2 (8)",
+    "repick": "Replaced after injury news"
+   },
+   {
+    "n": "Toumani Camara",
+    "t": "POR",
+    "st": "pra",
+    "side": "OVER",
+    "line": 18.5,
+    "mult": 1.813,
+    "p": 0.6603,
+    "edge": 10.87,
+    "proj": 24.28,
+    "h": "22.1 (8)",
     "repick": "Replaced after injury news"
    }
   ],
@@ -1370,6 +1372,13 @@
     "at": "2026-11-29T15:29-06:00",
     "dropped": [
      "Mikal Bridges"
+    ]
+   },
+   {
+    "at": "2026-11-29T16:19-06:00",
+    "dropped": [
+     "Saddiq Bey",
+     "Zion Williamson"
     ]
    }
   ]
