@@ -67,7 +67,12 @@ def main(box_path):
     # 4:00 PM CT final update: rebuild today's locked Top 10 once with the latest lines and injuries.
     # Plays in games that have already tipped stay as they are. After this only an Out before tip changes a play.
     day=hist.get(today.isoformat())
-    if day and day.get('locked') and not day.get('final') and today==now.date() and 16<=now.hour<21 and top:
+    final_at=now.replace(hour=16,minute=0,second=0,microsecond=0)          # 4:00 PM CT, or 30 min before an earlier first tip
+    try:
+        ft=dt.datetime.fromisoformat(str(odds.get('first_tip')).replace('Z','+00:00')).astimezone(now.tzinfo)-dt.timedelta(minutes=30)
+        if ft.date()==now.date() and ft<final_at: final_at=ft
+    except Exception: pass
+    if day and day.get('locked') and not day.get('final') and today==now.date() and final_at<=now and now.hour<21 and top:
         try:
             import requests
             sb=requests.get('https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates='+today.strftime('%Y%m%d'),timeout=20).json()
