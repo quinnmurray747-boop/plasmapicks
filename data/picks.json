@@ -1196,5 +1196,49 @@
   "final": true,
   "final_at": "2026-11-28T16:07-06:00",
   "graded": true
+ },
+ "2026-11-29": {
+  "label": "Sunday, Nov. 29",
+  "picks": [
+   {
+    "n": "Donovan Mitchell",
+    "t": "CLE",
+    "st": "pts",
+    "side": "OVER",
+    "line": 25.5,
+    "mult": 1.935,
+    "p": 0.6385,
+    "edge": 12.17,
+    "proj": 33.02,
+    "h": "22.7 (7)"
+   },
+   {
+    "n": "James Harden",
+    "t": "CLE",
+    "st": "pts",
+    "side": "OVER",
+    "line": 19.5,
+    "mult": 1.885,
+    "p": 0.6497,
+    "edge": 11.92,
+    "proj": 26.13,
+    "h": "20.7 (7)"
+   },
+   {
+    "n": "Peyton Watson",
+    "t": "CLE",
+    "st": "pts",
+    "side": "UNDER",
+    "line": 12.5,
+    "mult": 1.813,
+    "p": 0.6358,
+    "edge": 8.43,
+    "proj": 10.03,
+    "h": "7.2 (5)"
+   }
+  ],
+  "locked": true,
+  "first_tip": "2026-11-29T20:30:00.000+00:00",
+  "lock_at": "2026-11-29T05:00:00+00:00"
  }
 }
