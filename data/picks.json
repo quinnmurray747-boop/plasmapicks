@@ -999,7 +999,9 @@
     "edge": 5.07,
     "proj": 7.31,
     "h": "7.0 (3)",
-    "repick": "Replaced after injury news"
+    "repick": "Replaced after injury news",
+    "result": "W",
+    "actual": 7
    },
    {
     "n": "Jared McCain",
