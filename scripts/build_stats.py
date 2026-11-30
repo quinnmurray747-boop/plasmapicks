@@ -19,37 +19,37 @@ def load(box_path):
     fb={'G':2,'F':3,'C':5,'PG':1,'SG':2,'SF':3,'PF':4}
     d['pos']=[int(p) if p==p and p else fb.get(str(a),3) for p,a in zip(d.pos,d.athlete_position_abbreviation)]
     d['played']=(~d.did_not_play.fillna(False).astype(bool))&(d.minutes.fillna(0)>0)
-    for c in ['minutes','points','rebounds','assists','three_point_field_goals_made']: d[c]=d[c].fillna(0)
+    for c in ['minutes','points','rebounds','assists','three_point_field_goals_made','steals','blocks']: d[c]=d[c].fillna(0)
     d['date']=pd.to_datetime(d.game_date).dt.date
     return d
 
 def players_str(d):
     P=d[d.played]; last=P.sort_values('date').groupby('name').tail(1).set_index('name')
-    g=P.groupby('name').agg(g=('game_id','nunique'),mn=('minutes','mean'),pts=('points','mean'),reb=('rebounds','mean'),ast=('assists','mean'),tpm=('three_point_field_goals_made','mean'),pos=('pos','first'))
+    g=P.groupby('name').agg(g=('game_id','nunique'),mn=('minutes','mean'),pts=('points','mean'),reb=('rebounds','mean'),ast=('assists','mean'),tpm=('three_point_field_goals_made','mean'),stl=('steals','mean'),blk=('blocks','mean'),pos=('pos','first'))
     g=g.sort_values('pts',ascending=False); out=[]
     for n,r in g.iterrows():
-        out.append(f"{n}|{last.loc[n,'tm']}|{POSL.get(int(r.pos),'SF')}|{int(r.g)}|{r.mn:.1f}|{r.pts:.1f}|{r.reb:.1f}|{r.ast:.1f}|{r.tpm:.1f}")
+        out.append(f"{n}|{last.loc[n,'tm']}|{POSL.get(int(r.pos),'SF')}|{int(r.g)}|{r.mn:.1f}|{r.pts:.1f}|{r.reb:.1f}|{r.ast:.1f}|{r.tpm:.1f}|{r.stl:.2f}|{r.blk:.2f}")
     return ';'.join(out)
 
 def teams_str(d, slate_date):
     gm=d.drop_duplicates(['game_id','tm'])[['game_id','tm','team_score','opponent_team_score','date']]
-    pg=d.groupby(['game_id','tm'])[['rebounds','assists']].sum().reset_index()
-    opp=pg.rename(columns={'tm':'op','rebounds':'oreb','assists':'oast'})
+    pg=d.groupby(['game_id','tm'])[['rebounds','assists','steals','blocks']].sum().reset_index()
+    opp=pg.rename(columns={'tm':'op','rebounds':'oreb','assists':'oast','steals':'ostl','blocks':'oblk'})
     gm=gm.merge(d.drop_duplicates(['game_id','tm'])[['game_id','tm','op']],on=['game_id','tm']).merge(opp,on=['game_id','op'])
-    t=gm.groupby('tm').agg(ppg=('team_score','mean'),opp=('opponent_team_score','mean'),oreb=('oreb','mean'),oast=('oast','mean'),last=('date','max'))
+    t=gm.groupby('tm').agg(ppg=('team_score','mean'),opp=('opponent_team_score','mean'),oreb=('oreb','mean'),oast=('oast','mean'),ostl=('ostl','mean'),oblk=('oblk','mean'),last=('date','max'))
     rk=lambda c:t[c].rank(method='min').astype(int)
-    t['r1'],t['r2'],t['r3']=rk('opp'),rk('oreb'),rk('oast')
+    t['r1'],t['r2'],t['r3'],t['r4'],t['r5']=rk('opp'),rk('oreb'),rk('oast'),rk('ostl'),rk('oblk')
     y=slate_date-dt.timedelta(days=1)
-    return ';'.join(f"{k}|{r.ppg:.1f}|{r.opp:.1f}|{r.r1}|{r.r2}|{r.r3}|{1 if r['last']==y else 0}" for k,r in t.sort_values('ppg',ascending=False).iterrows())
+    return ';'.join(f"{k}|{r.ppg:.1f}|{r.opp:.1f}|{r.r1}|{r.r2}|{r.r3}|{1 if r['last']==y else 0}|{r.r4}|{r.r5}" for k,r in t.sort_values('ppg',ascending=False).iterrows())
 
 def splits(d):
     P=d[d.played]; logs={}
     for t,g in d.groupby('tm'):
         gm=g[['game_id','date','op','home_away']].drop_duplicates('game_id').sort_values('date'); gi={x:i for i,x in enumerate(gm.game_id)}; pl={}
         for _,r in g[g.played].iterrows():
-            a=pl.setdefault(r['name'],[0]*len(gm)); a[gi[r.game_id]]=[int(round(r.minutes)),int(r.points),int(r.rebounds),int(r.assists),int(r.three_point_field_goals_made)]
+            a=pl.setdefault(r['name'],[0]*len(gm)); a[gi[r.game_id]]=[int(round(r.minutes)),int(r.points),int(r.rebounds),int(r.assists),int(r.three_point_field_goals_made),int(r.steals),int(r.blocks)]
         logs[t]={'g':[[x.strftime('%m-%d'),o,'@' if h=='away' else 'v'] for x,o,h in zip(gm.date,gm.op,gm.home_away)],'p':pl}
-    cols=['points','rebounds','assists','three_point_field_goals_made']
+    cols=['points','rebounds','assists','three_point_field_goals_made','steals','blocks']
     gp=P.groupby(['op','game_id','pos'])[cols].sum().reset_index(); ng=d.groupby('tm').game_id.nunique(); dvp={}
     for t in ng.index:
         x=gp[gp.op==t]; dvp[t]={p:[round(float(v),2) for v in x[x.pos==p][cols].sum()/ng[t]] for p in range(1,6)}
@@ -74,7 +74,7 @@ def h2h(hist, games):
         if t not in opp: continue
         m=P[(P.name==n)&(P.op==opp[t])].tail(10)
         if m.empty: out.append(f'{n}|0'); continue
-        out.append(f"{n}|{len(m)}|{m.points.mean():.1f}|{m.rebounds.mean():.1f}|{m.assists.mean():.1f}")
+        out.append(f"{n}|{len(m)}|{m.points.mean():.1f}|{m.rebounds.mean():.1f}|{m.assists.mean():.1f}|{m.steals.mean():.2f}|{m.blocks.mean():.2f}")
     return ';'.join(out)
 
 def looks(d):

@@ -135,7 +135,8 @@ def main(box_path):
     print('OK', len(odds['games']),'games | Top 5:', ', '.join(f"{x['n']} {x['side']} {x['line']} {x['st']}" for x in fb['top5']), '| record', rec['w'],'-',rec['l'],'-',rec['p'])
 
 COLS={'pts':['points'],'reb':['rebounds'],'ast':['assists'],'tpm':['three_point_field_goals_made'],'pra':['points','rebounds','assists'],
-      'pr':['points','rebounds'],'pa':['points','assists'],'ra':['rebounds','assists']}
+      'pr':['points','rebounds'],'pa':['points','assists'],'ra':['rebounds','assists'],
+      'stl':['steals'],'blk':['blocks'],'sb':['steals','blocks']}
 def grade(hist,d):
     for k,v in hist.items():
         if not v.get('locked') or v.get('graded'): continue

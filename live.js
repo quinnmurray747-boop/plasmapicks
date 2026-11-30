@@ -5,7 +5,8 @@
   var API='https://site.api.espn.com/apis/site/v2/sports/basketball/nba/';
   var TEAM={NO:'NOP',SA:'SAS',UTAH:'UTA',GS:'GSW',NY:'NYK',WSH:'WAS'};
   var KEYS={pts:['points'],reb:['rebounds'],ast:['assists'],tpm:['threePointFieldGoalsMade-threePointFieldGoalsAttempted'],
-    pra:['points','rebounds','assists'],pr:['points','rebounds'],pa:['points','assists'],ra:['rebounds','assists']};
+    pra:['points','rebounds','assists'],pr:['points','rebounds'],pa:['points','assists'],ra:['rebounds','assists'],
+    stl:['steals'],blk:['blocks'],sb:['steals','blocks']};
   function tm(a){return TEAM[a]||a}
   function nm(s){return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\b(jr|sr|ii|iii|iv)\b\.?/g,'').replace(/[^a-z]/g,'')}
   function get(u){return fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw r.status;return r.json()})}

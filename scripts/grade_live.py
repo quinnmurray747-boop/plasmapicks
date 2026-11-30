@@ -5,7 +5,8 @@ ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 API='https://site.api.espn.com/apis/site/v2/sports/basketball/nba/'
 TEAM={'NO':'NOP','SA':'SAS','UTAH':'UTA','GS':'GSW','NY':'NYK','WSH':'WAS'}
 KEYS={'pts':['points'],'reb':['rebounds'],'ast':['assists'],'tpm':['threePointFieldGoalsMade-threePointFieldGoalsAttempted'],
-      'pra':['points','rebounds','assists'],'pr':['points','rebounds'],'pa':['points','assists'],'ra':['rebounds','assists']}
+      'pra':['points','rebounds','assists'],'pr':['points','rebounds'],'pa':['points','assists'],'ra':['rebounds','assists'],
+      'stl':['steals'],'blk':['blocks'],'sb':['steals','blocks']}
 tm=lambda a:TEAM.get(a,a)
 def nm(s):
     s=unicodedata.normalize('NFD',str(s)).encode('ascii','ignore').decode().lower()

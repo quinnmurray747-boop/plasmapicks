@@ -7,7 +7,8 @@ CT=ZoneInfo('America/Chicago')
 MAIN='draftkings'; OTHERS=['fanduel','caesars','espnbet']
 NAMES={'draftkings':'DraftKings','fanduel':'FanDuel','caesars':'Caesars','espnbet':'ESPN BET'}
 STATS={'points':'pts','rebounds':'reb','assists':'ast','threePointersMade':'tpm','points+rebounds+assists':'pra',
-       'points+rebounds':'pr','points+assists':'pa','rebounds+assists':'ra'}
+       'points+rebounds':'pr','points+assists':'pa','rebounds+assists':'ra',
+       'steals':'stl','blocks':'blk','steals+blocks':'sb','blocks+steals':'sb'}
 FIX={'GS':'GSW','NO':'NOP','NY':'NYK','SA':'SAS','UTAH':'UTA','WSH':'WAS','PHO':'PHX','BRK':'BKN','CHO':'CHA'}
 
 def key(n):
@@ -43,7 +44,7 @@ def slate(day, known_players):
     except Exception as ex:
         print('yesterday lookup failed, back-to-backs from box scores only:',ex); yday=set()
     kn={key(n):n for n in known_players}
-    games=[]; books={b:{} for b in [MAIN]+OTHERS}; unmatched=set()
+    games=[]; books={b:{} for b in [MAIN]+OTHERS}; unmatched=set(); other=set()
     for e in sorted(evs,key=lambda x:x['status']['startsAt']):
         if e['status'].get('cancelled'): continue
         H=FIX.get(e['teams']['home']['names']['short'],e['teams']['home']['names']['short'])
@@ -62,7 +63,7 @@ def slate(day, known_players):
             pid=x.get('playerID')
             if not pid or x.get('periodID')!='game' or x.get('betTypeID')!='ou' or x.get('sideID')!='over': continue
             st=STATS.get(x.get('statID'))
-            if not st: continue
+            if not st: other.add(x.get('statID')); continue
             under=o.get(x.get('opposingOddID') or '') or {}
             pl=(e.get('players') or {}).get(pid) or {}
             k=key(pl.get('name','')); k=ALIAS.get(k,k); name=kn.get(k)
@@ -74,6 +75,7 @@ def slate(day, known_players):
                 books[b].setdefault(st,[]).append(f"{name}|{float(ob['overUnder']):g}|{dec(ob['odds'])}|{dec(ub['odds'])}")
     main={st:';'.join(v) for st,v in books[MAIN].items()}; main['book']=NAMES[MAIN]
     others={NAMES[b]:{st:';'.join(v) for st,v in books[b].items()} for b in OTHERS if books[b]}
+    if other: print('player stats offered but not used:',', '.join(sorted(map(str,other))))
     if unmatched: print('names not matched to stats (skipped):',', '.join(sorted(unmatched)))
     tips=[e['status']['startsAt'] for e in evs if not e['status'].get('cancelled')]
     return {'first_tip':min(tips).replace('Z','+00:00') if tips else None,'games':games,'underdog':main,'books':others,'out':[],'yesterday':sorted(yday)}
