@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PlasmaPicks · NBA player props</title>
-<meta name="description" content="Daily NBA player-prop projections priced against DraftKings and FanDuel, with a tracked Top 5.">
+<meta name="description" content="Daily NBA player-prop projections priced against DraftKings and FanDuel, with tracked Top Plays.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PlasmaPicks">
 <meta property="og:url" content="https://plasmapicks.com/">
 <meta property="og:title" content="PlasmaPicks · NBA player props">
-<meta property="og:description" content="Daily NBA player-prop projections priced against DraftKings and FanDuel, with a tracked Top 5.">
+<meta property="og:description" content="Daily NBA player-prop projections priced against DraftKings and FanDuel, with tracked Top Plays.">
 <meta property="og:image" content="https://plasmapicks.com/og.png?v=5">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -425,7 +425,7 @@ footer a{color:var(--accent)}
   <div class="topright">
   <a class="discord" href="https://discord.gg/JGDGrSrNk" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg><span class="long">Join the Discord for Premium</span><span class="short">Premium Discord</span></a>
   <div class="recwrap">
-    <button type="button" class="record" id="recBtn" aria-expanded="false" aria-controls="recPop"><span>Top 5 Record</span><b id="recVal">0-0</b></button>
+    <button type="button" class="record" id="recBtn" aria-expanded="false" aria-controls="recPop"><span>Top Plays Record</span><b id="recVal">0-0</b></button>
     <div class="recpop" id="recPop" hidden></div>
   </div>
   </div>
@@ -443,7 +443,7 @@ footer a{color:var(--accent)}
 </header>
 <div class="tabpane" id="tabNBA">
 <section class="panel top5" id="nbaTop5" hidden>
-  <div class="slatehead"><h2>Top 5 plays · NBA</h2><span id="lockCd"></span><span id="nbaTopSub"></span></div>
+  <div class="slatehead"><h2>Top Plays · NBA</h2><span id="lockCd"></span><span id="nbaTopSub"></span></div>
   <div class="picks" id="nbaTopCards"></div>
   <p class="swipehint">Swipe for all 10 →</p>
   <p class="notes" style="padding:0">The ten biggest edges on <span class="bkname">Underdog</span> lines: one per player, no more than three from a game. Tap a card to open the player. They are set at 11 PM CT the night before, refreshed at midnight and 8:00 AM, and get one final update at 4:00 PM CT with the latest lines and injury news. After that, only a player ruled out before tip changes a play. The board below keeps updating until tip-off.</p>
@@ -461,7 +461,7 @@ footer a{color:var(--accent)}
 <form class="panel" id="f" autocomplete="off">
   <fieldset><legend>Player and prop</legend>
     <div class="row">
-      <label>Player <small>Tap a player in the slate, the Top 5 or the board</small><input id="p_name" type="text" readonly tabindex="-1"></label><datalist id="playerList"></datalist>
+      <label>Player <small>Tap a player in the slate, the Top Plays or the board</small><input id="p_name" type="text" readonly tabindex="-1"></label><datalist id="playerList"></datalist>
       <label>Stat <small>Pick any prop for this player</small><select id="p_stat"></select></label>
     </div>
     <div class="filled" id="fillNote" hidden></div>
@@ -546,7 +546,7 @@ footer a{color:var(--accent)}
 </div>
 <div class="tabpane" id="tabNFL" hidden>
 <section class="panel top5" id="nflTop5" hidden>
-  <div class="slatehead"><h2>Top 5 plays · NFL</h2><span id="nflTopSub"></span></div>
+  <div class="slatehead"><h2>Top Plays · NFL</h2><span id="nflTopSub"></span></div>
   <div class="picks" id="nflTopCards"></div>
   <p class="notes" style="padding:0">The five biggest edges on standard-payout Underdog lines: one per player, no more than two from a game, nothing with a data flag, no pass-touchdown or interception props. Tap a card to open the player. They update whenever the board does.</p>
 </section>
@@ -571,7 +571,7 @@ footer a{color:var(--accent)}
 </section>
 </div>
 <footer>
-  <a href="results.html">Top 5 results</a> · <a href="https://discord.gg/JGDGrSrNk" target="_blank" rel="noopener noreferrer">Discord</a><br>
+  <a href="results.html">Top Plays results</a> · <a href="https://discord.gg/JGDGrSrNk" target="_blank" rel="noopener noreferrer">Discord</a><br>
   Estimates, not guarantees. The simulation's spreads, matchup swing, blowout effects and scoring sensitivity are default assumptions, and a projection is only as good as the minutes and injury information entered. 21+. Gambling problem? Call 1-800-GAMBLER.
 </footer>
 </div>
@@ -974,9 +974,9 @@ var FBTOP=FBTOP||null;
     R.days.forEach(function(d){d.picks.forEach(function(x){if(x.live)live++;if(x.result&&!x._b){if(x.result==='W')W++;else if(x.result==='L')L++;else if(x.result==='P')P++}})});
     var n=W+L;
     v.textContent=W+'-'+L+(P?'-'+P:'')+(n?' · '+Math.round(100*W/n)+'%':'');
-    b.classList.toggle('islive',live>0);b.title=live?live+' Top 5 plays in progress':'';
+    b.classList.toggle('islive',live>0);b.title=live?live+' Top Plays in progress':'';
     var keep=pop.scrollTop;
-    pop.innerHTML='<p class="rechead">The Top 5 is set at 11 PM CT the night before, refreshed at midnight and 8:00 AM, and gets one final update at 4:00 PM CT. After that, only a player ruled out before tip changes a play. Plays are graded live from the box score as each one hits or misses. Pushes and players who sit out don\'t count.</p>'+
+    pop.innerHTML='<p class="rechead">The Top Plays are set at 11 PM CT the night before, refreshed at midnight and 8:00 AM, and get one final update at 4:00 PM CT. After that, only a player ruled out before tip changes a play. Plays are graded live from the box score as each one hits or misses. Pushes and players who sit out don\'t count.</p>'+
      (R.days.length?R.days.map(function(d){var w=cnt(d.picks,'W'),l=cnt(d.picks,'L'),p=cnt(d.picks,'P');
        return '<div class="recday"><b>'+esc(d.label)+'</b><span>'+w+'-'+l+(p?'-'+p:'')+'</span></div><ul>'+d.picks.map(function(x){
          var r=x.live?'<i class="livedot"></i>'+x.actual+' · '+esc(x.clock||'Live'):x.result?(MK[x.result]||x.result)+(x.actual!=null&&x.result!=='V'?' ('+x.actual+')':''):'Pending';
@@ -1096,7 +1096,7 @@ function renderTonight(){var box=$('tonight');if(!box||!slate)return;box.hidden=
   var lw=0,ll=0;if(last)last.picks.forEach(function(x){if(x.result==='W')lw++;if(x.result==='L')ll++});
   var tw=0,tl=0,tlv=0;if(FBTOP&&FBTOP.date===slate.date&&FBTOP.picks)FBTOP.picks.forEach(function(x){if(x.result==='W')tw++;if(x.result==='L')tl++;if(x.live)tlv++});
   var lk=($('lockCd')?$('lockCd').textContent:'').replace(/^Picks lock in/,'Locks in');
-  var sd=new Date(slate.date+'T12:00:00'),it=[['Slate',sd.toLocaleDateString([],{weekday:'long',month:'short',day:'numeric'})],['Games',String(slate.games.length)],['Top 5',(tw+tl||tlv)?tw+'-'+tl+(tlv?' · '+tlv+' live':''):(lk||'Building')]];
+  var sd=new Date(slate.date+'T12:00:00'),it=[['Slate',sd.toLocaleDateString([],{weekday:'long',month:'short',day:'numeric'})],['Games',String(slate.games.length)],['Top Plays',(tw+tl||tlv)?tw+'-'+tl+(tlv?' · '+tlv+' live':''):(lk||'Building')]];
   if(last){var ld=new Date(last.date+'T12:00:00'),yd=new Date(slate.date+'T12:00:00');yd.setDate(yd.getDate()-1);it.push([ld.toDateString()===yd.toDateString()?'Last night':'Last slate · '+ld.toLocaleDateString([],{weekday:'short'}),lw+'-'+ll])}
   if(rec)it.push(['Record',rec]);
   $('tstrip').innerHTML=it.map(function(x){return '<div><span>'+esc(x[0])+'</span><b>'+esc(x[1])+'</b></div>'}).join('');
