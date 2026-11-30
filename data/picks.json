@@ -1408,18 +1408,6 @@
   "label": "Monday, Nov. 30",
   "picks": [
    {
-    "n": "Nikola Jokić",
-    "t": "DEN",
-    "st": "pts",
-    "side": "UNDER",
-    "line": 25.5,
-    "mult": 1.971,
-    "p": 0.6178,
-    "edge": 11.05,
-    "proj": 21.45,
-    "h": "28.0 (3)"
-   },
-   {
     "n": "Domantas Sabonis",
     "t": "SAC",
     "st": "pra",
@@ -1445,6 +1433,19 @@
     "need": 0.5653,
     "staff": true,
     "note": "FanDuel line. Model: 56.8% vs 56.5% break-even, projects 20.7."
+   },
+   {
+    "n": "Julius Randle",
+    "t": "BKN",
+    "st": "pr",
+    "side": "OVER",
+    "line": 26.5,
+    "mult": 1.943,
+    "p": 0.616,
+    "edge": 10.14,
+    "proj": 30.92,
+    "h": "23.8 (5)",
+    "repick": "Replaced after injury news"
    }
   ],
   "locked": true,
@@ -1477,6 +1478,12 @@
     "at": "2026-11-30T14:40-06:00",
     "dropped": [
      "Trey Murphy III"
+    ]
+   },
+   {
+    "at": "2026-11-30T16:49-06:00",
+    "dropped": [
+     "Nikola Jokić"
     ]
    }
   ],
