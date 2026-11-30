@@ -445,7 +445,7 @@ footer a{color:var(--accent)}
   <div class="slatehead"><h2>Top 10 plays · NBA</h2><span id="lockCd"></span><span id="nbaTopSub"></span></div>
   <div class="picks" id="nbaTopCards"></div>
   <p class="swipehint">Swipe for all 10 →</p>
-  <p class="notes" style="padding:0">The ten biggest edges on <span class="bkname">Underdog</span> lines: one per player, no more than three from a game. Tap a card to open the player. They are set at 11 PM CT the night before, refreshed at midnight, and get one final update at 4:00 PM CT with the latest lines and injury news. After that, only a player ruled out before tip changes a play. The board below keeps updating until tip-off.</p>
+  <p class="notes" style="padding:0">The ten biggest edges on <span class="bkname">Underdog</span> lines: one per player, no more than three from a game. Tap a card to open the player. They are set at 11 PM CT the night before, refreshed at midnight and 8:00 AM, and get one final update at 4:00 PM CT with the latest lines and injury news. After that, only a player ruled out before tip changes a play. The board below keeps updating until tip-off.</p>
 </section>
 <div class="example" id="exampleNote"><b>Example loaded:</b> Desmond Bane points, ORL @ UTA, Nov. 11. His game log is real. The book prices, game total, spread, team scoring and matchup rank are placeholders. Replace them, or press <b>Clear</b>.</div>
 
@@ -972,7 +972,7 @@ var FBTOP=FBTOP||null;
     v.textContent=W+'-'+L+(P?'-'+P:'')+(n?' · '+Math.round(100*W/n)+'%':'');
     b.classList.toggle('islive',live>0);b.title=live?live+' Top 10 plays in progress':'';
     var keep=pop.scrollTop;
-    pop.innerHTML='<p class="rechead">The Top 10 is set at 11 PM CT the night before, refreshed at midnight, and gets one final update at 4:00 PM CT. After that, only a player ruled out before tip changes a play. Plays are graded live from the box score as each one hits or misses. Pushes and players who sit out don\'t count.</p>'+
+    pop.innerHTML='<p class="rechead">The Top 10 is set at 11 PM CT the night before, refreshed at midnight and 8:00 AM, and gets one final update at 4:00 PM CT. After that, only a player ruled out before tip changes a play. Plays are graded live from the box score as each one hits or misses. Pushes and players who sit out don\'t count.</p>'+
      (R.days.length?R.days.map(function(d){var w=cnt(d.picks,'W'),l=cnt(d.picks,'L'),p=cnt(d.picks,'P');
        return '<div class="recday"><b>'+esc(d.label)+'</b><span>'+w+'-'+l+(p?'-'+p:'')+'</span></div><ul>'+d.picks.map(function(x){
          var r=x.live?'<i class="livedot"></i>'+x.actual+' · '+esc(x.clock||'Live'):x.result?(MK[x.result]||x.result)+(x.actual!=null&&x.result!=='V'?' ('+x.actual+')':''):'Pending';

@@ -7,6 +7,8 @@ on:
     # through the 11 PM-1 AM CT window (the 4 UTC runs cover daylight time). Runs before 11 PM never lock.
     - cron: '3,13,23,33,43,53 4,5,6 * * *'
     - cron: '7 16 * * *'
+    # 8:00 AM CT Top 10 refresh (13 UTC covers daylight time), retried every 10 minutes
+    - cron: '3,13,23,33 13,14 * * *'
     # 4:00 PM CT final Top 10, retried every 10 minutes in case GitHub starts late
     - cron: '1,11,21,31,41 21,22 * * *'
     # early tips (weekends, holidays): the final runs 30 minutes before the first game, so check from 11 AM CT
