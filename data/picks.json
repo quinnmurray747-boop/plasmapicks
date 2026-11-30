@@ -1408,16 +1408,40 @@
   "label": "Monday, Nov. 30",
   "picks": [
    {
-    "n": "Luka Dončić",
-    "t": "LAL",
-    "st": "pra",
+    "n": "Payton Pritchard",
+    "t": "BOS",
+    "st": "pts",
     "side": "UNDER",
-    "line": 48.5,
-    "mult": 1.877,
-    "p": 0.6532,
-    "edge": 12.05,
-    "proj": 40.08,
-    "h": "44.5 (6)"
+    "line": 14.5,
+    "mult": 1.84,
+    "p": 0.7085,
+    "edge": 16.5,
+    "proj": 9.47,
+    "h": "16.2 (5)"
+   },
+   {
+    "n": "Domantas Sabonis",
+    "t": "SAC",
+    "st": "pts",
+    "side": "OVER",
+    "line": 14.5,
+    "mult": 1.862,
+    "p": 0.6647,
+    "edge": 12.76,
+    "proj": 21.31,
+    "h": "21.2 (5)"
+   },
+   {
+    "n": "Quentin Grimes",
+    "t": "LAL",
+    "st": "pts",
+    "side": "UNDER",
+    "line": 13.5,
+    "mult": 1.901,
+    "p": 0.6412,
+    "edge": 11.51,
+    "proj": 10.41,
+    "h": "17.4 (5)"
    }
   ],
   "locked": true,
@@ -1437,6 +1461,7 @@
     "h": "44.5 (6)"
    }
   ],
-  "midnight": "2026-11-30T00:09-06:00"
+  "midnight": "2026-11-30T00:09-06:00",
+  "refresh_8am": "2026-11-30T08:12-06:00"
  }
 }
