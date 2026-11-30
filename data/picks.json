@@ -1408,6 +1408,65 @@
   "label": "Monday, Nov. 30",
   "picks": [
    {
+    "n": "Nikola Jokić",
+    "t": "DEN",
+    "st": "pts",
+    "side": "UNDER",
+    "line": 25.5,
+    "mult": 1.971,
+    "p": 0.6178,
+    "edge": 11.05,
+    "proj": 21.45,
+    "h": "28.0 (3)"
+   },
+   {
+    "n": "Domantas Sabonis",
+    "t": "SAC",
+    "st": "pra",
+    "side": "OVER",
+    "line": 34.5,
+    "mult": 1.901,
+    "p": 0.6289,
+    "edge": 10.29,
+    "proj": 42.69,
+    "h": "44.4 (5)"
+   }
+  ],
+  "locked": true,
+  "first_tip": "2026-12-01T00:00:00.000+00:00",
+  "lock_at": "2026-11-30T05:00:00+00:00",
+  "first_set": [
+   {
+    "n": "Luka Dončić",
+    "t": "LAL",
+    "st": "pra",
+    "side": "UNDER",
+    "line": 48.5,
+    "mult": 1.877,
+    "p": 0.6532,
+    "edge": 12.05,
+    "proj": 40.08,
+    "h": "44.5 (6)"
+   }
+  ],
+  "midnight": "2026-11-30T00:09-06:00",
+  "refresh_8am": "2026-11-30T08:12-06:00",
+  "repicks": [
+   {
+    "at": "2026-11-30T13:57-06:00",
+    "dropped": [
+     "Payton Pritchard"
+    ]
+   },
+   {
+    "at": "2026-11-30T14:40-06:00",
+    "dropped": [
+     "Trey Murphy III"
+    ]
+   }
+  ],
+  "overnight": [
+   {
     "n": "Domantas Sabonis",
     "t": "SAC",
     "st": "pts",
@@ -1445,38 +1504,7 @@
     "repick": "Replaced after injury news"
    }
   ],
-  "locked": true,
-  "first_tip": "2026-12-01T00:00:00.000+00:00",
-  "lock_at": "2026-11-30T05:00:00+00:00",
-  "first_set": [
-   {
-    "n": "Luka Dončić",
-    "t": "LAL",
-    "st": "pra",
-    "side": "UNDER",
-    "line": 48.5,
-    "mult": 1.877,
-    "p": 0.6532,
-    "edge": 12.05,
-    "proj": 40.08,
-    "h": "44.5 (6)"
-   }
-  ],
-  "midnight": "2026-11-30T00:09-06:00",
-  "refresh_8am": "2026-11-30T08:12-06:00",
-  "repicks": [
-   {
-    "at": "2026-11-30T13:57-06:00",
-    "dropped": [
-     "Payton Pritchard"
-    ]
-   },
-   {
-    "at": "2026-11-30T14:40-06:00",
-    "dropped": [
-     "Trey Murphy III"
-    ]
-   }
-  ]
+  "final": true,
+  "final_at": "2026-11-30T16:01-06:00"
  }
 }
