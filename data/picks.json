@@ -1443,19 +1443,6 @@
     "proj": 28.88,
     "h": "37.0 (3)",
     "repick": "Replaced after injury news"
-   },
-   {
-    "n": "Trey Murphy III",
-    "t": "NOP",
-    "st": "pa",
-    "side": "OVER",
-    "line": 19.5,
-    "mult": 1.917,
-    "p": 0.6219,
-    "edge": 10.03,
-    "proj": 24.93,
-    "h": "24.1 (8)",
-    "repick": "Replaced after injury news"
    }
   ],
   "locked": true,
@@ -1482,6 +1469,12 @@
     "at": "2026-11-30T13:57-06:00",
     "dropped": [
      "Payton Pritchard"
+    ]
+   },
+   {
+    "at": "2026-11-30T14:40-06:00",
+    "dropped": [
+     "Trey Murphy III"
     ]
    }
   ]
