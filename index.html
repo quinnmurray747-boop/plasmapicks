@@ -1086,7 +1086,7 @@ function paintStamps(){if(!FBTOP||!FBTOP.picks)return;
     if(x.live){card.classList.add('isLive');el.innerHTML='<i class="livedot"></i>'+x.actual+' of '+x.line+' · '+esc(x.clock||'Live')}
     else if(x.result){card.classList.add('is'+x.result);el.textContent=({W:'✓ HIT',L:'✗ MISS',P:'PUSH',V:'VOID'})[x.result]+(x.actual!=null&&x.result!=='V'?' · '+x.actual:'')}});
 }
-function watchTop(){if(TOPLIVE||!window.PPLive||!FBTOP||!FBTOP.locked||!FBTOP.picks)return;
+function watchTop(){if(typeof fetch!=='function'||TOPLIVE||!window.PPLive||!FBTOP||!FBTOP.locked||!FBTOP.picks)return;
   TOPLIVE=PPLive.watch([{date:FBTOP.date,picks:FBTOP.picks}],function(){paintStamps();renderTonight()})}
 /* "Tonight" strip: slate, Top 5 status, last night, record */
 function renderTonight(){var box=$('tonight');if(!box||!slate)return;box.hidden=false;
@@ -1103,7 +1103,7 @@ function renderTonight(){var box=$('tonight');if(!box||!slate)return;box.hidden=
 }
 /* live scores ticker for the slate's games (ESPN), refreshed every minute while games are on */
 var tickT=null,tickDate='';
-function ticker(){if(!slate||tickDate===slate.date&&tickT)return;tickDate=slate.date;
+function ticker(){if(typeof fetch!=='function'||!slate||tickDate===slate.date&&tickT)return;tickDate=slate.date;
   (function go(){fetch('https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates='+slate.date.replace(/-/g,''),{cache:'no-store'}).then(function(r){return r.json()}).then(function(sb){
     var ev=sb.events||[],box=$('ticker');if(!ev.length){box.hidden=true;return}box.hidden=false;var more=false;
     box.innerHTML=ev.map(function(e){var c=e.competitions[0],h=c.competitors.filter(function(x){return x.homeAway==='home'})[0],a=c.competitors.filter(function(x){return x.homeAway==='away'})[0],st=e.status.type.state;

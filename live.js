@@ -32,6 +32,7 @@
 
   /* days: [{date:'YYYY-MM-DD', picks:[...]}]. Picks are updated in place. Resolves to true if anything is still open. */
   function grade(days){
+    if(typeof fetch!=='function')return Promise.resolve(false);
     var todo=days.filter(function(d){return d.picks&&d.picks.some(open)});
     return Promise.all(todo.map(function(d){
       return get(API+'scoreboard?dates='+d.date.replace(/-/g,'')).then(function(sb){
