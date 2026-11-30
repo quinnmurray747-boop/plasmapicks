@@ -1430,6 +1430,21 @@
     "edge": 10.29,
     "proj": 42.69,
     "h": "44.4 (5)"
+   },
+   {
+    "n": "Jeremiah Fears",
+    "t": "NOP",
+    "st": "pts",
+    "side": "OVER",
+    "line": 18.5,
+    "mult": 1.769,
+    "p": 0.568,
+    "edge": 0.3,
+    "proj": 20.7,
+    "h": "",
+    "need": 0.5653,
+    "staff": true,
+    "note": "FanDuel line. Model: 56.8% vs 56.5% break-even, projects 20.7."
    }
   ],
   "locked": true,
@@ -1505,6 +1520,12 @@
    }
   ],
   "final": true,
-  "final_at": "2026-11-30T16:01-06:00"
+  "final_at": "2026-11-30T16:01-06:00",
+  "staff_added": [
+   {
+    "n": "Jeremiah Fears",
+    "at": "2026-11-30T16:05-06:00"
+   }
+  ]
  }
 }
