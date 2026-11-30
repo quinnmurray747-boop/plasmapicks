@@ -68,6 +68,11 @@ def main(box_path):
     if top and not (day and day.get('locked')):
         if not day or not started: hist[today.isoformat()]={'label':label,'picks':top,'locked':started,'first_tip':tip,'lock_at':lock_iso}
         else: hist[today.isoformat()]={'label':label,'picks':top,'locked':True,'first_tip':tip,'lock_at':lock_iso}   # lock with the latest numbers
+    # 12:00 AM CT refresh: rebuild the Top 10 once with props posted after the 11 PM lock (no games have tipped yet)
+    md=hist.get(today.isoformat())
+    if md and md.get('locked') and not md.get('midnight') and not md.get('final') and today==now.date() and now.hour<3 and top:
+        md['first_set']=md.get('first_set') or md['picks']; md['picks']=top; md['midnight']=now.isoformat(timespec='minutes')
+        print('MIDNIGHT Top 10:',[x['n'] for x in top])
     # 4:00 PM CT final update: rebuild today's locked Top 10 once with the latest lines and injuries.
     # Plays in games that have already tipped stay as they are. After this only an Out before tip changes a play.
     day=hist.get(today.isoformat())
