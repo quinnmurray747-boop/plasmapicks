@@ -1115,7 +1115,9 @@ function renderNbaTop(){
   var fixed=!window.__forceTop5&&FBTOP&&slate&&FBTOP.date===slate.date&&FBTOP.picks&&FBTOP.picks.length?FBTOP.picks:null;
   if(fixed)fixed.forEach(function(r){var p=findPlayer(r.n);if(!p)return;var gi=-1;slate.games.forEach(function(g,i){if(g.home===p.t||g.away===p.t)gi=i});out.push({r:r,p:p,g:slate.games[gi]})});
   if(!fixed)(udRows||[]).forEach(function(r){
-    if(out.length>=10||!(r.edge>0)||r.mult<1.6||r.mult>2.1||seen[r.n])return;
+    if(out.length>=10||!(r.edge>=10)||r.mult<1.6||r.mult>2.1||seen[r.n])return;   // 10%+ edge only: under 10 went 4-9 in the first week
+    var ob=otherBooks(findPlayer(r.n)||{n:r.n},r.st).map(function(b){return +b.line}).filter(function(L){return L>0}).sort(function(a,b){return a-b});
+    if(ob.length){var med=ob[Math.floor(ob.length/2)];if(r.side==='OVER'?med<=r.line-1:med>=r.line+1)return}   // other books moved a point+ against us: they know something
     var cl=(r.side==='OVER'?r.proj-r.line:r.line-r.proj)/r.line;if(cl<.08)return;        // projection must clear the line by 8%+, not just the price
     var sa=statAvg(findPlayer(r.n)||{},r.st);if(sa>0&&(r.side==='UNDER'?r.line>=sa*1.2:r.line<=sa*.8))return;   // book moved far off his average: it knows about a role change
     var me=findPlayer(r.n)||{},grp=function(x){x=String(x||'');return /C|PF/.test(x)?'B':/PG|SG/.test(x)?'G':'W'};

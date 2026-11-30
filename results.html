@@ -54,6 +54,11 @@ td.n,th.n{text-align:right;font-family:var(--mono)}
 .dayhead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
 .dayhead b{font-size:14px}.dayhead span{font-family:var(--mono);color:var(--muted)}
 .res{font-family:var(--mono);font-weight:700;white-space:nowrap}
+.archive{border:1px dashed var(--line);border-radius:12px;padding:10px 14px;color:var(--muted);font-size:13.5px;line-height:1.45;margin:0 0 14px}
+.archive b{color:var(--ink)}
+.aday{display:flex;justify-content:space-between;margin:12px 0 4px;font-weight:700}
+.alist{list-style:none;margin:0;padding:0;font-size:13px}.alist li{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-bottom:1px solid var(--line)}
+summary{cursor:pointer}
 .cal{display:flex;flex-wrap:wrap;gap:8px}
 .cd{width:74px;border-radius:12px;padding:8px 6px;text-align:center;display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);background:rgba(255,255,255,.04)}
 .cd span{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
@@ -90,6 +95,7 @@ footer{color:var(--muted);font-size:12px}
   <p class="lead">The Top 10 is set at 11 PM CT the night before and gets one final update at 4:00 PM CT. Only the final plays count, graded live from the box score. Pushes and players who sit out don't count toward the record.</p>
 </header>
 <section class="stats" id="stats"></section>
+<p class="archive" id="archive" hidden></p>
 <section class="panel"><h2>Day by day</h2><div class="cal" id="cal"></div><div class="glance" id="glance"></div></section>
 <section class="panel chart"><h2>Units over time</h2><div id="chart"></div><p class="lead" style="font-size:12.5px;margin-top:8px">One unit on every play at the DraftKings price it was locked at.</p></section>
 <div class="two">
@@ -97,6 +103,7 @@ footer{color:var(--muted);font-size:12px}
   <section class="panel"><h2>Higher vs Lower</h2><div id="bySide"></div></section>
 </div>
 <section class="panel"><h2>Every play</h2><div id="days"></div></section>
+<section class="panel" id="archiveWrap" hidden><details><summary><h2 style="display:inline">Earlier plays (model v1)</h2></summary><div id="archiveList"></div></details></section>
 <footer>Estimates, not guarantees. 21+. Gambling problem? Call 1-800-GAMBLER. <a href="./">Back to today's picks</a></footer>
 </div>
 <script src="live.js?v=1"></script>
@@ -109,12 +116,18 @@ function units(x){return x.result==='W'?(+x.mult||1.91)-1:x.result==='L'?-1:0}
 function fu(u){return (u>=0?'+':'−')+Math.abs(u).toFixed(2)}
 function tally(list){var w=0,l=0,p=0,u=0;list.forEach(function(x){if(x.result==='W')w++;else if(x.result==='L')l++;else if(x.result==='P')p++;u+=units(x)});return {w:w,l:l,p:p,u:u,n:w+l}}
 function pct(t){return t.n?Math.round(100*t.w/t.n)+'%':'–'}
-fetch('data/picks.json?'+Date.now()).then(function(r){return r.json()}).then(function(H){draw(H);
+var CFG={};fetch('data/config.json?'+Date.now()).then(function(r){return r.json()}).catch(function(){return {}}).then(function(c){CFG=c||{};return fetch('data/picks.json?'+Date.now())}).then(function(r){return r.json()}).then(function(H){draw(H);
   if(window.PPLive)PPLive.watch(Object.keys(H).filter(function(k){return H[k].locked}).map(function(k){return {date:k,picks:H[k].picks||[]}}),function(){draw(H)});
 }).catch(function(){draw({})});
 function draw(H){
   var days=Object.keys(H).sort().map(function(k){var v=H[k];return {date:k,label:v.label||k,locked:!!v.locked,picks:v.picks||[]}});
+  var st0=CFG.record_start||'',old=days.filter(function(d){return d.locked&&d.date<st0});
+  days=days.filter(function(d){return d.date>=st0});
   var done=days.filter(function(d){return d.locked});
+  var ar=document.getElementById('archive');if(ar){var ap=[];old.forEach(function(d){d.picks.forEach(function(x){ap.push(x)})});var A=tally(ap);
+    ar.hidden=!old.length;ar.innerHTML='<b>'+esc(CFG.archive_label||'Earlier plays')+'</b>: '+A.w+'-'+A.l+(A.p?'-'+A.p:'')+' over '+old.length+' nights. The record was reset when the model was upgraded on '+new Date(st0+'T12:00:00').toLocaleDateString([],{month:'short',day:'numeric'})+'. Every earlier play is listed at the bottom of this page.';
+    document.getElementById('archiveWrap').hidden=!old.length;
+    document.getElementById('archiveList').innerHTML=old.slice().reverse().map(function(d){var t=tally(d.picks);return '<div class="aday"><span>'+esc(d.label)+'</span><span>'+t.w+'-'+t.l+'</span></div><ul class="alist">'+d.picks.map(function(x){return '<li><span>'+esc(x.n)+' '+(x.side==='OVER'?'Higher':'Lower')+' '+x.line+' '+esc(ST[x.st]||x.st)+'</span><span class="r'+(x.result||'')+'">'+(x.result?({W:'✓ Win',L:'✗ Loss',P:'Push',V:'Void'})[x.result]:'')+(x.actual!=null&&x.result!=='V'?' ('+x.actual+')':'')+'</span></li>'}).join('')+'</ul>'}).join('')}
   var all=[];done.forEach(function(d){d.picks.forEach(function(x){all.push(x)})});
   var T=tally(all);
   document.getElementById('stats').innerHTML=

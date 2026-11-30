@@ -141,7 +141,10 @@ def grade(hist,d):
 
 def summary(hist):
     days=[];W=L=P=0
+    cfg=json.load(open(os.path.join(ROOT,'data','config.json'))) if os.path.exists(os.path.join(ROOT,'data','config.json')) else {}
+    start=cfg.get('record_start','')
     for k in sorted(hist,reverse=True):
+        if k<start: continue                     # record was reset; earlier nights stay on the results page as an archive
         v=hist[k]
         if not v.get('locked'): continue
         w=sum(x.get('result')=='W' for x in v['picks']); l=sum(x.get('result')=='L' for x in v['picks']); pu=sum(x.get('result')=='P' for x in v['picks'])
