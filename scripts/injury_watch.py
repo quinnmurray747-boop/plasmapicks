@@ -49,7 +49,7 @@ def main():
             t=tm(((a.get('team') or {}).get('abbreviation')) or '')
             p=players.get(nm(name))
             if not t and p: t=p['t']
-            if st=='out' and t in state: out.append((p['n'] if p else name,t))
+            if st in ('out','doubtful') and t in state: out.append((p['n'] if p else name,t))   # doubtful players almost never play
     print('out on today\'s slate:',', '.join(f'{n} ({t})' for n,t in out) or 'none')
     op=os.path.join(ROOT,'data','out.json'); O=json.load(open(op)) if os.path.exists(op) else {}
     known={nm(n) for n in O.get(today,[])}
