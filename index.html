@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PlasmaPicks · NBA player props</title>
-<meta name="description" content="Daily NBA player-prop projections priced against DraftKings and FanDuel, with a tracked Top 10.">
+<meta name="description" content="Daily NBA player-prop projections priced against DraftKings and FanDuel, with a tracked Top 5.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PlasmaPicks">
 <meta property="og:url" content="https://plasmapicks.com/">
 <meta property="og:title" content="PlasmaPicks · NBA player props">
-<meta property="og:description" content="Daily NBA player-prop projections priced against DraftKings and FanDuel, with a tracked Top 10.">
+<meta property="og:description" content="Daily NBA player-prop projections priced against DraftKings and FanDuel, with a tracked Top 5.">
 <meta property="og:image" content="https://plasmapicks.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -375,7 +375,7 @@ footer a{color:var(--accent)}
   .panel{padding:14px;border-radius:14px;gap:10px}
   h2,legend{font-size:14px}
   .slatehead{gap:4px 8px}
-  /* Top 10 and the games: swipe sideways instead of a long stack */
+  /* Top 5 and the games: swipe sideways instead of a long stack */
   .picks,.games{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:0 -14px;padding:2px 14px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .picks::-webkit-scrollbar,.games::-webkit-scrollbar{display:none}
   .pick{flex:0 0 78%;scroll-snap-align:start}
@@ -424,7 +424,7 @@ footer a{color:var(--accent)}
   <div class="topright">
   <a class="discord" href="https://discord.gg/JGDGrSrNk" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg><span class="long">Join the Discord for Premium</span><span class="short">Premium Discord</span></a>
   <div class="recwrap">
-    <button type="button" class="record" id="recBtn" aria-expanded="false" aria-controls="recPop"><span>Top 10 Record</span><b id="recVal">0-0</b></button>
+    <button type="button" class="record" id="recBtn" aria-expanded="false" aria-controls="recPop"><span>Top 5 Record</span><b id="recVal">0-0</b></button>
     <div class="recpop" id="recPop" hidden></div>
   </div>
   </div>
@@ -442,7 +442,7 @@ footer a{color:var(--accent)}
 </header>
 <div class="tabpane" id="tabNBA">
 <section class="panel top5" id="nbaTop5" hidden>
-  <div class="slatehead"><h2>Top 10 plays · NBA</h2><span id="lockCd"></span><span id="nbaTopSub"></span></div>
+  <div class="slatehead"><h2>Top 5 plays · NBA</h2><span id="lockCd"></span><span id="nbaTopSub"></span></div>
   <div class="picks" id="nbaTopCards"></div>
   <p class="swipehint">Swipe for all 10 →</p>
   <p class="notes" style="padding:0">The ten biggest edges on <span class="bkname">Underdog</span> lines: one per player, no more than three from a game. Tap a card to open the player. They are set at 11 PM CT the night before, refreshed at midnight and 8:00 AM, and get one final update at 4:00 PM CT with the latest lines and injury news. After that, only a player ruled out before tip changes a play. The board below keeps updating until tip-off.</p>
@@ -460,7 +460,7 @@ footer a{color:var(--accent)}
 <form class="panel" id="f" autocomplete="off">
   <fieldset><legend>Player and prop</legend>
     <div class="row">
-      <label>Player <small>Tap a player in the slate, the Top 10 or the board</small><input id="p_name" type="text" readonly tabindex="-1"></label><datalist id="playerList"></datalist>
+      <label>Player <small>Tap a player in the slate, the Top 5 or the board</small><input id="p_name" type="text" readonly tabindex="-1"></label><datalist id="playerList"></datalist>
       <label>Stat <small>Pick any prop for this player</small><select id="p_stat"></select></label>
     </div>
     <div class="filled" id="fillNote" hidden></div>
@@ -570,7 +570,7 @@ footer a{color:var(--accent)}
 </section>
 </div>
 <footer>
-  <a href="results.html">Top 10 results</a> · <a href="https://discord.gg/JGDGrSrNk" target="_blank" rel="noopener noreferrer">Discord</a><br>
+  <a href="results.html">Top 5 results</a> · <a href="https://discord.gg/JGDGrSrNk" target="_blank" rel="noopener noreferrer">Discord</a><br>
   Estimates, not guarantees. The simulation's spreads, matchup swing, blowout effects and scoring sensitivity are default assumptions, and a projection is only as good as the minutes and injury information entered. 21+. Gambling problem? Call 1-800-GAMBLER.
 </footer>
 </div>
@@ -970,13 +970,13 @@ var FBTOP=FBTOP||null;
     R.days.forEach(function(d){d.picks.forEach(function(x){if(x.live)live++;if(x.result&&!x._b){if(x.result==='W')W++;else if(x.result==='L')L++;else if(x.result==='P')P++}})});
     var n=W+L;
     v.textContent=W+'-'+L+(P?'-'+P:'')+(n?' · '+Math.round(100*W/n)+'%':'');
-    b.classList.toggle('islive',live>0);b.title=live?live+' Top 10 plays in progress':'';
+    b.classList.toggle('islive',live>0);b.title=live?live+' Top 5 plays in progress':'';
     var keep=pop.scrollTop;
-    pop.innerHTML='<p class="rechead">The Top 10 is set at 11 PM CT the night before, refreshed at midnight and 8:00 AM, and gets one final update at 4:00 PM CT. After that, only a player ruled out before tip changes a play. Plays are graded live from the box score as each one hits or misses. Pushes and players who sit out don\'t count.</p>'+
+    pop.innerHTML='<p class="rechead">The Top 5 is set at 11 PM CT the night before, refreshed at midnight and 8:00 AM, and gets one final update at 4:00 PM CT. After that, only a player ruled out before tip changes a play. Plays are graded live from the box score as each one hits or misses. Pushes and players who sit out don\'t count.</p>'+
      (R.days.length?R.days.map(function(d){var w=cnt(d.picks,'W'),l=cnt(d.picks,'L'),p=cnt(d.picks,'P');
        return '<div class="recday"><b>'+esc(d.label)+'</b><span>'+w+'-'+l+(p?'-'+p:'')+'</span></div><ul>'+d.picks.map(function(x){
          var r=x.live?'<i class="livedot"></i>'+x.actual+' · '+esc(x.clock||'Live'):x.result?(MK[x.result]||x.result)+(x.actual!=null&&x.result!=='V'?' ('+x.actual+')':''):'Pending';
-         return '<li class="r'+(x.live?'Live':(x.result||''))+'"><span>'+esc(x.n)+' '+(x.side==='OVER'?'Higher':'Lower')+' '+x.line+' '+(ST[x.st]||x.st)+'</span><span>'+r+'</span></li>'}).join('')+'</ul>'}).join(''):'<p class="rechead">No graded plays yet. Tonight\'s Top 10 is the first to count.</p>')+
+         return '<li class="r'+(x.live?'Live':(x.result||''))+'"><span>'+esc(x.n)+' '+(x.side==='OVER'?'Higher':'Lower')+' '+x.line+' '+(ST[x.st]||x.st)+'</span><span>'+r+'</span></li>'}).join('')+'</ul>'}).join(''):'<p class="rechead">No graded plays yet. Tonight\'s Top 5 is the first to count.</p>')+
      '<a class="reslink" href="results.html">See the full results →</a>';
     pop.scrollTop=keep;
   }
@@ -1066,7 +1066,7 @@ function badge(n,t){var c=TCOL[t]||['6d28d9','ffffff'],a='#'+c[0],b='#'+c[1],ini
   ini=(ini[0]||'?').charAt(0)+(ini.length>1?ini[ini.length-1].charAt(0):'');
   var stripe=lum(a)<.12?b:a;
   return {html:'<span class="pbadge" style="background:'+a+';border-color:'+b+';color:'+(lum(a)>.6?'#1a0b2e':'#fff')+'"><b>'+esc(ini.toUpperCase())+'</b>'+(j!=null?'<i>#'+esc(j)+'</i>':'')+'</span>',stripe:stripe}}
-/* one-line reason for a Top 10 play: the strongest of recent form and the position matchup that backs it */
+/* one-line reason for a Top 5 play: the strongest of recent form and the position matchup that backs it */
 function reasonFor(p,r,g){
   var st=STATS[r.st]?STATS[r.st].short:r.st,over=r.side==='OVER',best=null;
   var rc=recentFor(p,r.st);if(rc.recent){var a=rc.recent.split(',').map(Number),av=a.reduce(function(x,y){return x+y},0)/a.length,m=(over?av-r.line:r.line-av)/r.line;
@@ -1075,7 +1075,7 @@ function reasonFor(p,r,g){
   if(d){var m2=over?d.ratio-1:1-d.ratio;if(m2>=.04&&(!best||m2>best.m))best={m:m2,t:opp+' allows '+d.v.toFixed(1)+' '+st+' to '+({PG:'point guards',SG:'shooting guards',SF:'small forwards',PF:'power forwards',C:'centers'}[d.pos]||d.pos+'s')+', '+Math.round(Math.abs(d.ratio-1)*100)+'% '+(d.ratio>1?'above':'below')+' average'}}
   return best?best.t:'Projects '+r.proj.toFixed(1)+' against a '+r.line+' line';
 }
-/* live result stamps on the Top 10 cards */
+/* live result stamps on the Top 5 cards */
 var TOPLIVE=null;
 function paintStamps(){if(!FBTOP||!FBTOP.picks)return;
   FBTOP.picks.forEach(function(x){var el=document.querySelector('.stamp[data-k="'+(x.n+'|'+x.st).replace(/"/g,'\\"')+'"]');if(!el)return;var card=el.closest('.pick');
@@ -1085,14 +1085,14 @@ function paintStamps(){if(!FBTOP||!FBTOP.picks)return;
 }
 function watchTop(){if(TOPLIVE||!window.PPLive||!FBTOP||!FBTOP.locked||!FBTOP.picks)return;
   TOPLIVE=PPLive.watch([{date:FBTOP.date,picks:FBTOP.picks}],function(){paintStamps();renderTonight()})}
-/* "Tonight" strip: slate, Top 10 status, last night, record */
+/* "Tonight" strip: slate, Top 5 status, last night, record */
 function renderTonight(){var box=$('tonight');if(!box||!slate)return;box.hidden=false;
   var R=window.__rec,last=null,rec=$('recVal')?$('recVal').textContent:'';
   if(R)R.days.forEach(function(d){if(!last&&d.date<slate.date&&d.picks.some(function(x){return x.result&&x.result!=='V'}))last=d});
   var lw=0,ll=0;if(last)last.picks.forEach(function(x){if(x.result==='W')lw++;if(x.result==='L')ll++});
   var tw=0,tl=0,tlv=0;if(FBTOP&&FBTOP.date===slate.date&&FBTOP.picks)FBTOP.picks.forEach(function(x){if(x.result==='W')tw++;if(x.result==='L')tl++;if(x.live)tlv++});
   var lk=($('lockCd')?$('lockCd').textContent:'').replace(/^Picks lock in/,'Locks in');
-  var sd=new Date(slate.date+'T12:00:00'),it=[['Slate',sd.toLocaleDateString([],{weekday:'long',month:'short',day:'numeric'})],['Games',String(slate.games.length)],['Top 10',(tw+tl||tlv)?tw+'-'+tl+(tlv?' · '+tlv+' live':''):(lk||'Building')]];
+  var sd=new Date(slate.date+'T12:00:00'),it=[['Slate',sd.toLocaleDateString([],{weekday:'long',month:'short',day:'numeric'})],['Games',String(slate.games.length)],['Top 5',(tw+tl||tlv)?tw+'-'+tl+(tlv?' · '+tlv+' live':''):(lk||'Building')]];
   if(last){var ld=new Date(last.date+'T12:00:00'),yd=new Date(slate.date+'T12:00:00');yd.setDate(yd.getDate()-1);it.push([ld.toDateString()===yd.toDateString()?'Last night':'Last slate · '+ld.toLocaleDateString([],{weekday:'short'}),lw+'-'+ll])}
   if(rec)it.push(['Record',rec]);
   $('tstrip').innerHTML=it.map(function(x){return '<div><span>'+esc(x[0])+'</span><b>'+esc(x[1])+'</b></div>'}).join('');
@@ -1115,7 +1115,7 @@ function renderNbaTop(){
   var fixed=!window.__forceTop5&&FBTOP&&slate&&FBTOP.date===slate.date&&FBTOP.picks&&FBTOP.picks.length?FBTOP.picks:null;
   if(fixed)fixed.forEach(function(r){var p=findPlayer(r.n);if(!p)return;var gi=-1;slate.games.forEach(function(g,i){if(g.home===p.t||g.away===p.t)gi=i});out.push({r:r,p:p,g:slate.games[gi]})});
   if(!fixed)(udRows||[]).forEach(function(r){
-    if(out.length>=10||!(r.edge>=10)||r.mult<1.6||r.mult>2.1||seen[r.n])return;   // 10%+ edge only: under 10 went 4-9 in the first week
+    if(out.length>=5||!(r.edge>=10)||r.mult<1.6||r.mult>2.1||seen[r.n])return;   // 10%+ edge only: under 10 went 4-9 in the first week
     var ob=otherBooks(findPlayer(r.n)||{n:r.n},r.st).map(function(b){return +b.line}).filter(function(L){return L>0}).sort(function(a,b){return a-b});
     if(ob.length){var med=ob[Math.floor(ob.length/2)];if(r.side==='OVER'?med<=r.line-1:med>=r.line+1)return}   // other books moved a point+ against us: they know something
     var cl=(r.side==='OVER'?r.proj-r.line:r.line-r.proj)/r.line;if(cl<.08)return;        // projection must clear the line by 8%+, not just the price
@@ -1292,7 +1292,7 @@ function renderCtx(){
     if(me){var R=dvpRank(opp,me,st);h+='<p class="notes" style="padding:0;color:var(--ink)">'+esc(opp)+' allows <b>'+R.v.toFixed(1)+' '+esc(STATS[st].name.toLowerCase())+'</b> a game to '+POSL[me]+' ('+esc(p.n)+' is listed '+POSN[me]+'), the <b style="color:'+(R.rank<=10?'var(--good)':R.rank>=21?'var(--bad)':'var(--ink)')+'">'+ordn(R.rank)+'-most</b> in the NBA. League average: '+R.avg.toFixed(1)+'.</p>'}
     h+='<div class="tw"><table><thead><tr><th>Position</th><th class="n">Allowed per game</th><th class="n">League avg</th><th class="n">Rank</th></tr></thead><tbody>'+
       [1,2,3,4,5].map(function(k){var R=dvpRank(opp,k,st);return '<tr'+(k===me?' class="best"':'')+'><td>'+POSN[k]+(k===me?' <small style="color:var(--accent)">his position</small>':'')+'</td><td class="n">'+R.v.toFixed(1)+'</td><td class="n">'+R.avg.toFixed(1)+'</td><td class="n" style="color:'+(R.rank<=10?'var(--good)':R.rank>=21?'var(--bad)':'var(--ink)')+'">'+ordn(R.rank)+'</td></tr>'}).join('')+
-      '</tbody></table></div><p class="notes" style="padding:0">Green = top 10 most allowed (a soft matchup for overs), red = bottom 10. Positions are Basketball-Reference\'s.</p>';
+      '</tbody></table></div><p class="notes" style="padding:0">Green = top-10 most allowed (a soft matchup for overs), red = bottom 10. Positions are Basketball-Reference\'s.</p>';
   }
   box.innerHTML=h;
 }

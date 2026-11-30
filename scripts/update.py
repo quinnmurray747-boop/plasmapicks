@@ -53,13 +53,13 @@ def main(box_path):
         s,n=re.subn(r'(<script id="%s" type="application/json">).*?(</script>)'%tag,lambda m:m.group(1)+blob+m.group(2),s,count=1,flags=re.S)
         assert n==1, tag
     open(p,'w',encoding='utf-8').write(s)
-    # ---- Top 10: compute with the page itself, lock before the first tip, grade past days ----
+    # ---- Top 5: compute with the page itself, lock before the first tip, grade past days ----
     top=json.loads(subprocess.run(['node',os.path.join(HERE,'top5.js'),p],capture_output=True,text=True,timeout=180).stdout or '[]')
     rp=os.path.join(ROOT,'data','picks.json')
     hist=json.load(open(rp)) if os.path.exists(rp) else {}
     day=hist.get(today.isoformat())
     tip=odds.get('first_tip')
-    # The Top 10 is set in stone by the 11 PM CT run the night before. Later runs only refresh the board.
+    # The Top 5 is set in stone by the 11 PM CT run the night before. Later runs only refresh the board.
     lock=dt.datetime.combine(today-dt.timedelta(days=1),dt.time(23,0),ZoneInfo('America/Chicago'))
     if tip: lock=min(lock,dt.datetime.fromisoformat(tip))
     lock_iso=lock.astimezone(dt.timezone.utc).isoformat()
@@ -68,7 +68,7 @@ def main(box_path):
     if top and not (day and day.get('locked')):
         if not day or not started: hist[today.isoformat()]={'label':label,'picks':top,'locked':started,'first_tip':tip,'lock_at':lock_iso}
         else: hist[today.isoformat()]={'label':label,'picks':top,'locked':True,'first_tip':tip,'lock_at':lock_iso}   # lock with the latest numbers
-    # Refreshes between the 11 PM set and the 4 PM final: 12:00 AM and 8:00 AM CT. Each rebuilds the Top 10 once with
+    # Refreshes between the 11 PM set and the 4 PM final: 12:00 AM and 8:00 AM CT. Each rebuilds the Top 5 once with
     # the props posted since (no games have tipped at these hours). A run that misses its window still catches up later.
     md=hist.get(today.isoformat())
     if md and md.get('locked') and not md.get('final') and today==now.date() and top:
@@ -77,7 +77,7 @@ def main(box_path):
                 md['first_set']=md.get('first_set') or md['picks']; md['picks']=top; md[key]=now.isoformat(timespec='minutes')
                 if key=='refresh_8am': md.setdefault('midnight','skipped')
                 print('REFRESH',key,[x['n'] for x in top]); break
-    # 4:00 PM CT final update: rebuild today's locked Top 10 once with the latest lines and injuries.
+    # 4:00 PM CT final update: rebuild today's locked Top 5 once with the latest lines and injuries.
     # Plays in games that have already tipped stay as they are. After this only an Out before tip changes a play.
     day=hist.get(today.isoformat())
     final_at=now.replace(hour=16,minute=0,second=0,microsecond=0)          # 4:00 PM CT, or 30 min before an earlier first tip
@@ -98,12 +98,12 @@ def main(box_path):
             keep=[x for x in day['picks'] if x['t'] in started or x.get('result')]; per={}
             for x in keep: per[gi.get(x['t'])]=per.get(gi.get(x['t']),0)+1
             for x in top:
-                if len(keep)>=10: break
+                if len(keep)>=5: break
                 if x['t'] in started or any(y['n']==x['n'] for y in keep) or per.get(gi.get(x['t']),0)>=3: continue
                 keep.append(x); per[gi.get(x['t'])]=per.get(gi.get(x['t']),0)+1
             day['overnight']=day.get('overnight') or day['picks']; day['picks']=keep
             day['final']=True; day['final_at']=now.isoformat(timespec='minutes')
-            print('FINAL 4 PM Top 10:',[x['n'] for x in keep])
+            print('FINAL 4 PM Top 5:',[x['n'] for x in keep])
         except Exception as e: print('final update failed, will retry:',e)
     # injury re-pick: replace locked plays hurt by a late Out, using fresh numbers, only from games that haven't tipped
     drop={x for x in os.environ.get('REPICK_DROP','').split(';') if x}; skip={x for x in os.environ.get('REPICK_SKIP','').split(';') if x}
@@ -113,7 +113,7 @@ def main(box_path):
         keep=[x for x in day['picks'] if x['n'] not in drop]; per={}
         for x in keep: per[gi.get(x['t'])]=per.get(gi.get(x['t']),0)+1
         for x in top:
-            if len(keep)>=10: break
+            if len(keep)>=5: break
             if x['t'] in skip or any(y['n']==x['n'] for y in keep) or per.get(gi.get(x['t']),0)>=3: continue
             keep.append(dict(x,repick='Replaced after injury news')); per[gi.get(x['t'])]=per.get(gi.get(x['t']),0)+1
         day['picks']=keep; day.setdefault('repicks',[]).append({'at':now.isoformat(timespec='minutes'),'dropped':sorted(drop)})
@@ -132,7 +132,7 @@ def main(box_path):
         assert n==1, tag
     open(p,'w',encoding='utf-8').write(s)
     json.dump(fb,open(os.path.join(ROOT,'data','slate.json'),'w',encoding='utf-8'),ensure_ascii=False)
-    print('OK', len(odds['games']),'games | Top 10:', ', '.join(f"{x['n']} {x['side']} {x['line']} {x['st']}" for x in fb['top5']), '| record', rec['w'],'-',rec['l'],'-',rec['p'])
+    print('OK', len(odds['games']),'games | Top 5:', ', '.join(f"{x['n']} {x['side']} {x['line']} {x['st']}" for x in fb['top5']), '| record', rec['w'],'-',rec['l'],'-',rec['p'])
 
 COLS={'pts':['points'],'reb':['rebounds'],'ast':['assists'],'tpm':['three_point_field_goals_made'],'pra':['points','rebounds','assists'],
       'pr':['points','rebounds'],'pa':['points','assists'],'ra':['rebounds','assists']}

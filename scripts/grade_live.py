@@ -1,4 +1,4 @@
-"""Grades locked Top 10 plays from ESPN box scores while games are on, and saves the results.
+"""Grades locked Top 5 plays from ESPN box scores while games are on, and saves the results.
 An Over is a win once it passes the line, an Under a loss once it passes; the rest settle at the final."""
 import json, os, re, sys, unicodedata, requests
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

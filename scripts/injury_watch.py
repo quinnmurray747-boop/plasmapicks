@@ -1,5 +1,5 @@
 """Game-day injury watch. Reads ESPN's NBA injury report, adds anyone ruled Out on today's slate to data/out.json,
-and works out which locked Top 10 plays a new Out affects (the player himself, or a major teammate) in games that
+and works out which locked Top 5 plays a new Out affects (the player himself, or a major teammate) in games that
 haven't tipped. Prints REPICK_DROP / REPICK_SKIP lines for the workflow, which re-runs the update to replace them."""
 import json, os, re, sys, datetime as dt, unicodedata, requests
 from zoneinfo import ZoneInfo

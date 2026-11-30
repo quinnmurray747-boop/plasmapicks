@@ -1,4 +1,4 @@
-/* PlasmaPicks live grading: checks ESPN box scores in the visitor's browser and grades each Top 10 leg
+/* PlasmaPicks live grading: checks ESPN box scores in the visitor's browser and grades each Top 5 leg
    as soon as it is decided. An Over wins the moment the stat passes the line; an Under loses the moment
    it does. Everything else is settled when the game goes final. Players who don't play are voided. */
 (function(){
