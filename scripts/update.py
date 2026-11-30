@@ -17,8 +17,12 @@ def main(box_path):
     teams=build_stats.teams_str(d,today)
     problems=[]
     if not odds['games']: problems.append('no games found for today')
-    for g in odds['games']:
-        if g[3] is None or g[4] is None: problems.append(f'missing spread/total for {g[0]}@{g[1]}')
+    tot=[g[4] for g in odds['games'] if g[4] is not None]
+    for g in odds['games']:   # a game without a spread/total yet uses a pick'em spread and the slate's average total instead of blocking the update
+        if g[3] is None or g[4] is None:
+            print(f'warning: no spread/total yet for {g[0]}@{g[1]}, using defaults')
+            if g[3] is None: g[3]=0.0
+            if g[4] is None: g[4]=round(sum(tot)/len(tot),1) if tot else 229.5
     if problems:
         print('NOT PUBLISHED:', '; '.join(problems)); sys.exit(1)
     # players ruled out by hand (data/out.json: {"YYYY-MM-DD": ["Name", ...]}), since the free odds feed has no injury report
