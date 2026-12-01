@@ -1445,7 +1445,9 @@
     "edge": 10.14,
     "proj": 30.92,
     "h": "23.8 (5)",
-    "repick": "Replaced after injury news"
+    "repick": "Replaced after injury news",
+    "result": "L",
+    "actual": 26
    }
   ],
   "locked": true,
