@@ -53,6 +53,7 @@ def splits(d):
     gp=P.groupby(['op','game_id','pos'])[cols].sum().reset_index(); ng=d.groupby('tm').game_id.nunique(); dvp={}
     for t in ng.index:
         x=gp[gp.op==t]; dvp[t]={p:[round(float(v),2) for v in x[x.pos==p][cols].sum()/ng[t]] for p in range(1,6)}
+        dvp[t]['n']=int(ng[t])
     return {'asof':str(d.date.max()),'games':int(d.game_id.nunique()),'logs':logs,'dvp':dvp}
 
 if __name__=='__main__':
