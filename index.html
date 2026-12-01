@@ -415,6 +415,77 @@ footer a{color:var(--accent)}
 .l10axis small{font-size:9.5px;opacity:.75}
 .l10note{margin:2px 0 0;font-size:11.5px;color:var(--muted)}
 @media(max-width:700px){.l10chart,.l10axis{gap:3px}.l10v{font-size:10px}.l10axis{font-size:9.5px}.l10axis small{display:none}}
+
+/* ================= Top Plays theme ================= */
+.top5{position:relative;overflow:hidden;border-color:var(--line2)}
+.top5::before{content:"";position:absolute;inset:-1px -1px auto -1px;height:3px;background:var(--accent)}
+.top5 .tp-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:nowrap;margin-bottom:16px}
+.top5 .tp-title{display:flex;align-items:center;gap:12px;min-width:0}
+.top5 .tp-logo{flex:0 0 auto;display:grid;place-items:center;width:40px;height:40px;border-radius:11px;background:var(--accent)}
+.top5 .tp-logo svg{width:24px;height:24px;fill:none;stroke:var(--plum);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.top5 .tp-head h2{font-family:var(--display);font-style:normal;font-weight:400;font-size:26px;letter-spacing:.02em;text-transform:uppercase;line-height:1;margin:0;color:var(--ink)}
+.top5 .tp-head h2::before{display:none}
+.top5 .tp-head p{margin:5px 0 0;font-size:12.5px;color:var(--muted)}
+.top5 .tp-head #lockCd{flex:0 0 auto}
+.top5 .picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.top5 .picks[data-n="1"]{grid-template-columns:minmax(300px,420px)}
+.top5 .picks[data-n="2"]{grid-template-columns:repeat(2,minmax(300px,1fr))}
+.top5 .pick.tpick{display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:18px 18px 16px;border-radius:18px;border:1px solid var(--line);border-left:1px solid var(--line);
+  background:radial-gradient(130% 90% at 0% 0%,color-mix(in srgb,var(--tc) 26%,transparent),transparent 58%),var(--panel2);box-shadow:inset 0 1px 0 rgba(255,255,255,.05);transform:none;text-align:left;position:relative;overflow:hidden}
+.top5 .pick.tpick::after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--tc)}
+.top5 .pick.tpick:hover{border-color:var(--line2);transform:translateY(-2px);box-shadow:0 16px 36px -22px rgba(192,132,252,.7)}
+.top5 .pick.tpbest{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 18px 44px -24px rgba(192,132,252,.85)}
+.top5 .tp-top{display:flex;align-items:center;gap:11px;min-width:0}
+.top5 .tp-rank{flex:0 0 auto;font-family:var(--display);font-size:30px;line-height:1;color:transparent;-webkit-text-stroke:1.4px var(--accent);letter-spacing:-.02em;width:42px}
+.top5 .tpbest .tp-rank{color:var(--accent);-webkit-text-stroke:0}
+.top5 .pick .who{font-size:16.5px;font-weight:800;line-height:1.15;min-width:0;flex:1}
+.top5 .pick .who i{display:block;font-style:normal;font-weight:600;font-size:12px;color:var(--muted);margin-top:3px;letter-spacing:.02em}
+.top5 .tp-tag{flex:0 0 auto;align-self:flex-start;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:4px 8px;border-radius:999px;background:var(--accent);color:var(--plum)}
+.top5 .tp-tag.staff{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.top5 .tp-bet{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:rgba(10,5,22,.45);border:1px solid var(--line)}
+.top5 .tp-dir{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:6px 10px 6px 7px;border-radius:999px}
+.top5 .tp-dir svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.top5 .tp-bet.up .tp-dir{background:var(--accent);color:var(--plum)}
+.top5 .tp-bet.dn .tp-dir{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.top5 .tp-line{font-family:var(--display);font-size:32px;line-height:1;color:var(--ink);letter-spacing:-.01em}
+.top5 .tp-stat{font-size:13px;font-weight:700;color:var(--muted);line-height:1.15;min-width:0}
+.top5 .tp-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.top5 .tp-metrics span,.top5 .tp-foot span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.top5 .tp-metrics em,.top5 .tp-foot em{font-style:normal;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top5 .tp-metrics b{font-family:var(--mono);font-size:18px;font-weight:700;color:var(--ink)}
+.top5 .tp-metrics b.up{color:#4ade80}
+.top5 .emeter{margin-top:-4px}
+.top5 .emeter .ebar{height:5px;background:rgba(255,255,255,.07)}
+.top5 .emeter .ebar i{background:#4ade80}
+.top5 .pick .reason{font-size:13.5px;line-height:1.4;color:var(--ink);opacity:1;border-left:0;padding:0 0 0 22px;position:relative}
+.top5 .pick .reason::before{content:"";position:absolute;left:0;top:3px;width:14px;height:14px;border-radius:4px;background:var(--accent);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 17l6-6 4 4 6-7' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 17l6-6 4 4 6-7' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.top5 .pick .best{align-self:flex-start}
+.top5 .tp-foot{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-top:12px;margin-top:auto;border-top:1px solid var(--line)}
+.top5 .tp-foot b{font-family:var(--mono);font-size:14px;font-weight:700;color:var(--ink)}
+.top5 .tp-foot small{font-size:10.5px;color:var(--muted)}
+.top5 .pick .stamp{align-self:flex-start;margin:-4px 0 -2px}
+.top5 .pick.isW .tp-bet{border-color:rgba(74,222,128,.5)}
+.top5 .pick.isL .tp-bet{border-color:rgba(248,113,113,.45)}
+.top5 .tp-notes{margin-top:14px;padding:0;font-size:12.5px;line-height:1.5}
+.top5 .tp-tag{position:absolute;top:0;right:18px;border-radius:0 0 9px 9px;padding:5px 10px 5px;z-index:1}
+.top5 .tp-tag.staff{background:var(--panel);color:var(--accent);box-shadow:inset 0 -1px 0 var(--accent),inset 1px 0 0 var(--accent),inset -1px 0 0 var(--accent)}
+.top5 .pick.tptag{padding-top:30px}
+.top5 .tp-num{display:flex;flex-direction:column;gap:3px;min-width:0}
+.top5 .tp-stat{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top5 .tp-bet{gap:14px}
+.top5 .pick.tpick{background:radial-gradient(130% 90% at 0% 0%,color-mix(in srgb,var(--tc) 18%,transparent),transparent 58%),var(--panel2)}
+@media (max-width:700px){
+  .top5 .tp-head h2{font-size:22px}
+  .top5 .tp-logo{width:34px;height:34px;border-radius:10px}.top5 .tp-logo svg{width:20px;height:20px}
+  .top5 .picks,.top5 .picks[data-n]{display:flex;grid-template-columns:none}
+  .top5 .pick.tpick{flex:0 0 86%;padding:16px}
+  .top5 .pick.tptag{padding-top:36px}
+  .top5 .picks[data-n="1"] .pick.tpick{flex-basis:100%}
+  .top5 .tp-line{font-size:28px}
+  .top5 .tp-metrics b{font-size:16px}
+}
 </style>
 </head>
 <body>
@@ -443,10 +514,13 @@ footer a{color:var(--accent)}
 </header>
 <div class="tabpane" id="tabNBA">
 <section class="panel top5" id="nbaTop5" hidden>
-  <div class="slatehead"><h2>Top Plays · NBA</h2><span id="lockCd"></span><span id="nbaTopSub"></span></div>
+  <div class="slatehead tp-head">
+    <div class="tp-title"><span class="tp-logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg></span><div><h2>Top Plays</h2><p id="nbaTopSub"></p></div></div>
+    <span id="lockCd"></span>
+  </div>
   <div class="picks" id="nbaTopCards"></div>
-  <p class="swipehint">Swipe for all 10 →</p>
-  <p class="notes" style="padding:0">The ten biggest edges on <span class="bkname">Underdog</span> lines: one per player, no more than three from a game. Tap a card to open the player. They are set at 11 PM CT the night before, refreshed at midnight and 8:00 AM, and get one final update at 4:00 PM CT with the latest lines and injury news. After that, only a player ruled out before tip changes a play. The board below keeps updating until tip-off.</p>
+  <p class="swipehint" id="tpSwipe"></p>
+  <p class="notes tp-notes">Up to five plays a day, each clearing a 10% edge on <span class="bkname">DraftKings</span> lines, one per player and no more than three from a game. Set at 11 PM CT, refreshed at midnight and 8 AM, final at 4 PM. After that, only a player ruled out before tip changes a play. Tap a card for the full breakdown.</p>
 </section>
 <div class="example" id="exampleNote"><b>Example loaded:</b> Desmond Bane points, ORL @ UTA, Nov. 11. His game log is real. The book prices, game total, spread, team scoring and matchup rank are placeholders. Replace them, or press <b>Clear</b>.</div>
 
@@ -1135,10 +1209,22 @@ function renderNbaTop(){
   });
   window.__top5=out.map(function(x){var r=x.r;return {n:r.n,t:r.t,st:r.st,side:r.side,line:r.line,mult:+r.mult.toFixed(3),p:+r.p.toFixed(4),edge:+r.edge.toFixed(2),proj:+r.proj.toFixed(2),h:r.h||''}});
   if(!out.length){box.hidden=true;return}box.hidden=false;
-  $('nbaTopSub').textContent=(slate.label||'')+'. '+BK()+' lines read '+(udMeta.updated||'')+'.';tickLock();if(!lockTimer)lockTimer=setInterval(tickLock,30000);
-  $('nbaTopCards').innerHTML=out.map(function(x,i){var r=x.r,g=x.g,opp=g?(g.home===x.p.t?'vs '+g.away:'@ '+g.home):'';
-    var bd=badge(r.n,x.p.t);
-    return '<button type="button" class="pick tpick" style="--tc:'+bd.stripe+'" data-udp="'+esc(r.n)+'" data-uds="'+r.st+'"><span class="phead"><span class="rk">'+(i+1)+'</span>'+bd.html+'<span class="who">'+esc(r.n)+' <i>'+esc(x.p.t)+' '+opp+'</i></span></span><span class="stamp" data-k="'+esc(r.n+'|'+r.st)+'"></span><span class="what">'+(r.side==='OVER'?'Higher':'Lower')+' '+r.line+' '+esc(STATS[r.st].short)+'</span><span class="nums"><b>'+r.mult.toFixed(2)+'x</b><b>'+Math.round(r.p*100)+'% chance</b></span><span class="emeter" title="Edge over the break-even price"><span class="ebar"><i style="width:'+Math.max(8,Math.min(100,r.edge/18*100)).toFixed(0)+'%"></i></span><em>'+sgn(r.edge)+' edge</em></span><span class="reason">'+(r.staff?'<b class="staff">Staff pick</b> '+esc(r.note||''):esc(reasonFor(x.p,r,g)))+'</span>'+bestPrice(x.p,r)+'<span class="why">Avg '+(statAvg(x.p,r.st)!=null?(+statAvg(x.p,r.st)).toFixed(1):'–')+' · vs opp '+esc(r.h||'N/A')+' · proj '+r.proj.toFixed(1)+'</span></button>'}).join('');
+  $('nbaTopSub').textContent=(slate.label||'')+' · '+BK()+' lines, read '+String(udMeta.updated||'').replace(/^.*?,\s*(?=\d+:)/,'')+'';tickLock();if(!lockTimer)lockTimer=setInterval(tickLock,30000);
+  $('nbaTopCards').innerHTML=out.map(function(x,i){var r=x.r,g=x.g,opp=g?(g.home===x.p.t?g.away:g.home):'',at=g?(g.home===x.p.t?'vs':'@'):'';
+    var bd=badge(r.n,x.p.t),over=r.side==='OVER',sa=statAvg(x.p,r.st),hm=String(r.h||'').match(/([\d.]+)\s*\((\d+)\)/);
+    var chev='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(over?'M5 15l7-7 7 7':'M5 9l7 7 7-7')+'"/></svg>';
+    return '<button type="button" class="pick tpick'+(i===0&&out.length>1?' tpbest':'')+(r.staff||(i===0&&out.length>1)?' tptag':'')+'" style="--tc:'+bd.stripe+'" data-udp="'+esc(r.n)+'" data-uds="'+r.st+'">'+
+      '<span class="tp-top"><span class="tp-rank">'+String(i+1).padStart(2,'0')+'</span>'+bd.html+'<span class="who">'+esc(r.n)+'<i>'+esc(x.p.t)+' '+at+' '+esc(opp)+'</i></span></span>'+
+      (r.staff?'<span class="tp-tag staff">Staff pick</span>':(i===0&&out.length>1?'<span class="tp-tag">Best play</span>':''))+
+      '<span class="stamp" data-k="'+esc(r.n+'|'+r.st)+'"></span>'+
+      '<span class="tp-bet '+(over?'up':'dn')+'"><span class="tp-dir">'+chev+(over?'Higher':'Lower')+'</span><span class="tp-num"><span class="tp-line">'+r.line+'</span><span class="tp-stat">'+esc(STATS[r.st].name)+'</span></span></span>'+
+      '<span class="tp-metrics"><span><em>Chance</em><b>'+Math.round(r.p*100)+'%</b></span><span><em>Payout</em><b>'+r.mult.toFixed(2)+'x</b></span><span><em>Edge</em><b class="up">'+sgn(r.edge)+'%</b></span></span>'+
+      '<span class="emeter" title="Edge over the break-even price"><span class="ebar"><i style="width:'+Math.max(6,Math.min(100,r.edge/18*100)).toFixed(0)+'%"></i></span></span>'+
+      '<span class="reason">'+(r.staff?esc(r.note||''):esc(reasonFor(x.p,r,g)))+'</span>'+bestPrice(x.p,r)+
+      '<span class="tp-foot"><span><em>Season</em><b>'+(sa!=null?(+sa).toFixed(1):'–')+'</b></span><span><em>Vs '+esc(opp||'opp')+'</em><b>'+(hm?hm[1]:'–')+'</b>'+(hm?'<small>'+hm[2]+' g</small>':'')+'</span><span><em>Projection</em><b>'+r.proj.toFixed(1)+'</b></span></span>'+
+      '</button>'}).join('');
+  $('nbaTopCards').dataset.n=out.length;
+  var sw=$('tpSwipe');if(sw)sw.textContent=out.length>1?'Swipe for all '+out.length+' →':'';
   paintStamps();renderTonight();watchTop();
 }
 $('nbaTop5').addEventListener('click',function(e){var t=e.target.closest('button');if(!t||!t.dataset.udp)return;var p=findPlayer(t.dataset.udp);if(!p)return;$('p_stat').value=t.dataset.uds;applyPlayer(p);$('f').scrollIntoView({block:'start'})});
