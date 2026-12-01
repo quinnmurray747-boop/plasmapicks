@@ -1553,44 +1553,72 @@
   "label": "Tuesday, Dec. 1",
   "picks": [
    {
-    "n": "Cedric Coward",
-    "t": "MEM",
-    "st": "ast",
-    "side": "UNDER",
-    "line": 3.5,
-    "mult": 1.781,
-    "p": 0.6013,
-    "edge": 3.98,
-    "proj": 2.3,
-    "h": "3.5 (2)",
-    "m": 0.184
-   },
-   {
-    "n": "Rui Hachimura",
-    "t": "LAC",
+    "n": "James Harden",
+    "t": "CLE",
     "st": "pts",
-    "side": "UNDER",
-    "line": 13.5,
-    "mult": 1.926,
-    "p": 0.5518,
-    "edge": 3.26,
-    "proj": 11.91,
-    "h": "10.0 (7)",
-    "m": 0.172
+    "side": "OVER",
+    "line": 19.5,
+    "mult": 1.833,
+    "p": 0.5813,
+    "edge": 3.58,
+    "proj": 26.68,
+    "h": "33.0 (4)",
+    "m": 0.078,
+    "staff": true
    },
    {
-    "n": "Jalen Smith",
-    "t": "CHI",
+    "n": "Tyrese Haliburton",
+    "t": "IND",
+    "st": "ast",
+    "side": "OVER",
+    "line": 6.5,
+    "mult": 1.699,
+    "p": 0.5611,
+    "edge": -2.75,
+    "proj": 9.5,
+    "h": "",
+    "m": 0.145,
+    "staff": true
+   },
+   {
+    "n": "Cam Spencer",
+    "t": "MEM",
+    "st": "reb",
+    "side": "OVER",
+    "line": 2.5,
+    "mult": 1.826,
+    "p": 0.5359,
+    "edge": -1.17,
+    "proj": 3,
+    "h": "",
+    "m": -0.072,
+    "staff": true
+   },
+   {
+    "n": "Nickeil Alexander-Walker",
+    "t": "ATL",
     "st": "pra",
-    "side": "UNDER",
-    "line": 22.5,
-    "mult": 1.833,
-    "p": 0.5758,
-    "edge": 3.03,
-    "proj": 19.58,
-    "h": "14.6 (8)",
-    "m": 0.163,
-    "repick": "Replaced after injury news"
+    "side": "OVER",
+    "line": 26.5,
+    "mult": 1.84,
+    "p": 0.5779,
+    "edge": 3.44,
+    "proj": 31.66,
+    "h": "22.6 (6)",
+    "m": 0.207
+   },
+   {
+    "n": "Ayo Dosunmu",
+    "t": "MIN",
+    "st": "pa",
+    "side": "OVER",
+    "line": 24.5,
+    "mult": 1.893,
+    "p": 0.5642,
+    "edge": 3.6,
+    "proj": 29.99,
+    "h": "18.0 (7)",
+    "m": 0.179
    }
   ],
   "locked": true,
@@ -1645,6 +1673,7 @@
      "Jalen Smith"
     ]
    }
-  ]
+  ],
+  "refresh_8am": "2026-12-01T08:01-06:00"
  }
 }
