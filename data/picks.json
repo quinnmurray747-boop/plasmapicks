@@ -1417,7 +1417,9 @@
     "p": 0.6289,
     "edge": 10.29,
     "proj": 42.69,
-    "h": "44.4 (5)"
+    "h": "44.4 (5)",
+    "result": "L",
+    "actual": 15
    },
    {
     "n": "Jeremiah Fears",
@@ -1432,7 +1434,9 @@
     "h": "",
     "need": 0.5653,
     "staff": true,
-    "note": "FanDuel line. Model: 56.8% vs 56.5% break-even, projects 20.7."
+    "note": "FanDuel line. Model: 56.8% vs 56.5% break-even, projects 20.7.",
+    "result": "W",
+    "actual": 21
    },
    {
     "n": "Julius Randle",
@@ -1542,7 +1546,8 @@
     "why": "Most of the Denver rotation ruled out",
     "at": "2026-11-30T16:52-06:00"
    }
-  ]
+  ],
+  "graded": true
  },
  "2026-12-01": {
   "label": "Tuesday, Dec. 1",
