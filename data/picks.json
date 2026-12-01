@@ -1558,6 +1558,130 @@
     "st": "pts",
     "side": "OVER",
     "line": 19.5,
+    "mult": 1.8,
+    "p": 0.519,
+    "edge": -3.65,
+    "proj": 19.1,
+    "h": "",
+    "m": 0.078,
+    "staff": true
+   },
+   {
+    "n": "Tyrese Haliburton",
+    "t": "IND",
+    "st": "ast",
+    "side": "OVER",
+    "line": 6.5,
+    "mult": 1.84,
+    "p": 0.5402,
+    "edge": -0.33,
+    "proj": 9.5,
+    "h": "",
+    "m": 0.145,
+    "staff": true
+   },
+   {
+    "n": "Cam Spencer",
+    "t": "MEM",
+    "st": "reb",
+    "side": "OVER",
+    "line": 2.5,
+    "mult": 1.775,
+    "p": 0.546,
+    "edge": -1.73,
+    "proj": 3,
+    "h": "",
+    "m": -0.072,
+    "staff": true
+   },
+   {
+    "n": "Nickeil Alexander-Walker",
+    "t": "ATL",
+    "st": "pts",
+    "side": "OVER",
+    "line": 20.5,
+    "mult": 1.962,
+    "p": 0.5401,
+    "edge": 3.04,
+    "proj": 24.03,
+    "h": "16.8 (6)",
+    "m": 0.215
+   },
+   {
+    "n": "Ayo Dosunmu",
+    "t": "MIN",
+    "st": "pra",
+    "side": "OVER",
+    "line": 27.5,
+    "mult": 1.833,
+    "p": 0.5785,
+    "edge": 3.29,
+    "proj": 34.83,
+    "h": "21.7 (7)",
+    "m": 0.178
+   }
+  ],
+  "locked": true,
+  "first_tip": "2026-12-02T00:00:00.000+00:00",
+  "lock_at": "2026-12-01T05:00:00+00:00",
+  "first_set": [
+   {
+    "n": "Cedric Coward",
+    "t": "MEM",
+    "st": "ast",
+    "side": "UNDER",
+    "line": 3.5,
+    "mult": 1.781,
+    "p": 0.6013,
+    "edge": 3.98,
+    "proj": 2.3,
+    "h": "3.5 (2)",
+    "m": 0.184
+   },
+   {
+    "n": "Rui Hachimura",
+    "t": "LAC",
+    "st": "pts",
+    "side": "UNDER",
+    "line": 13.5,
+    "mult": 1.926,
+    "p": 0.5518,
+    "edge": 3.26,
+    "proj": 11.91,
+    "h": "10.0 (7)",
+    "m": 0.172
+   },
+   {
+    "n": "Jalen Smith",
+    "t": "CHI",
+    "st": "pra",
+    "side": "UNDER",
+    "line": 22.5,
+    "mult": 1.893,
+    "p": 0.5667,
+    "edge": 3.85,
+    "proj": 19.56,
+    "h": "14.6 (8)",
+    "m": 0.163
+   }
+  ],
+  "midnight": "2026-12-01T00:00-06:00",
+  "repicks": [
+   {
+    "at": "2026-12-01T01:38-06:00",
+    "dropped": [
+     "Jalen Smith"
+    ]
+   }
+  ],
+  "refresh_8am": "2026-12-01T08:01-06:00",
+  "overnight": [
+   {
+    "n": "James Harden",
+    "t": "CLE",
+    "st": "pts",
+    "side": "OVER",
+    "line": 19.5,
     "mult": 1.833,
     "p": 0.5813,
     "edge": 3.58,
@@ -1621,59 +1745,7 @@
     "m": 0.179
    }
   ],
-  "locked": true,
-  "first_tip": "2026-12-02T00:00:00.000+00:00",
-  "lock_at": "2026-12-01T05:00:00+00:00",
-  "first_set": [
-   {
-    "n": "Cedric Coward",
-    "t": "MEM",
-    "st": "ast",
-    "side": "UNDER",
-    "line": 3.5,
-    "mult": 1.781,
-    "p": 0.6013,
-    "edge": 3.98,
-    "proj": 2.3,
-    "h": "3.5 (2)",
-    "m": 0.184
-   },
-   {
-    "n": "Rui Hachimura",
-    "t": "LAC",
-    "st": "pts",
-    "side": "UNDER",
-    "line": 13.5,
-    "mult": 1.926,
-    "p": 0.5518,
-    "edge": 3.26,
-    "proj": 11.91,
-    "h": "10.0 (7)",
-    "m": 0.172
-   },
-   {
-    "n": "Jalen Smith",
-    "t": "CHI",
-    "st": "pra",
-    "side": "UNDER",
-    "line": 22.5,
-    "mult": 1.893,
-    "p": 0.5667,
-    "edge": 3.85,
-    "proj": 19.56,
-    "h": "14.6 (8)",
-    "m": 0.163
-   }
-  ],
-  "midnight": "2026-12-01T00:00-06:00",
-  "repicks": [
-   {
-    "at": "2026-12-01T01:38-06:00",
-    "dropped": [
-     "Jalen Smith"
-    ]
-   }
-  ],
-  "refresh_8am": "2026-12-01T08:01-06:00"
+  "final": true,
+  "final_at": "2026-12-01T16:07-06:00"
  }
 }
