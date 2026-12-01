@@ -29,10 +29,11 @@ def main(box_path):
     MANUAL_OUT=json.load(open(os.path.join(ROOT,'data','out.json'),encoding='utf-8')) if os.path.exists(os.path.join(ROOT,'data','out.json')) else {}
     stamp=now.strftime('%b. %-d, %-I:%M %p CT')
     label=dt.datetime.combine(today,dt.time()).strftime('%A, %b. %-d')
+    SP=os.path.join(ROOT,'data','staff.json'); STAFF=json.load(open(SP,encoding='utf-8')) if os.path.exists(SP) else {}   # owner's own picks, kept in the Top Plays
     fb={'date':today.isoformat(),'label':label,'updated':stamp,'games':odds['games'],
         'teams':teams,'players':players,
         'lines':dict({'date':today.isoformat(),'updated':stamp,'source':'Odds feed','in':'','out':';'.join(odds['out']+MANUAL_OUT.get(today.isoformat(),[])),'q':'','ts':int(time.time())},**odds['underdog']),
-        'books':odds['books'],'h2h':''}
+        'books':odds['books'],'h2h':'','staff':STAFF.get(today.isoformat(),[])}
     try:   # history vs tonight's opponent, last 10 meetings across this season and the two before
         prev=[build_stats.load(x) for x in sys.argv[2:] if os.path.exists(x)]
         fb['h2h']=build_stats.h2h(build_stats.pd.concat([d]+prev,ignore_index=True),odds['games'])

@@ -454,6 +454,7 @@ footer a{color:var(--accent)}
 .top5 .tp-metrics em,.top5 .tp-foot em{font-style:normal;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top5 .tp-metrics b{font-family:var(--mono);font-size:18px;font-weight:700;color:var(--ink)}
 .top5 .tp-metrics b.up{color:#4ade80}
+.top5 .tp-metrics b.dn{color:#f87171}
 .top5 .emeter{margin-top:-4px}
 .top5 .emeter .ebar{height:5px;background:rgba(255,255,255,.07)}
 .top5 .emeter .ebar i{background:#4ade80}
@@ -1003,7 +1004,7 @@ $('slate').addEventListener('click',function(e){
   if(t.dataset.player){var p=findPlayer(t.dataset.player);if(p)applyPlayer(p)}
   if(t.dataset.restore){if(udRestored[t.dataset.restore])delete udRestored[t.dataset.restore];else udRestored[t.dataset.restore]=1;outKey='';renderSlate();var cur=findPlayer($('p_name').value);if(cur)$('boost').value=boostFor(cur,$('p_stat').value,autoSet(cur))||'';render();setTimeout(function(){computeBoard();renderBoard()},30)}
 });
-var FB=null;var JERSEY=JERSEY||{},TCOL=TCOL||{};
+var FB=null;var JERSEY=JERSEY||{},TCOL=TCOL||{},STAFF=STAFF||[];
 (function(){try{var r=JSON.parse(document.getElementById('fbdata').textContent);
   var teams={};r.teams.split(';').forEach(function(x){var f=x.split('|');teams[f[0]]={ppg:+f[1],opp:+f[2],def:+f[3],defReb:+f[4],defAst:+f[5],b2b:f[6]==='1',defStl:+f[7]||0,defBlk:+f[8]||0}});
   var cur={date:r.date,label:r.label,updated:r.updated,teams:teams,
@@ -1011,7 +1012,7 @@ var FB=null;var JERSEY=JERSEY||{},TCOL=TCOL||{};
     players:r.players.split(';').map(function(x){var f=x.split('|');return {n:f[0],t:f[1],p:f[2],g:+f[3],m:+f[4],pts:+f[5],reb:+f[6],ast:+f[7],tpm:+f[8],stl:+f[9]||0,blk:+f[10]||0}})};
   r.lines.games=cur.games.map(function(g){return {away:g.away,home:g.home,spread:g.spread,total:g.total,note:g.note}});
   FB={current:cur,lines:r.lines,h2h:{date:r.date,updated:'saved copy',h2h:r.h2h}};
-  JERSEY=r.jersey||{};TCOL=r.tcol||{};
+  JERSEY=r.jersey||{};TCOL=r.tcol||{};STAFF=r.staff||[];
   FBTOP=r.top5?{date:r.date,picks:r.top5,locked:!!r.top5Locked,final:!!r.top5Final}:null;LOCKAT=(r.lockAt||r.firstTip)?Date.parse(r.lockAt||r.firstTip):null;
   OB={};Object.keys(r.books||{}).forEach(function(b){var m=OB[b]={};Object.keys(r.books[b]).forEach(function(st){String(r.books[b][st]||'').split(';').forEach(function(row){var f=row.split('|');if(f.length<4||!(+f[1]>0))return;var k=norm(f[0]);(m[k]=m[k]||{})[st]={line:+f[1],hi:+f[2],lo:+f[3]}})})});
 }catch(e){FB=null}})();
@@ -1201,6 +1202,15 @@ function renderNbaTop(){
   /* Top Plays v3: matchup first. A play needs the position matchup on its side, a win chance that still clears
      break-even after blending 50/50 with the other books' no-vig price, and a projection the books aren't laughing at. */
   if(!fixed){var cand=[];
+    (STAFF||[]).forEach(function(sp){var p=findPlayer(sp.n);if(!p||out.length>=5||seen[p.n])return;
+      var mine=function(r){return norm(r.n)===norm(sp.n)&&r.st===sp.st&&+r.line===+sp.line},r=(udRows||[]).filter(function(r){return mine(r)&&r.side===sp.side})[0];
+      var u=udFor(p,sp.st),price=u?(sp.side==='OVER'?u.hi:u.lo):1.87;
+      if(!r){var o=(udRows||[]).filter(mine)[0];   // the model leans the other way: same projection, flipped chance
+        r=o?Object.assign({},o,{side:sp.side,p:1-o.p,mult:price}):{n:p.n,t:p.t,st:sp.st,side:sp.side,line:+sp.line,mult:price,p:1/price,proj:+statAvg(p,sp.st)||+sp.line,h:''}}var gi=-1;slate.games.forEach(function(g,i){if(g.home===p.t||g.away===p.t)gi=i});var g=slate.games[gi];
+      var opp=g?(g.home===p.t?g.away:g.home):'',me=matchupEff(dvpFor(p,r.st,opp),r.st)*(r.side==='OVER'?1:-1);
+      var mk=[];Object.keys(OB).forEach(function(b){var u=(OB[b][norm(p.n)]||{})[r.st];if(u&&+u.line===+r.line&&u.hi>1&&u.lo>1){var io=1/u.hi,iu=1/u.lo;mk.push(io/(io+iu))}});
+      var pm=mk.length?mk.reduce(function(a,b){return a+b},0)/mk.length:null;if(pm!=null&&r.side!=='OVER')pm=1-pm;var need=1/r.mult,pf=pm!=null?.5*r.p+.5*pm:r.p;
+      seen[r.n]=1;pg[gi]=(pg[gi]||0)+1;out.push({r:Object.assign({},r,{p:pf,edge:(pf-need)*100,mEff:me,staff:true}),p:p,g:g,gi:gi})});
     (udRows||[]).forEach(function(r){
       if(!(r.edge>0)||r.mult<1.6||r.mult>2.1)return;
       var p=findPlayer(r.n);if(!p)return;var gi=-1;slate.games.forEach(function(g,i){if(g.home===p.t||g.away===p.t)gi=i});var g=slate.games[gi];if(!g)return;
@@ -1223,7 +1233,7 @@ function renderNbaTop(){
     cand.sort(function(a,b){return b.score-a.score});
     cand.forEach(function(c){if(out.length>=5||seen[c.r.n]||(pg[c.gi]||0)>=3)return;seen[c.r.n]=1;pg[c.gi]=(pg[c.gi]||0)+1;out.push(c)});
   }
-  window.__top5=out.map(function(x){var r=x.r;return {n:r.n,t:r.t,st:r.st,side:r.side,line:r.line,mult:+r.mult.toFixed(3),p:+r.p.toFixed(4),edge:+r.edge.toFixed(2),proj:+r.proj.toFixed(2),h:r.h||'',m:r.mEff!=null?+r.mEff.toFixed(3):undefined}});
+  window.__top5=out.map(function(x){var r=x.r;return {n:r.n,t:r.t,st:r.st,side:r.side,line:r.line,mult:+r.mult.toFixed(3),p:+r.p.toFixed(4),edge:+r.edge.toFixed(2),proj:+r.proj.toFixed(2),h:r.h||'',m:r.mEff!=null?+r.mEff.toFixed(3):undefined,staff:r.staff||undefined}});
   if(!out.length){box.hidden=true;return}box.hidden=false;
   $('nbaTopSub').textContent=(slate.label||'')+' · '+BK()+' lines, read '+String(udMeta.updated||'').replace(/^.*?,\s*(?=\d+:)/,'')+'';tickLock();if(!lockTimer)lockTimer=setInterval(tickLock,30000);
   $('nbaTopCards').innerHTML=out.map(function(x,i){var r=x.r,g=x.g,opp=g?(g.home===x.p.t?g.away:g.home):'',at=g?(g.home===x.p.t?'vs':'@'):'';
@@ -1234,9 +1244,9 @@ function renderNbaTop(){
       (r.staff?'<span class="tp-tag staff">Staff pick</span>':(i===0&&out.length>1?'<span class="tp-tag">Best play</span>':''))+
       '<span class="stamp" data-k="'+esc(r.n+'|'+r.st)+'"></span>'+
       '<span class="tp-bet '+(over?'up':'dn')+'"><span class="tp-dir">'+chev+(over?'Higher':'Lower')+'</span><span class="tp-num"><span class="tp-line">'+r.line+'</span><span class="tp-stat">'+esc(STATS[r.st].name)+'</span></span><span class="tp-pay">'+r.mult.toFixed(2)+'x</span></span>'+
-      '<span class="tp-metrics"><span><em>Matchup</em><b class="up">'+(r.m!=null||r.mEff!=null?'+'+Math.round(Math.abs(r.m!=null?r.m:r.mEff)*100)+'%':'–')+'</b></span><span><em>Chance</em><b>'+Math.round(r.p*100)+'%</b></span><span><em>Edge</em><b class="up">'+sgn(r.edge)+'%</b></span></span>'+
+      (function(){var mv=r.m!=null?r.m:r.mEff;x.mv=mv;return ''})()+'<span class="tp-metrics"><span><em>Matchup</em><b class="'+(x.mv==null?'':x.mv>=0?'up':'dn')+'">'+(x.mv==null?'–':(x.mv>=0?'+':'−')+Math.round(Math.abs(x.mv)*100)+'%')+'</b></span><span><em>Chance</em><b>'+Math.round(r.p*100)+'%</b></span><span><em>Edge</em><b class="up">'+sgn(r.edge)+'%</b></span></span>'+
       '<span class="emeter" title="Edge over the break-even price"><span class="ebar"><i style="width:'+Math.max(6,Math.min(100,r.edge/18*100)).toFixed(0)+'%"></i></span></span>'+
-      '<span class="reason">'+(r.staff?esc(r.note||''):esc(reasonFor(x.p,r,g)))+'</span>'+bestPrice(x.p,r)+
+      '<span class="reason">'+esc(r.note||reasonFor(x.p,r,g))+'</span>'+bestPrice(x.p,r)+
       '<span class="tp-foot"><span><em>Season</em><b>'+(sa!=null?(+sa).toFixed(1):'–')+'</b></span><span><em>Vs '+esc(opp||'opp')+'</em><b>'+(hm?hm[1]:'–')+'</b>'+(hm?'<small>'+hm[2]+' g</small>':'')+'</span><span><em>Projection</em><b>'+r.proj.toFixed(1)+'</b></span></span>'+
       '</button>'}).join('');
   $('nbaTopCards').dataset.n=out.length;

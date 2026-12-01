@@ -1,0 +1,22 @@
+{
+ "2026-12-01": [
+  {
+   "n": "James Harden",
+   "st": "pts",
+   "side": "OVER",
+   "line": 19.5
+  },
+  {
+   "n": "Tyrese Haliburton",
+   "st": "ast",
+   "side": "OVER",
+   "line": 6.5
+  },
+  {
+   "n": "Cam Spencer",
+   "st": "reb",
+   "side": "OVER",
+   "line": 2.5
+  }
+ ]
+}
