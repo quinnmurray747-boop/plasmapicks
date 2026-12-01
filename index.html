@@ -511,6 +511,26 @@ footer a{color:var(--accent)}
 .pitch-cta i{margin-left:auto;font-style:normal;font-size:26px;font-weight:800}
 @media (max-width:860px){.pitch-list{grid-template-columns:1fr}}
 @media (max-width:700px){.pitch{padding:22px 18px 22px;border-radius:20px}.pitch-cta{padding:14px 16px}.pitch-cta b{font-size:16px}.topbar .bannerbrand img{width:141px;height:36px}}
+
+/* ===== four-square player area; "treated as out" stays in the model but off the page ===== */
+#slateOut{display:none!important}
+#tabNBA .grid.quad{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:stretch}
+#tabNBA .grid.quad>.panel{min-width:0;max-height:600px;overflow:auto;scrollbar-width:thin;scrollbar-color:rgba(192,132,252,.45) transparent;margin:0}
+#tabNBA .grid.quad>.panel::-webkit-scrollbar{width:8px}
+#tabNBA .grid.quad>.panel::-webkit-scrollbar-thumb{background:rgba(192,132,252,.4);border-radius:8px}
+#tabNBA .grid.quad>.panel h2{position:sticky;top:-1px;z-index:2;background:inherit}
+#tabNBA .grid.quad>#allProps[hidden],#tabNBA .grid.quad>#ctxPanel[hidden]{display:none}
+@media(max-width:900px){#tabNBA .grid.quad{grid-template-columns:minmax(0,1fr)}#tabNBA .grid.quad>.panel{max-height:none;overflow:visible}#tabNBA .grid.quad>.panel h2{position:static}}
+
+/* ===== Prop Engine / Edge Board tabs ===== */
+.viewtabs{display:flex;gap:6px;padding:5px;margin:18px 0 0;border-radius:16px;background:var(--panel);border:1px solid var(--line);width:max-content;max-width:100%}
+.viewtabs button{appearance:none;border:0;cursor:pointer;font:inherit;font-weight:800;font-size:14px;letter-spacing:.02em;padding:11px 18px;border-radius:12px;background:transparent;color:var(--muted);min-height:44px}
+.viewtabs button[aria-pressed="true"]{background:var(--accent);color:var(--plum)}
+.viewtabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+body:not(.vboard) #udBoard{display:none!important}
+body.vboard .pitch,body.vboard .pagehead,body.vboard #nbaTop5,body.vboard #slate,body.vboard .grid.quad,body.vboard #trackedCard{display:none!important}
+body.vboard #udBoard{margin-top:16px}
+@media(max-width:700px){.viewtabs{width:100%}.viewtabs button{flex:1;padding:10px 8px;font-size:13px}}
 </style>
 </head>
 <body>
@@ -544,6 +564,10 @@ footer a{color:var(--accent)}
   <div class="tstrip" id="tstrip"></div>
   <div class="ticker" id="ticker" hidden></div>
 </section>
+<nav class="viewtabs" aria-label="Site sections">
+  <button type="button" data-view="engine" aria-pressed="true">Prop Engine</button>
+  <button type="button" data-view="board" aria-pressed="false"><span class="bkname">DraftKings</span> Edge Board</button>
+</nav>
 <header class="pagehead">
   <h1>Prop Engine</h1>
   <p>Simulated projections for NBA player props, priced against real sportsbook lines.</p>
@@ -567,7 +591,7 @@ footer a{color:var(--accent)}
   <div id="slateOut" style="display:flex;flex-direction:column;gap:6px"></div>
 </section>
 
-<div class="grid">
+<div class="grid quad">
 <form class="panel" id="f" autocomplete="off">
   <fieldset><legend>Player and prop</legend>
     <div class="row">
@@ -626,11 +650,9 @@ footer a{color:var(--accent)}
   </div>
 </form>
 
-<div class="right">
-  <div class="panel" id="out" aria-live="polite"></div>
-  <section class="panel" id="allProps" hidden></section>
-  <section class="panel" id="ctxPanel" hidden></section>
-</div>
+<div class="panel" id="out" aria-live="polite"></div>
+<section class="panel" id="allProps" hidden></section>
+<section class="panel" id="ctxPanel" hidden></section>
 </div>
 
 <section class="panel" id="udBoard" hidden>
@@ -1700,6 +1722,16 @@ if(typeof module!=='undefined')module.exports=NFL;
   try{NFL.init(JSON.parse(document.getElementById('nfldata').textContent))}catch(e){document.getElementById('nflStatus').textContent='The NFL data could not be read.'}
   var t='nba';try{t=localStorage.getItem('pp_tab')||'nba'}catch(e){}
   if(location.hash==='#nfl')t='nfl';if(t==='nfl')go('nfl',false);
+})();
+
+/* Prop Engine / Edge Board tabs. The board lives on its own tab (#board); picking a player there opens him in the engine. */
+(function(){
+  function setView(v,push){document.body.classList.toggle('vboard',v==='board');
+    document.querySelectorAll('.viewtabs button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.view===v))});
+    if(push){try{history.replaceState(null,'',v==='board'?'#board':location.pathname+location.search)}catch(e){}}}
+  document.querySelectorAll('.viewtabs button').forEach(function(b){b.addEventListener('click',function(){setView(b.dataset.view,true);var t=document.querySelector('.viewtabs');if(t)t.scrollIntoView({block:'start',behavior:'smooth'})})});
+  var ub=document.getElementById('udBoard');if(ub)ub.addEventListener('click',function(e){var t=e.target.closest('[data-udp]');if(t){setView('engine',true);setTimeout(function(){var f=document.getElementById('f');if(f)f.scrollIntoView({block:'start'})},30)}},true);
+  setView(location.hash==='#board'?'board':'engine',false);
 })();
 </script>
 </body>
