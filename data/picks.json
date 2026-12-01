@@ -1584,12 +1584,13 @@
     "st": "pra",
     "side": "UNDER",
     "line": 22.5,
-    "mult": 1.893,
-    "p": 0.5667,
-    "edge": 3.85,
-    "proj": 19.56,
+    "mult": 1.833,
+    "p": 0.5758,
+    "edge": 3.03,
+    "proj": 19.58,
     "h": "14.6 (8)",
-    "m": 0.163
+    "m": 0.163,
+    "repick": "Replaced after injury news"
    }
   ],
   "locked": true,
@@ -1636,6 +1637,14 @@
     "m": 0.163
    }
   ],
-  "midnight": "2026-12-01T00:00-06:00"
+  "midnight": "2026-12-01T00:00-06:00",
+  "repicks": [
+   {
+    "at": "2026-12-01T01:38-06:00",
+    "dropped": [
+     "Jalen Smith"
+    ]
+   }
+  ]
  }
 }
