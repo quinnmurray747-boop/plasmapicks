@@ -421,7 +421,7 @@ footer a{color:var(--accent)}
 .top5::before{content:"";position:absolute;inset:-1px -1px auto -1px;height:3px;background:var(--accent)}
 .top5 .tp-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:nowrap;margin-bottom:16px}
 .top5 .tp-title{display:flex;align-items:center;gap:12px;min-width:0}
-.top5 .tp-logo{flex:0 0 auto;display:grid;place-items:center;width:40px;height:40px;border-radius:11px;background:var(--accent)}
+.top5 .tp-logo{flex:0 0 auto;display:block;width:44px;height:44px;border-radius:12px;box-shadow:0 6px 18px -6px rgba(192,132,252,.7)}
 .top5 .tp-logo svg{width:24px;height:24px;fill:none;stroke:var(--plum);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
 .top5 .tp-head h2{font-family:var(--display);font-style:normal;font-weight:400;font-size:26px;letter-spacing:.02em;text-transform:uppercase;line-height:1;margin:0;color:var(--ink)}
 .top5 .tp-head h2::before{display:none}
@@ -478,7 +478,7 @@ footer a{color:var(--accent)}
 .top5 .pick.tpick{background:radial-gradient(130% 90% at 0% 0%,color-mix(in srgb,var(--tc) 18%,transparent),transparent 58%),var(--panel2)}
 @media (max-width:700px){
   .top5 .tp-head h2{font-size:22px}
-  .top5 .tp-logo{width:34px;height:34px;border-radius:10px}.top5 .tp-logo svg{width:20px;height:20px}
+  .top5 .tp-logo{width:38px;height:38px;border-radius:10px}
   .top5 .picks,.top5 .picks[data-n]{display:flex;grid-template-columns:none}
   .top5 .pick.tpick{flex:0 0 86%;padding:16px}
   .top5 .pick.tptag{padding-top:36px}
@@ -515,7 +515,7 @@ footer a{color:var(--accent)}
 <div class="tabpane" id="tabNBA">
 <section class="panel top5" id="nbaTop5" hidden>
   <div class="slatehead tp-head">
-    <div class="tp-title"><span class="tp-logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg></span><div><h2>Top Plays</h2><p id="nbaTopSub"></p></div></div>
+    <div class="tp-title"><img class="tp-logo" src="logo-128.png" alt="PlasmaPicks" width="44" height="44"><div><h2>Top Plays</h2><p id="nbaTopSub"></p></div></div>
     <span id="lockCd"></span>
   </div>
   <div class="picks" id="nbaTopCards"></div>
