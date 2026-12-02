@@ -1810,21 +1810,6 @@
     "staff": true
    },
    {
-    "n": "Trey Murphy III",
-    "t": "NOP",
-    "st": "pts",
-    "side": "OVER",
-    "line": 15.5,
-    "mult": 1.833,
-    "p": 0.5159,
-    "edge": -2.96,
-    "proj": 20.02,
-    "h": "29.2 (4)",
-    "m": 0.023,
-    "pm": 0.6328,
-    "staff": true
-   },
-   {
     "n": "Zaccharie Risacher",
     "t": "DAL",
     "st": "tpm",
@@ -1838,6 +1823,22 @@
     "m": 0.076,
     "pm": 0.6193,
     "staff": true
+   },
+   {
+    "n": "Trey Murphy III",
+    "t": "NOP",
+    "st": "pts",
+    "side": "OVER",
+    "line": 15.5,
+    "mult": 1.84,
+    "p": 0.5435,
+    "edge": 0,
+    "proj": 17,
+    "h": "",
+    "m": 0.023,
+    "pm": 0.5435,
+    "staff": true,
+    "repick": "Replaced after injury news"
    }
   ],
   "locked": true,
@@ -1922,6 +1923,12 @@
     "dropped": [
      "De'Aaron Fox",
      "Dylan Harper"
+    ]
+   },
+   {
+    "at": "2026-12-02T14:48-06:00",
+    "dropped": [
+     "Trey Murphy III"
     ]
    }
   ],
