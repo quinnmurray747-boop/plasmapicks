@@ -1771,12 +1771,12 @@
     "side": "OVER",
     "line": 5.5,
     "mult": 1.769,
-    "p": 0.5244,
-    "edge": -4.09,
+    "p": 0.5208,
+    "edge": -4.45,
     "proj": 6.02,
     "h": "6.8 (4)",
     "m": 0.063,
-    "pm": 0.5298,
+    "pm": 0.5226,
     "staff": true
    },
    {
@@ -1806,7 +1806,7 @@
     "proj": 2.79,
     "h": "N/A",
     "m": 0.045,
-    "pm": 0.4427,
+    "pm": 0.4396,
     "staff": true
    },
    {
@@ -1815,28 +1815,28 @@
     "st": "pts",
     "side": "OVER",
     "line": 15.5,
-    "mult": 1.813,
-    "p": 0.5516,
+    "mult": 1.82,
+    "p": 0.5495,
     "edge": 0,
     "proj": 17,
     "h": "",
     "m": 0.023,
-    "pm": 0.5516,
+    "pm": 0.5495,
     "staff": true
    },
    {
-    "n": "Zaccharie Risacher",
-    "t": "DAL",
+    "n": "Kentavious Caldwell-Pope",
+    "t": "PHI",
     "st": "tpm",
     "side": "OVER",
-    "line": 0.5,
-    "mult": 1.446,
-    "p": 0.6513,
-    "edge": -4.03,
-    "proj": 0.9,
-    "h": "N/A",
-    "m": 0.076,
-    "pm": 0.6187,
+    "line": 1.5,
+    "mult": 1.813,
+    "p": 0.5076,
+    "edge": -4.4,
+    "proj": 1.4,
+    "h": "",
+    "m": 0.037,
+    "pm": 0.5516,
     "staff": true
    }
   ],
@@ -2009,6 +2009,8 @@
     "staff": true,
     "repick": "Replaced after injury news"
    }
-  ]
+  ],
+  "final": true,
+  "final_at": "2026-12-02T16:33-06:00"
  }
 }
