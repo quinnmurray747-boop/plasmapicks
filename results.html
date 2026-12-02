@@ -103,7 +103,7 @@ footer{color:var(--muted);font-size:12px}
   <section class="panel"><h2>Higher vs Lower</h2><div id="bySide"></div></section>
 </div>
 <section class="panel"><h2>Every play</h2><div id="days"></div></section>
-<section class="panel" id="archiveWrap" hidden><details><summary><h2 style="display:inline">Earlier plays (model v1)</h2></summary><div id="archiveList"></div></details></section>
+<section class="panel" id="archiveWrap" hidden><details><summary><h2 style="display:inline">Earlier plays (before Dec 2)</h2></summary><div id="archiveList"></div></details></section>
 <footer>Estimates, not guarantees. 21+. Gambling problem? Call 1-800-GAMBLER. <a href="./">Back to today's picks</a></footer>
 </div>
 <script src="live.js?v=1"></script>
@@ -125,7 +125,7 @@ function draw(H){
   days=days.filter(function(d){return d.date>=st0});
   var done=days.filter(function(d){return d.locked});
   var ar=document.getElementById('archive');if(ar){var ap=[];old.forEach(function(d){d.picks.forEach(function(x){ap.push(x)})});var A=tally(ap);
-    ar.hidden=!old.length;ar.innerHTML='<b>'+esc(CFG.archive_label||'Earlier plays')+'</b>: '+A.w+'-'+A.l+(A.p?'-'+A.p:'')+' over '+old.length+' nights. The record was reset when the model was upgraded on '+new Date(st0+'T12:00:00').toLocaleDateString([],{month:'short',day:'numeric'})+'. Every earlier play is listed at the bottom of this page.';
+    ar.hidden=!old.length;ar.innerHTML='<b>'+esc(CFG.archive_label||'Earlier plays')+'</b>: '+A.w+'-'+A.l+(A.p?'-'+A.p:'')+' over '+old.length+' nights. The record was reset when the model changed on '+new Date(st0+'T12:00:00').toLocaleDateString([],{month:'short',day:'numeric'})+'. Every earlier play is listed at the bottom of this page.';
     document.getElementById('archiveWrap').hidden=!old.length;
     document.getElementById('archiveList').innerHTML=old.slice().reverse().map(function(d){var t=tally(d.picks);return '<div class="aday"><span>'+esc(d.label)+'</span><span>'+t.w+'-'+t.l+'</span></div><ul class="alist">'+d.picks.map(function(x){return '<li><span>'+esc(x.n)+' '+(x.side==='OVER'?'Higher':'Lower')+' '+x.line+' '+esc(ST[x.st]||x.st)+'</span><span class="r'+(x.result||'')+'">'+(x.result?({W:'✓ Win',L:'✗ Loss',P:'Push',V:'Reboot'})[x.result]:'')+(x.actual!=null&&x.result!=='V'?' ('+x.actual+')':'')+'</span></li>'}).join('')+'</ul>'}).join('')}
   var all=[];done.forEach(function(d){d.picks.forEach(function(x){all.push(x)})});
