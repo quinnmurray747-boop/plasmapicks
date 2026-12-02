@@ -73,8 +73,12 @@ def slate(day, known_players):
                 if not (ob.get('available',True) and ub.get('available',True)): continue
                 if not (ob.get('odds') and ub.get('odds') and ob.get('overUnder')) or ob.get('overUnder')!=ub.get('overUnder'): continue
                 books[b].setdefault(st,[]).append(f"{name}|{float(ob['overUnder']):g}|{dec(ob['odds'])}|{dec(ub['odds'])}")
-    main={st:';'.join(v) for st,v in books[MAIN].items()}; main['book']=NAMES[MAIN]
-    others={NAMES[b]:{st:';'.join(v) for st,v in books[b].items()} for b in OTHERS if books[b]}
+    # DraftKings is the main book, unless it has barely posted yet (late-night slates): then the book with the most props leads
+    cnt={b:sum(len(v) for v in books[b].values()) for b in books}; top=max(cnt,key=cnt.get)
+    lead=MAIN if cnt[MAIN]>=0.6*cnt[top] else top
+    if lead!=MAIN: print(f'{NAMES[MAIN]} has {cnt[MAIN]} props vs {NAMES[top]} {cnt[top]}: using {NAMES[top]} as the main book')
+    main={st:';'.join(v) for st,v in books[lead].items()}; main['book']=NAMES[lead]
+    others={NAMES[b]:{st:';'.join(v) for st,v in books[b].items()} for b in books if b!=lead and books[b]}
     if other: print('player stats offered but not used:',', '.join(sorted(map(str,other))))
     if unmatched: print('names not matched to stats (skipped):',', '.join(sorted(unmatched)))
     tips=[e['status']['startsAt'] for e in evs if not e['status'].get('cancelled')]
