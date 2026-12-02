@@ -1765,76 +1765,74 @@
   "label": "Wednesday, Dec. 2",
   "picks": [
    {
-    "n": "Zaccharie Risacher",
-    "t": "DAL",
-    "st": "tpm",
-    "side": "OVER",
-    "line": 0.5,
-    "mult": 1.417,
-    "p": 0.6532,
-    "edge": -5.25,
-    "proj": 1.02,
-    "h": "N/A",
-    "m": 0.078,
-    "pm": 0.6423
-   },
-   {
-    "n": "Naji Marshall",
-    "t": "DAL",
-    "st": "tpm",
-    "side": "OVER",
-    "line": 0.5,
-    "mult": 1.455,
-    "p": 0.6413,
-    "edge": -4.6,
-    "proj": 0.99,
-    "h": "N/A",
-    "m": 0.078,
-    "pm": 0.6208
-   },
-   {
-    "n": "Michael Porter Jr.",
-    "t": "BKN",
-    "st": "ast",
+    "n": "Christian Braun",
+    "t": "DEN",
+    "st": "stl",
     "side": "UNDER",
-    "line": 2.5,
-    "mult": 1.476,
-    "p": 0.6325,
-    "edge": -4.5,
-    "proj": 1.96,
-    "h": "2.8 (6)",
-    "m": 0.072,
-    "pm": 0.662
+    "line": 1.5,
+    "mult": 1.418,
+    "p": 0.6718,
+    "edge": -3.34,
+    "proj": 1.45,
+    "h": "1.0 (3)",
+    "m": 0.193,
+    "pm": 0.632
+   },
+   {
+    "n": "Onyeka Okongwu",
+    "t": "ATL",
+    "st": "blk",
+    "side": "UNDER",
+    "line": 1.5,
+    "mult": 1.441,
+    "p": 0.6575,
+    "edge": -3.65,
+    "proj": 0.69,
+    "h": "1.2 (6)",
+    "m": 0.139,
+    "pm": 0.7459
+   },
+   {
+    "n": "De'Aaron Fox",
+    "t": "SAS",
+    "st": "stl",
+    "side": "UNDER",
+    "line": 1.5,
+    "mult": 1.412,
+    "p": 0.6643,
+    "edge": -4.39,
+    "proj": 0.81,
+    "h": "2.3 (3)",
+    "m": 0.084,
+    "pm": 0.7319
+   },
+   {
+    "n": "Zion Williamson",
+    "t": "NOP",
+    "st": "stl",
+    "side": "UNDER",
+    "line": 1.5,
+    "mult": 1.433,
+    "p": 0.6681,
+    "edge": -2.97,
+    "proj": 1.26,
+    "h": "1.0 (3)",
+    "m": 0.045,
+    "pm": 0.667
    },
    {
     "n": "Scottie Barnes",
     "t": "TOR",
-    "st": "blk",
+    "st": "stl",
     "side": "UNDER",
     "line": 1.5,
-    "mult": 1.37,
-    "p": 0.6821,
-    "edge": -4.78,
-    "proj": 1.4,
-    "h": "0.8 (4)",
-    "m": 0.071,
-    "pm": 0.6408,
-    "repick": "Replaced after injury news"
-   },
-   {
-    "n": "Dylan Harper",
-    "t": "SAS",
-    "st": "tpm",
-    "side": "OVER",
-    "line": 0.5,
-    "mult": 1.435,
-    "p": 0.6513,
-    "edge": -4.56,
-    "proj": 1.35,
-    "h": "N/A",
-    "m": 0.044,
-    "pm": 0.6774,
-    "repick": "Replaced after injury news"
+    "mult": 1.485,
+    "p": 0.6271,
+    "edge": -4.63,
+    "proj": 1.01,
+    "h": "1.3 (4)",
+    "m": 0.235,
+    "pm": 0.6756
    }
   ],
   "locked": true,
@@ -1921,6 +1919,7 @@
      "Dylan Harper"
     ]
    }
-  ]
+  ],
+  "refresh_8am": "2026-12-02T08:10-06:00"
  }
 }
