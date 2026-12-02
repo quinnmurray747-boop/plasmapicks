@@ -1628,7 +1628,9 @@
     "edge": 3.29,
     "proj": 34.83,
     "h": "21.7 (7)",
-    "m": 0.178
+    "m": 0.178,
+    "result": "L",
+    "actual": 10
    }
   ],
   "locked": true,
@@ -1756,7 +1758,8 @@
    }
   ],
   "final": true,
-  "final_at": "2026-12-01T16:07-06:00"
+  "final_at": "2026-12-01T16:07-06:00",
+  "graded": true
  },
  "2026-12-02": {
   "label": "Wednesday, Dec. 2",
