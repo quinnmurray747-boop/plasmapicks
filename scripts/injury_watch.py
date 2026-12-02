@@ -59,7 +59,7 @@ def main():
     for k in [k for k in O if k<(dt.date.fromisoformat(today)-dt.timedelta(days=14)).isoformat()]: del O[k]
     json.dump(O,open(op,'w'),indent=1)
     print('newly out:',', '.join(n for n,_ in new))
-    if not day or not day.get('locked'): return
+    if not day or not day.get('locked') or day.get('hold'): return   # owner locked the list: an Out becomes a Reboot, no replacement
     drop=[]
     for x in day['picks']:
         if x.get('result') or state.get(x['t'])!='pre': continue

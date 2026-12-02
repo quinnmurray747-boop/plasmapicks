@@ -108,7 +108,7 @@ def main(box_path):
         except Exception as e: print('final update failed, will retry:',e)
     # injury re-pick: replace locked plays hurt by a late Out, using fresh numbers, only from games that haven't tipped
     drop={x for x in os.environ.get('REPICK_DROP','').split(';') if x}; skip={x for x in os.environ.get('REPICK_SKIP','').split(';') if x}
-    if drop and day and day.get('locked'):
+    if drop and day and day.get('locked') and not day.get('hold'):
         gi={}
         for i,g in enumerate(odds['games']): gi[g[0]]=i; gi[g[1]]=i
         keep=[x for x in day['picks'] if x['n'] not in drop]; per={}
