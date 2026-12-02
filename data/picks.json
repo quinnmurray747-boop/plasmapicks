@@ -1757,5 +1757,83 @@
   ],
   "final": true,
   "final_at": "2026-12-01T16:07-06:00"
+ },
+ "2026-12-02": {
+  "label": "Wednesday, Dec. 2",
+  "picks": [
+   {
+    "n": "Zaccharie Risacher",
+    "t": "DAL",
+    "st": "tpm",
+    "side": "OVER",
+    "line": 0.5,
+    "mult": 1.417,
+    "p": 0.6532,
+    "edge": -5.25,
+    "proj": 1.02,
+    "h": "N/A",
+    "m": 0.078,
+    "pm": 0.6438
+   },
+   {
+    "n": "De'Aaron Fox",
+    "t": "SAS",
+    "st": "tpm",
+    "side": "UNDER",
+    "line": 1.5,
+    "mult": 1.435,
+    "p": 0.6489,
+    "edge": -4.8,
+    "proj": 0.53,
+    "h": "N/A",
+    "m": 0.055,
+    "pm": 0.7717
+   },
+   {
+    "n": "Naji Marshall",
+    "t": "DAL",
+    "st": "tpm",
+    "side": "OVER",
+    "line": 0.5,
+    "mult": 1.455,
+    "p": 0.6413,
+    "edge": -4.6,
+    "proj": 0.99,
+    "h": "N/A",
+    "m": 0.078,
+    "pm": 0.622
+   },
+   {
+    "n": "Dylan Harper",
+    "t": "SAS",
+    "st": "tpm",
+    "side": "OVER",
+    "line": 0.5,
+    "mult": 1.444,
+    "p": 0.6464,
+    "edge": -4.61,
+    "proj": 1.38,
+    "h": "N/A",
+    "m": 0.044,
+    "pm": 0.6764
+   },
+   {
+    "n": "Michael Porter Jr.",
+    "t": "BKN",
+    "st": "ast",
+    "side": "UNDER",
+    "line": 2.5,
+    "mult": 1.476,
+    "p": 0.6325,
+    "edge": -4.5,
+    "proj": 1.97,
+    "h": "2.8 (6)",
+    "m": 0.072,
+    "pm": 0.662
+   }
+  ],
+  "locked": true,
+  "first_tip": "2026-12-03T00:00:00.000+00:00",
+  "lock_at": "2026-12-02T05:00:00+00:00"
  }
 }
