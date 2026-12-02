@@ -18,5 +18,37 @@
    "side": "OVER",
    "line": 2.5
   }
+ ],
+ "2026-12-02": [
+  {
+   "n": "Shai Gilgeous-Alexander",
+   "st": "ast",
+   "side": "OVER",
+   "line": 5.5
+  },
+  {
+   "n": "Anthony Black",
+   "st": "ra",
+   "side": "OVER",
+   "line": 6.5
+  },
+  {
+   "n": "Austin Reaves",
+   "st": "tpm",
+   "side": "OVER",
+   "line": 1.5
+  },
+  {
+   "n": "Trey Murphy III",
+   "st": "pts",
+   "side": "OVER",
+   "line": 15.5
+  },
+  {
+   "n": "Zaccharie Risacher",
+   "st": "tpm",
+   "side": "OVER",
+   "line": 0.5
+  }
  ]
 }
