@@ -1779,20 +1779,6 @@
     "pm": 0.6423
    },
    {
-    "n": "De'Aaron Fox",
-    "t": "SAS",
-    "st": "tpm",
-    "side": "UNDER",
-    "line": 1.5,
-    "mult": 1.444,
-    "p": 0.6464,
-    "edge": -4.61,
-    "proj": 0.53,
-    "h": "N/A",
-    "m": 0.055,
-    "pm": 0.7717
-   },
-   {
     "n": "Naji Marshall",
     "t": "DAL",
     "st": "tpm",
@@ -1807,20 +1793,6 @@
     "pm": 0.6208
    },
    {
-    "n": "Dylan Harper",
-    "t": "SAS",
-    "st": "tpm",
-    "side": "OVER",
-    "line": 0.5,
-    "mult": 1.455,
-    "p": 0.6429,
-    "edge": -4.43,
-    "proj": 1.36,
-    "h": "N/A",
-    "m": 0.044,
-    "pm": 0.6743
-   },
-   {
     "n": "Michael Porter Jr.",
     "t": "BKN",
     "st": "ast",
@@ -1833,6 +1805,36 @@
     "h": "2.8 (6)",
     "m": 0.072,
     "pm": 0.662
+   },
+   {
+    "n": "Scottie Barnes",
+    "t": "TOR",
+    "st": "blk",
+    "side": "UNDER",
+    "line": 1.5,
+    "mult": 1.37,
+    "p": 0.6821,
+    "edge": -4.78,
+    "proj": 1.4,
+    "h": "0.8 (4)",
+    "m": 0.071,
+    "pm": 0.6408,
+    "repick": "Replaced after injury news"
+   },
+   {
+    "n": "Dylan Harper",
+    "t": "SAS",
+    "st": "tpm",
+    "side": "OVER",
+    "line": 0.5,
+    "mult": 1.435,
+    "p": 0.6513,
+    "edge": -4.56,
+    "proj": 1.35,
+    "h": "N/A",
+    "m": 0.044,
+    "pm": 0.6774,
+    "repick": "Replaced after injury news"
    }
   ],
   "locked": true,
@@ -1910,6 +1912,15 @@
     "pm": 0.662
    }
   ],
-  "midnight": "2026-12-02T00:06-06:00"
+  "midnight": "2026-12-02T00:06-06:00",
+  "repicks": [
+   {
+    "at": "2026-12-02T01:59-06:00",
+    "dropped": [
+     "De'Aaron Fox",
+     "Dylan Harper"
+    ]
+   }
+  ]
  }
 }
