@@ -127,7 +127,7 @@ function draw(H){
   var ar=document.getElementById('archive');if(ar){var ap=[];old.forEach(function(d){d.picks.forEach(function(x){ap.push(x)})});var A=tally(ap);
     ar.hidden=!old.length;ar.innerHTML='<b>'+esc(CFG.archive_label||'Earlier plays')+'</b>: '+A.w+'-'+A.l+(A.p?'-'+A.p:'')+' over '+old.length+' nights. The record was reset when the model was upgraded on '+new Date(st0+'T12:00:00').toLocaleDateString([],{month:'short',day:'numeric'})+'. Every earlier play is listed at the bottom of this page.';
     document.getElementById('archiveWrap').hidden=!old.length;
-    document.getElementById('archiveList').innerHTML=old.slice().reverse().map(function(d){var t=tally(d.picks);return '<div class="aday"><span>'+esc(d.label)+'</span><span>'+t.w+'-'+t.l+'</span></div><ul class="alist">'+d.picks.map(function(x){return '<li><span>'+esc(x.n)+' '+(x.side==='OVER'?'Higher':'Lower')+' '+x.line+' '+esc(ST[x.st]||x.st)+'</span><span class="r'+(x.result||'')+'">'+(x.result?({W:'✓ Win',L:'✗ Loss',P:'Push',V:'Void'})[x.result]:'')+(x.actual!=null&&x.result!=='V'?' ('+x.actual+')':'')+'</span></li>'}).join('')+'</ul>'}).join('')}
+    document.getElementById('archiveList').innerHTML=old.slice().reverse().map(function(d){var t=tally(d.picks);return '<div class="aday"><span>'+esc(d.label)+'</span><span>'+t.w+'-'+t.l+'</span></div><ul class="alist">'+d.picks.map(function(x){return '<li><span>'+esc(x.n)+' '+(x.side==='OVER'?'Higher':'Lower')+' '+x.line+' '+esc(ST[x.st]||x.st)+'</span><span class="r'+(x.result||'')+'">'+(x.result?({W:'✓ Win',L:'✗ Loss',P:'Push',V:'Reboot'})[x.result]:'')+(x.actual!=null&&x.result!=='V'?' ('+x.actual+')':'')+'</span></li>'}).join('')+'</ul>'}).join('')}
   var all=[];done.forEach(function(d){d.picks.forEach(function(x){all.push(x)})});
   var T=tally(all);
   document.getElementById('stats').innerHTML=
@@ -173,7 +173,7 @@ function draw(H){
   document.getElementById('byStat').innerHTML=split('st',ST,['pts','reb','ast','tpm','pra','pr','pa','ra']);
   document.getElementById('bySide').innerHTML=split('side',{OVER:'Higher',UNDER:'Lower'},['OVER','UNDER']);
   // every play, newest first
-  var MK={W:'✓ Win',L:'✗ Loss',P:'Push',V:'Void'};
+  var MK={W:'✓ Win',L:'✗ Loss',P:'Push',V:'Reboot'};
   document.getElementById('days').innerHTML=days.length?days.slice().reverse().map(function(d){var t=tally(d.picks);
     return '<div class="day"><div class="dayhead"><b>'+esc(d.label)+'</b><span>'+(d.locked?t.w+'-'+t.l+(t.p?'-'+t.p:''):'Pending')+'</span></div><table><tbody>'+
       d.picks.map(function(x){var r=x.live?'Live':(x.result||'pend');return '<tr><td>'+esc(x.n)+' <span style="color:var(--muted)">'+esc(x.t)+'</span></td><td>'+(x.side==='OVER'?'Higher':'Lower')+' '+x.line+' '+(SH[x.st]||x.st)+'</td><td class="n res r'+r+'">'+(x.live?'<span class="livedot"></span>Live '+x.actual+' · '+esc(x.clock||''):x.result?MK[x.result]+(x.actual!=null&&x.result!=='V'?' ('+x.actual+')':''):(d.locked?'Grading':'Pending'))+'</td></tr>'}).join('')+'</tbody></table></div>'}).join(''):'<p class="empty">No plays yet.</p>';

@@ -1564,7 +1564,10 @@
     "proj": 19.1,
     "h": "",
     "m": 0.078,
-    "staff": true
+    "staff": true,
+    "result": "V",
+    "note": "Reboot: ruled out",
+    "void_reason": "Reboot: ruled out"
    },
    {
     "n": "Tyrese Haliburton",
@@ -1578,7 +1581,10 @@
     "proj": 9.5,
     "h": "",
     "m": 0.145,
-    "staff": true
+    "staff": true,
+    "result": "V",
+    "note": "Reboot: out for the second half",
+    "void_reason": "Reboot: out for the second half"
    },
    {
     "n": "Cam Spencer",

@@ -1128,7 +1128,7 @@ var OB=OB||{};
 var FBTOP=FBTOP||null;
 (function(){var R;try{R=JSON.parse(document.getElementById('recdata').textContent)}catch(e){return}
   var b=$('recBtn'),pop=$('recPop'),v=$('recVal');if(!b)return;
-  var ST={pts:'Pts',reb:'Reb',ast:'Ast',tpm:'3PM',pra:'PRA',pr:'P+R',pa:'P+A',ra:'R+A',stl:'Stl',blk:'Blk',sb:'S+B'},MK={W:'✓',L:'✗',P:'Push',V:'Void'};
+  var ST={pts:'Pts',reb:'Reb',ast:'Ast',tpm:'3PM',pra:'PRA',pr:'P+R',pa:'P+A',ra:'R+A',stl:'Stl',blk:'Blk',sb:'S+B'},MK={W:'✓',L:'✗',P:'Push',V:'Reboot'};
   R.days.forEach(function(d){d.picks.forEach(function(x){x._b=x.result||''})});
   function cnt(l,r){return l.filter(function(x){return x.result===r}).length}
   function draw(){
@@ -1253,7 +1253,7 @@ function paintStamps(){if(FBTOP&&FBTOP.picks)renderHdrProps(FBTOP.picks);else if
   FBTOP.picks.forEach(function(x){var el=document.querySelector('.stamp[data-k="'+(x.n+'|'+x.st).replace(/"/g,'\\"')+'"]');if(!el)return;var card=el.closest('.pick');
     card.classList.remove('isW','isL','isLive','isV','isP');el.textContent='';
     if(x.live){card.classList.add('isLive');el.innerHTML='<i class="livedot"></i>'+x.actual+' of '+x.line+' · '+esc(x.clock||'Live')}
-    else if(x.result){card.classList.add('is'+x.result);el.textContent=({W:'✓ HIT',L:'✗ MISS',P:'PUSH',V:'VOID'})[x.result]+(x.actual!=null&&x.result!=='V'?' · '+x.actual:'')}});
+    else if(x.result){card.classList.add('is'+x.result);el.textContent=({W:'✓ HIT',L:'✗ MISS',P:'PUSH',V:'REBOOT'})[x.result]+(x.actual!=null&&x.result!=='V'?' · '+x.actual:'')}});
 }
 function watchTop(){if(typeof fetch!=='function'||TOPLIVE||!window.PPLive||!FBTOP||!FBTOP.locked||!FBTOP.picks)return;
   TOPLIVE=PPLive.watch([{date:FBTOP.date,picks:FBTOP.picks}],function(){paintStamps();renderTonight()})}
