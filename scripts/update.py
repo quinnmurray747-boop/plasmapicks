@@ -68,7 +68,7 @@ def main(box_path):
                 for a in grp.get('items',[]):
                     if re.sub('[^a-z]','',a.get('displayName','').lower())==want and a.get('jersey'): sp['jersey']=str(a['jersey'])
         except Exception as ex: print('NFL lookup failed for',sp.get('n'),ex)
-    for sp in STAFF.get(today.isoformat(),[]): nfl_look(sp)
+    for pick in STAFF.get(today.isoformat(),[]): nfl_look(pick)
     fb={'date':today.isoformat(),'label':label,'updated':stamp,'games':odds['games'],
         'teams':teams,'players':players,
         'lines':dict({'date':today.isoformat(),'updated':stamp,'source':'Odds feed','in':'','out':';'.join(odds['out']+MANUAL_OUT.get(today.isoformat(),[])),'q':'','ts':int(time.time())},**odds['underdog']),
