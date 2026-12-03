@@ -171,6 +171,7 @@ def grade(hist,d):
         done=True
         for x in v['picks']:
             if x.get('result'): continue
+            if x.get('league')=='nfl': done=False; continue   # graded by grade_live.py from the NFL box score
             team=rows[rows.tm==x['t']]
             if team.empty: done=False; continue        # that game's box score not in yet
             me=team[(team.name==x['n'])&team.played]

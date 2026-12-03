@@ -57,6 +57,19 @@
    "st": "pra",
    "side": "OVER",
    "line": 17.5
+  },
+  {
+   "n": "Konata Mumpfield",
+   "league": "nfl",
+   "t": "LAR",
+   "opp": "KC",
+   "home": true,
+   "time": "Thu 7:15pm CT",
+   "st": "lrec",
+   "stname": "Longest Reception",
+   "side": "OVER",
+   "line": 19.5,
+   "mult": 1.87
   }
  ]
 }

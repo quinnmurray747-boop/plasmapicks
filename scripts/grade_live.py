@@ -29,6 +29,29 @@ def main():
     pj=os.path.join(ROOT,'data','picks.json'); hist=json.load(open(pj,encoding='utf-8')); changed=False
     for day,v in hist.items():
         if not v.get('locked') or v.get('graded') or all(x.get('result') for x in v['picks']): continue
+        for x in v['picks']:      # NFL staff picks (e.g. longest reception): ESPN's NFL box score
+            if x.get('league')!='nfl' or x.get('result'): continue
+            try:
+                NF='https://site.api.espn.com/apis/site/v2/sports/football/nfl/'
+                ev=[e for e in get(NF+'scoreboard?dates='+day.replace('-','')).get('events',[]) if x['t'] in [c['team']['abbreviation'] for c in e['competitions'][0]['competitors']]]
+                if not ev or ev[0]['status']['type']['state']=='pre': continue
+                st=ev[0]['status']['type']['state']; box=get(NF+'summary?event='+ev[0]['id']).get('boxscore',{}).get('players',[])
+                key={'lrec':'longReception','recyd':'receivingYards','rec':'receptions'}.get(x['st'])
+                val=None
+                for t in box:
+                    for grp in t.get('statistics',[]):
+                        if key not in grp.get('keys',[]): continue
+                        for a in grp.get('athletes',[]):
+                            if nm(a['athlete']['displayName'])==nm(x['n']): val=float(str(a['stats'][grp['keys'].index(key)]).replace(',','') or 0)
+                over=x['side']=='OVER'
+                if val is None:
+                    if st=='post': x['result']='V'; changed=True
+                    continue
+                if st=='post': x['result']='P' if val==x['line'] else ('W' if (val>x['line'])==over else 'L')
+                elif val>x['line']: x['result']='W' if over else 'L'
+                else: continue
+                x['actual']=int(val) if val==int(val) else val; changed=True; print(day,x['n'],'NFL',x['st'],'->',x['result'],x['actual'])
+            except Exception as ex: print('NFL grading failed for',x['n'],ex)
         games=[]
         for e in get(API+'scoreboard?dates='+day.replace('-','')).get('events',[]):
             games.append({'id':e['id'],'state':e['status']['type']['state'],'teams':[tm(c['team']['abbreviation']) for c in e['competitions'][0]['competitors']]})
