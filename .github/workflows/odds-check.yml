@@ -1,0 +1,11 @@
+name: Odds API usage check
+on: workflow_dispatch
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          KEY: ${{ secrets.ODDS_API_KEY }}
+        run: |
+          curl -s -D - -o body.json -H "x-api-key: $KEY" "https://api.sportsgameodds.com/v2/account/usage" | grep -iE "^HTTP|ratelimit|retry|x-" || true
+          python3 -c "import json;print(json.dumps(json.load(open('body.json')),indent=1)[:3000])" || head -c 1500 body.json
