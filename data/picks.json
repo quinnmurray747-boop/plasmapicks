@@ -2067,20 +2067,6 @@
     "jersey": "4"
    },
    {
-    "n": "Toumani Camara",
-    "t": "POR",
-    "st": "reb",
-    "side": "OVER",
-    "line": 4.5,
-    "mult": 1.87,
-    "p": null,
-    "edge": null,
-    "proj": 4,
-    "h": "",
-    "m": 0.009,
-    "staff": true
-   },
-   {
     "n": "Meleek Thomas",
     "t": "CLE",
     "st": "pts",
@@ -2116,6 +2102,21 @@
      "ffb612"
     ],
     "jersey": "4"
+   },
+   {
+    "n": "Toumani Camara",
+    "t": "POR",
+    "st": "reb",
+    "side": "OVER",
+    "line": 4.5,
+    "mult": 1.87,
+    "p": null,
+    "edge": null,
+    "proj": 4,
+    "h": "",
+    "m": 0.009,
+    "staff": true,
+    "repick": "Replaced after injury news"
    }
   ],
   "locked": true,
@@ -2232,6 +2233,14 @@
    }
   ],
   "final": true,
-  "final_at": "2026-12-03T16:08-06:00"
+  "final_at": "2026-12-03T16:08-06:00",
+  "repicks": [
+   {
+    "at": "2026-12-03T16:32-06:00",
+    "dropped": [
+     "Toumani Camara"
+    ]
+   }
+  ]
  }
 }
