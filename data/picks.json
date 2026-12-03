@@ -2065,6 +2065,36 @@
      "ffd100"
     ],
     "jersey": "4"
+   },
+   {
+    "n": "Toumani Camara",
+    "t": "POR",
+    "st": "reb",
+    "side": "OVER",
+    "line": 4.5,
+    "mult": 1.87,
+    "p": 0.5348,
+    "edge": 0,
+    "proj": 4,
+    "h": "",
+    "m": 0.009,
+    "pm": 0.5348,
+    "staff": true
+   },
+   {
+    "n": "Meleek Thomas",
+    "t": "CLE",
+    "st": "pts",
+    "side": "OVER",
+    "line": 10.5,
+    "mult": 1.926,
+    "p": 0.4944,
+    "edge": -2.48,
+    "proj": 12.7,
+    "h": "",
+    "m": -0.051,
+    "pm": 0.5192,
+    "staff": true
    }
   ],
   "locked": true,
@@ -2087,6 +2117,7 @@
     "staff": true
    }
   ],
-  "midnight": "skipped"
+  "midnight": "skipped",
+  "refresh_8am": "2026-12-03T11:58-06:00"
  }
 }
