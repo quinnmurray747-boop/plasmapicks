@@ -2073,12 +2073,11 @@
     "side": "OVER",
     "line": 4.5,
     "mult": 1.87,
-    "p": 0.5348,
-    "edge": 0,
+    "p": null,
+    "edge": null,
     "proj": 4,
     "h": "",
     "m": 0.009,
-    "pm": 0.5348,
     "staff": true
    },
    {
@@ -2093,8 +2092,30 @@
     "proj": 12.7,
     "h": "",
     "m": -0.051,
-    "pm": 0.5192,
     "staff": true
+   },
+   {
+    "n": "Rashee Rice",
+    "t": "KC",
+    "st": "recyd",
+    "side": "OVER",
+    "line": 43.5,
+    "mult": 1.87,
+    "p": null,
+    "edge": null,
+    "proj": null,
+    "h": "",
+    "staff": true,
+    "league": "nfl",
+    "opp": "LAR",
+    "home": false,
+    "stname": "Receiving Yards",
+    "time": "Thu 7:15pm CT",
+    "tcol": [
+     "e31837",
+     "ffb612"
+    ],
+    "jersey": "4"
    }
   ],
   "locked": true,
@@ -2117,6 +2138,7 @@
     "staff": true
    }
   ],
-  "midnight": "skipped"
+  "midnight": "skipped",
+  "refresh_8am": "2026-12-03T11:59-06:00"
  }
 }
