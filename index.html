@@ -1296,7 +1296,7 @@ function renderUnits(){var box=$('units');if(!box)return;var R=window.__rec;var 
   var today=FBTOP&&FBTOP.picks&&FBTOP.picks.length?FBTOP.picks:(window.__top5||[]);
   if(!days.length&&!today.length){box.hidden=true;return}box.hidden=false;
   $('uTotal').textContent=(u>=0?'+':'−')+Math.abs(u).toFixed(2)+'u';$('uTotal').className=u>0?'pos':u<0?'neg':'';
-  $('uDollars').textContent=(u>=0?'+':'')+money(u*10);$('uRec').textContent=(w+l?w+'-'+l+' since the reset':'Starts with today\'s plays');
+  $('uDollars').textContent=(u>=0?'+':'')+money(u*10);$('uRec').textContent=(w+l?w+'-'+l:'Starts with today\'s plays');
   $('uList').innerHTML=today.map(function(x){var r=riskFor(x),st=STATS[x.st]?STATS[x.st].short:x.st,res='';
     if(x.result==='W')res='<em class="pos">+1.00u</em>';else if(x.result==='L')res='<em class="neg">−'+(r/10).toFixed(2)+'u</em>';else if(x.result==='V')res='<em>Reboot</em>';else if(x.result==='P')res='<em>Push</em>';else if(x.live)res='<em class="live"><i class="livedot"></i>'+x.actual+'</em>';
     return '<div class="u-it"><span class="u-who">'+esc(x.n)+' <i>'+(x.side==='OVER'?'O':'U')+' '+x.line+' '+esc(st)+'</i></span><span class="u-bet">Bet <b>'+money(r)+'</b> to win $10 <small>'+amer(x.mult)+'</small></span>'+res+'</div>'}).join('');
