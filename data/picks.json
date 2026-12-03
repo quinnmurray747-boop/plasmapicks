@@ -2024,5 +2024,47 @@
   "final_at": "2026-12-02T16:33-06:00",
   "hold": true,
   "graded": true
+ },
+ "2026-12-03": {
+  "label": "Thursday, Dec. 3",
+  "picks": [
+   {
+    "n": "Pelle Larsson",
+    "t": "MIA",
+    "st": "pra",
+    "side": "OVER",
+    "line": 17.5,
+    "mult": 1.833,
+    "p": 0.5102,
+    "edge": -3.54,
+    "proj": 17.76,
+    "h": "22.0 (6)",
+    "m": -0.016,
+    "pm": 0.4953,
+    "staff": true
+   }
+  ],
+  "locked": true,
+  "first_tip": "2026-12-04T00:30:00.000+00:00",
+  "lock_at": "2026-12-03T05:00:00+00:00",
+  "first_set": [
+   {
+    "n": "Pelle Larsson",
+    "t": "MIA",
+    "st": "pra",
+    "side": "OVER",
+    "line": 17.5,
+    "mult": 1.833,
+    "p": 0.5102,
+    "edge": -3.54,
+    "proj": 17.76,
+    "h": "22.0 (6)",
+    "m": -0.016,
+    "pm": 0.4953,
+    "staff": true
+   }
+  ],
+  "refresh_8am": "2026-12-03T10:57-06:00",
+  "midnight": "skipped"
  }
 }
