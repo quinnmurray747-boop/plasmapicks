@@ -1777,7 +1777,9 @@
     "h": "6.8 (4)",
     "m": 0.063,
     "pm": 0.5226,
-    "staff": true
+    "staff": true,
+    "result": "W",
+    "actual": 6
    },
    {
     "n": "Anthony Black",
@@ -1792,7 +1794,9 @@
     "h": "",
     "m": 0.016,
     "pm": 0.5025,
-    "staff": true
+    "staff": true,
+    "result": "W",
+    "actual": 12
    },
    {
     "n": "Austin Reaves",
@@ -1807,7 +1811,9 @@
     "h": "N/A",
     "m": 0.045,
     "pm": 0.4396,
-    "staff": true
+    "staff": true,
+    "result": "W",
+    "actual": 2
    },
    {
     "n": "Trey Murphy III",
@@ -1822,7 +1828,9 @@
     "h": "",
     "m": 0.023,
     "pm": 0.5495,
-    "staff": true
+    "staff": true,
+    "result": "W",
+    "actual": 19
    },
    {
     "n": "Kentavious Caldwell-Pope",
@@ -2014,6 +2022,7 @@
   ],
   "final": true,
   "final_at": "2026-12-02T16:33-06:00",
-  "hold": true
+  "hold": true,
+  "graded": true
  }
 }
