@@ -70,6 +70,18 @@
    "side": "OVER",
    "line": 19.5,
    "mult": 1.87
+  },
+  {
+   "n": "Toumani Camara",
+   "st": "reb",
+   "side": "OVER",
+   "line": 4.5
+  },
+  {
+   "n": "Meleek Thomas",
+   "st": "pts",
+   "side": "OVER",
+   "line": 10.5
   }
  ]
 }
