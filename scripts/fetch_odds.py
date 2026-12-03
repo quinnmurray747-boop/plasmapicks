@@ -37,10 +37,12 @@ def slate(day, known_players):
     evs=get({'leagueID':'NBA','oddsAvailable':'true','limit':50,
              'startsAfter':start.astimezone(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
              'startsBefore':end.astimezone(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')})
-    try:
-        y=get({'leagueID':'NBA','limit':50,'startsAfter':(start-dt.timedelta(days=1)).astimezone(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
-               'startsBefore':start.astimezone(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')})
-        yday={FIX.get(t['names']['short'],t['names']['short']) for e in y if not e['status'].get('cancelled') for t in (e['teams']['home'],e['teams']['away'])}
+    try:   # yesterday's teams from ESPN's free scoreboard (doesn't count against the odds plan)
+        import urllib.request
+        T={'NO':'NOP','SA':'SAS','UTAH':'UTA','GS':'GSW','NY':'NYK','WSH':'WAS'}
+        u='https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates='+(day-dt.timedelta(days=1)).strftime('%Y%m%d')
+        y=json.load(urllib.request.urlopen(u,timeout=20)).get('events',[])
+        yday={T.get(c['team']['abbreviation'],c['team']['abbreviation']) for e in y for c in e['competitions'][0]['competitors']}
     except Exception as ex:
         print('yesterday lookup failed, back-to-backs from box scores only:',ex); yday=set()
     kn={key(n):n for n in known_players}

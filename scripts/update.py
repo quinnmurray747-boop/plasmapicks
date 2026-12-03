@@ -10,8 +10,33 @@ def main(box_path):
     d=build_stats.load(box_path)
     players=build_stats.players_str(d); sp=build_stats.splits(d)
     known={p.split('|')[0] for p in players.split(';')}
+    # The free odds plan allows 2,500 game-objects a month, so lines are pulled only at the times the Top Plays change:
+    # 11 PM, midnight, 8 AM and the 4 PM final (or 30 min before an early first tip), or on a manual run with fetch=1.
+    # Every other run reuses the last pull saved in data/odds_cache.json.
+    CACHE=os.path.join(ROOT,'data','odds_cache.json')
+    def due():
+        if os.environ.get('ODDS_FETCH')=='1': return True
+        try: c=json.load(open(CACHE))
+        except Exception: return True
+        if c.get('day')!=today.isoformat(): return True
+        last=dt.datetime.fromisoformat(c['at'])
+        marks=[now.replace(hour=h,minute=0,second=0,microsecond=0) for h in (0,8,16,23)]
+        ft=c['odds'].get('first_tip')
+        if ft:
+            e=dt.datetime.fromisoformat(str(ft).replace('Z','+00:00')).astimezone(now.tzinfo)-dt.timedelta(minutes=30)
+            if e.date()==now.date(): marks.append(e)
+        return any(last<m<=now for m in marks)
     for _ in range(5):                            # no games that day (Thanksgiving, All-Star break): show the next slate
-        odds=fetch_odds.slate(today, known)       # games, lines per book, injuries
+        if due():
+            try:
+                odds=fetch_odds.slate(today, known)   # games, lines per book
+                if odds['games']: json.dump({'day':today.isoformat(),'at':now.isoformat(),'odds':odds},open(CACHE,'w'))
+            except Exception as ex:                   # plan limit or outage: keep the site on the last good lines for this slate
+                c=json.load(open(CACHE)) if os.path.exists(CACHE) else {}
+                if c.get('day')!=today.isoformat(): raise
+                print('odds pull failed (',ex,'), using saved lines from',c['at']); odds=c['odds']
+        else:
+            odds=json.load(open(CACHE))['odds']; print('using saved lines from',json.load(open(CACHE))['at'])
         if odds['games'] or os.environ.get('SLATE_DATE'): break
         print('no games on',today,'- moving to the next day'); today+=dt.timedelta(days=1)
     teams=build_stats.teams_str(d,today)

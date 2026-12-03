@@ -20,6 +20,7 @@ on:
     inputs:
       repick_drop: {description: 'Locked plays to replace (names, ;-separated)', required: false, default: ''}
       repick_skip: {description: 'Teams whose games have started', required: false, default: ''}
+      fetch: {description: 'Pull fresh odds now (1) instead of the saved lines', required: false, default: '0'}
 permissions:
   contents: write
 concurrency:
@@ -44,6 +45,7 @@ jobs:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           REPICK_DROP: ${{ inputs.repick_drop }}
           REPICK_SKIP: ${{ inputs.repick_skip }}
+          ODDS_FETCH: ${{ inputs.fetch }}
         run: python scripts/update.py /tmp/hoopr/nba/player_box/parquet/player_box_2027.parquet /tmp/hoopr/nba/player_box/parquet/player_box_2026.parquet /tmp/hoopr/nba/player_box/parquet/player_box_2025.parquet
       - name: Publish if changed
         run: |
