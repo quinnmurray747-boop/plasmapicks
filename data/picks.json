@@ -2059,7 +2059,12 @@
     "opp": "KC",
     "home": true,
     "stname": "Longest Reception",
-    "time": "Thu 7:15pm CT"
+    "time": "Thu 7:15pm CT",
+    "tcol": [
+     "003594",
+     "ffd100"
+    ],
+    "jersey": "4"
    }
   ],
   "locked": true,
@@ -2082,6 +2087,7 @@
     "staff": true
    }
   ],
-  "midnight": "skipped"
+  "midnight": "skipped",
+  "refresh_8am": "2026-12-03T11:18-06:00"
  }
 }
