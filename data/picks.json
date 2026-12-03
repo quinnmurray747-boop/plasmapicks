@@ -2042,6 +2042,24 @@
     "m": -0.016,
     "pm": 0.4953,
     "staff": true
+   },
+   {
+    "n": "Konata Mumpfield",
+    "t": "LAR",
+    "st": "lrec",
+    "side": "OVER",
+    "line": 19.5,
+    "mult": 1.87,
+    "p": null,
+    "edge": null,
+    "proj": null,
+    "h": "",
+    "staff": true,
+    "league": "nfl",
+    "opp": "KC",
+    "home": true,
+    "stname": "Longest Reception",
+    "time": "Thu 7:15pm CT"
    }
   ],
   "locked": true,
@@ -2064,6 +2082,7 @@
     "staff": true
    }
   ],
-  "midnight": "skipped"
+  "midnight": "skipped",
+  "refresh_8am": "2026-12-03T11:04-06:00"
  }
 }
