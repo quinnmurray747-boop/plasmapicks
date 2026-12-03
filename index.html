@@ -1328,6 +1328,9 @@ function ticker(){if(typeof fetch!=='function'||!slate||tickDate===slate.date&&t
       return '<div class="tg t'+st+'"><span class="'+(lead==='a'?'ld':'')+'">'+esc(a.team.abbreviation)+sc+'</span><span class="'+(lead==='h'?'ld':'')+'">'+esc(h.team.abbreviation)+sh+'</span><em>'+tag+'</em></div>'}).join('');
     clearTimeout(tickT);tickT=more?setTimeout(go,60000):1}).catch(function(){tickT=setTimeout(go,120000)})})();
 }
+function nflBadge(q){var c=q.tcol||['6d28d9','ffffff'],a='#'+c[0],b='#'+c[1],w=String(q.n).replace(/\b(Jr|Sr|II|III|IV)\.?$/,'').trim().split(/[\s-]+/).filter(Boolean);
+  var ini=(w[0]||'?').charAt(0)+(w.length>1?w[w.length-1].charAt(0):''),stripe=lum(a)<.12?b:a;
+  return {html:'<span class="pbadge" style="background:'+a+';border-color:'+b+';color:'+(lum(a)>.6?'#1a0b2e':'#fff')+'"><b>'+esc(ini.toUpperCase())+'</b>'+(q.jersey?'<i>#'+esc(q.jersey)+'</i>':'')+'</span>',stripe:stripe}}
 function renderNbaTop(){
   var box=$('nbaTop5');if(!box)return;var out=[],seen={},pg={};
   var fixed=!window.__forceTop5&&FBTOP&&slate&&FBTOP.date===slate.date&&FBTOP.picks&&FBTOP.picks.length?FBTOP.picks:null;
@@ -1362,10 +1365,10 @@ function renderNbaTop(){
     cand.sort(function(a,b){return b.score-a.score});
     cand.forEach(function(c){if(out.length>=5||seen[c.r.n]||(pg[c.gi]||0)>=3)return;seen[c.r.n]=1;pg[c.gi]=(pg[c.gi]||0)+1;out.push(c)});
   }
-  window.__top5=out.map(function(x){var r=x.r,f=function(v,d){return v!=null&&isFinite(v)?+(+v).toFixed(d):null};return {n:r.n,t:r.t,st:r.st,side:r.side,line:r.line,mult:f(r.mult,3),p:f(r.p,4),edge:f(r.edge,2),proj:f(r.proj,2),h:r.h||'',m:r.mEff!=null?+r.mEff.toFixed(3):undefined,pm:r.pModel!=null?+r.pModel.toFixed(4):undefined,staff:r.staff||undefined,league:r.league,opp:r.opp,home:r.home,stname:r.stname,time:r.time}});
+  window.__top5=out.map(function(x){var r=x.r,f=function(v,d){return v!=null&&isFinite(v)?+(+v).toFixed(d):null};return {n:r.n,t:r.t,st:r.st,side:r.side,line:r.line,mult:f(r.mult,3),p:f(r.p,4),edge:f(r.edge,2),proj:f(r.proj,2),h:r.h||'',m:r.mEff!=null?+r.mEff.toFixed(3):undefined,pm:r.pModel!=null?+r.pModel.toFixed(4):undefined,staff:r.staff||undefined,league:r.league,opp:r.opp,home:r.home,stname:r.stname,time:r.time,tcol:r.tcol,jersey:r.jersey}});
   if(!out.length){box.hidden=true;return}box.hidden=false;
   $('nbaTopSub').textContent=(slate.label||'')+' · '+BK()+' lines, read '+String(udMeta.updated||'').replace(/^.*?,\s*(?=\d+:)/,'')+'';tickLock();if(!lockTimer)lockTimer=setInterval(tickLock,30000);
-  $('nbaTopCards').innerHTML=out.map(function(x,i){if(x.r.league==='nfl'){var q=x.r,ov=q.side==='OVER',bq=badge(q.n,q.t),dash='–';
+  $('nbaTopCards').innerHTML=out.map(function(x,i){if(x.r.league==='nfl'){var q=x.r,ov=q.side==='OVER',bq=nflBadge(q),dash='–';
     return '<button type="button" class="pick tpick" style="--tc:'+bq.stripe+'"><span class="tp-top"><span class="tp-rank">'+String(i+1).padStart(2,'0')+'</span>'+bq.html+'<span class="who">'+esc(q.n)+'<i>'+esc(q.t)+' '+(q.home?'vs':'@')+' '+esc(q.opp||'')+'</i></span></span>'+
       '<span class="stamp" data-k="'+esc(q.n+'|'+q.st)+'"></span>'+
       '<span class="tp-bet '+(ov?'up':'dn')+'"><span class="tp-dir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(ov?'M5 15l7-7 7 7':'M5 9l7 7 7-7')+'"/></svg>'+(ov?'Higher':'Lower')+'</span><span class="tp-num"><span class="tp-line">'+q.line+'</span><span class="tp-stat">'+esc(q.stname||q.st)+'</span></span><span class="tp-pay">'+(+q.mult).toFixed(2)+'x</span></span>'+

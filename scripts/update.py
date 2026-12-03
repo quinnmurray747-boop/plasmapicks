@@ -55,6 +55,20 @@ def main(box_path):
     stamp=now.strftime('%b. %-d, %-I:%M %p CT')
     label=dt.datetime.combine(today,dt.time()).strftime('%A, %b. %-d')
     SP=os.path.join(ROOT,'data','staff.json'); STAFF=json.load(open(SP,encoding='utf-8')) if os.path.exists(SP) else {}   # owner's own picks, kept in the Top Plays
+    def nfl_look(sp):   # NFL staff picks get the same badge as NBA: team colors and jersey number, from ESPN
+        if sp.get('league')!='nfl' or sp.get('tcol'): return
+        try:
+            import urllib.request
+            NF='https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/'
+            t=json.load(urllib.request.urlopen(NF+sp['t'].lower(),timeout=20))['team']
+            sp['tcol']=[t.get('color') or '6d28d9',t.get('alternateColor') or 'ffffff']
+            r=json.load(urllib.request.urlopen(NF+str(t['id'])+'/roster',timeout=20))
+            want=re.sub('[^a-z]','',sp['n'].lower())
+            for grp in r.get('athletes',[]):
+                for a in grp.get('items',[]):
+                    if re.sub('[^a-z]','',a.get('displayName','').lower())==want and a.get('jersey'): sp['jersey']=str(a['jersey'])
+        except Exception as ex: print('NFL lookup failed for',sp.get('n'),ex)
+    for sp in STAFF.get(today.isoformat(),[]): nfl_look(sp)
     fb={'date':today.isoformat(),'label':label,'updated':stamp,'games':odds['games'],
         'teams':teams,'players':players,
         'lines':dict({'date':today.isoformat(),'updated':stamp,'source':'Odds feed','in':'','out':';'.join(odds['out']+MANUAL_OUT.get(today.isoformat(),[])),'q':'','ts':int(time.time())},**odds['underdog']),
