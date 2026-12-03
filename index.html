@@ -1158,7 +1158,7 @@ var OB=OB||{};
 var FBTOP=FBTOP||null;
 (function(){var R;try{R=JSON.parse(document.getElementById('recdata').textContent)}catch(e){return}
   var b=$('recBtn'),pop=$('recPop'),v=$('recVal');if(!b)return;
-  var ST={pts:'Pts',reb:'Reb',ast:'Ast',tpm:'3PM',pra:'PRA',pr:'P+R',pa:'P+A',ra:'R+A',stl:'Stl',blk:'Blk',sb:'S+B',lrec:'Long Rec'},MK={W:'✓',L:'✗',P:'Push',V:'Reboot'};
+  var ST={pts:'Pts',reb:'Reb',ast:'Ast',tpm:'3PM',pra:'PRA',pr:'P+R',pa:'P+A',ra:'R+A',stl:'Stl',blk:'Blk',sb:'S+B',lrec:'Long Rec',recyd:'Rec Yds',rec:'Rec'},MK={W:'✓',L:'✗',P:'Push',V:'Reboot'};
   R.days.forEach(function(d){d.picks.forEach(function(x){x._b=x.result||''})});
   function cnt(l,r){return l.filter(function(x){return x.result===r}).length}
   function draw(){
@@ -1274,7 +1274,7 @@ function reasonFor(p,r,g){
 /* live result stamps on the Top 5 cards */
 var TOPLIVE=null;
 function renderHdrProps(list){var box=$('hdrProps'),run=$('hdrRun');if(!box||!run)return;list=list||[];if(!list.length){box.hidden=true;return}box.hidden=false;
-  var one=list.map(function(x){var st=STATS[x.st]?STATS[x.st].short:(x.st==='lrec'?'Long Rec':x.st),res=x.live?'<em>'+x.actual+' live</em>':x.result==='W'?'<em>✓ '+(x.actual!=null?x.actual:'')+'</em>':x.result==='L'?'<em>✗ '+(x.actual!=null?x.actual:'')+'</em>':'';
+  var one=list.map(function(x){var st=STATS[x.st]?STATS[x.st].short:(x.stname||x.st),res=x.live?'<em>'+x.actual+' live</em>':x.result==='W'?'<em>✓ '+(x.actual!=null?x.actual:'')+'</em>':x.result==='L'?'<em>✗ '+(x.actual!=null?x.actual:'')+'</em>':'';
     return '<button type="button" class="hp'+(x.result==='W'?' isW':x.result==='L'?' isL':'')+'" data-udp="'+esc(x.n)+'" data-uds="'+esc(x.st)+'">'+esc(x.n)+' <i>'+(x.side==='OVER'?'▲ O':'▼ U')+' '+x.line+'</i> '+esc(st)+res+'</button>'}).join('');
   run.innerHTML=one;box.classList.remove('scroll');
   requestAnimationFrame(function(){var tr=box.querySelector('.hp-track');if(tr&&run.scrollWidth>tr.clientWidth){run.innerHTML=one+one;box.classList.add('scroll');box.style.setProperty('--hpdur',Math.max(18,list.length*7)+'s')}});
@@ -1300,7 +1300,7 @@ function renderUnits(){var box=$('units');if(!box)return;var R=window.__rec;var 
   $('uTotal').textContent=(u>=0?'+':'−')+Math.abs(u).toFixed(2)+'u';$('uTotal').className=u>0?'pos':u<0?'neg':'';
   $('uDollars').textContent=(u>=0?'+':'')+money(u*10);$('uRec').textContent=(w+l?w+'-'+l:'Starts with today\'s plays');
   if(!today.length){$('uList').innerHTML='<p class="u-none">Today\'s plays post here once they\'re set.</p>';return}
-  $('uList').innerHTML=today.map(function(x){var r=riskFor(x),st=STATS[x.st]?STATS[x.st].short:(x.st==='lrec'?'Long Rec':x.st),res='';
+  $('uList').innerHTML=today.map(function(x){var r=riskFor(x),st=STATS[x.st]?STATS[x.st].short:(x.stname||x.st),res='';
     if(x.result==='W')res='<em class="pos">+1.00u</em>';else if(x.result==='L')res='<em class="neg">−'+(r/10).toFixed(2)+'u</em>';else if(x.result==='V')res='<em>Reboot</em>';else if(x.result==='P')res='<em>Push</em>';else if(x.live)res='<em class="live"><i class="livedot"></i>'+x.actual+'</em>';
     return '<div class="u-it"><span class="u-who">'+esc(x.n)+' <i>'+(x.side==='OVER'?'O':'U')+' '+x.line+' '+esc(st)+'</i></span><span class="u-bet">Bet <b>'+money(r)+'</b> to win $10 <small>'+amer(x.mult)+'</small></span>'+res+'</div>'}).join('');
 }
@@ -1347,11 +1347,11 @@ function renderNbaTop(){
       var mine=function(r){return norm(r.n)===norm(sp.n)&&r.st===sp.st&&+r.line===+sp.line},r=(udRows||[]).filter(function(r){return mine(r)&&r.side===sp.side})[0];
       var u=udFor(p,sp.st),price=u?(sp.side==='OVER'?u.hi:u.lo):1.87;
       if(!r){var o=(udRows||[]).filter(mine)[0];   // the model leans the other way: same projection, flipped chance
-        r=o?Object.assign({},o,{side:sp.side,p:1-o.p,mult:price}):{n:p.n,t:p.t,st:sp.st,side:sp.side,line:+sp.line,mult:price,p:1/price,proj:+statAvg(p,sp.st)||+sp.line,h:''}}var gi=-1;slate.games.forEach(function(g,i){if(g.home===p.t||g.away===p.t)gi=i});var g=slate.games[gi];
+        r=o?Object.assign({},o,{side:sp.side,p:1-o.p,mult:price}):{n:p.n,t:p.t,st:sp.st,side:sp.side,line:+sp.line,mult:price,p:null,proj:+statAvg(p,sp.st)||+sp.line,h:'',nodata:true}}var gi=-1;slate.games.forEach(function(g,i){if(g.home===p.t||g.away===p.t)gi=i});var g=slate.games[gi];
       var opp=g?(g.home===p.t?g.away:g.home):'',me=matchupEff(dvpFor(p,r.st,opp),r.st)*(r.side==='OVER'?1:-1);
       var mk=[];Object.keys(OB).forEach(function(b){var u=(OB[b][norm(p.n)]||{})[r.st];if(u&&+u.line===+r.line&&u.hi>1&&u.lo>1){var io=1/u.hi,iu=1/u.lo;mk.push(io/(io+iu))}});
-      var ff=fairFor(p,r.st,r.line),pb=ff?(r.side==='OVER'?ff.over:1-ff.over):1/r.mult;
-      seen[r.n]=1;pg[gi]=(pg[gi]||0)+1;out.push({r:Object.assign({},r,{p:pb,pModel:r.p,edge:(pb-1/r.mult)*100,mEff:me,staff:true}),p:p,g:g,gi:gi})});
+      var ff=fairFor(p,r.st,r.line),pb=ff?(r.side==='OVER'?ff.over:1-ff.over):null;
+      seen[r.n]=1;pg[gi]=(pg[gi]||0)+1;out.push({r:Object.assign({},r,{p:pb,pModel:r.nodata?null:r.p,edge:pb!=null?(pb-1/r.mult)*100:null,mEff:me,staff:true}),p:p,g:g,gi:gi})});
     /* the site shows only the owner's picks (data/staff.json); the model's own picks are computed only on request */
     if(window.__modelPicks)(udRows||[]).forEach(function(r){
       var p=findPlayer(r.n);if(!p||isOut(p))return;var gi=-1;slate.games.forEach(function(g,i){if(g.home===p.t||g.away===p.t)gi=i});var g=slate.games[gi];if(!g)return;
@@ -1383,8 +1383,8 @@ function renderNbaTop(){
       (r.staff?'<span class="tp-tag staff">Staff pick</span>':(i===0&&out.length>1?'<span class="tp-tag">Best play</span>':''))+
       '<span class="stamp" data-k="'+esc(r.n+'|'+r.st)+'"></span>'+
       '<span class="tp-bet '+(over?'up':'dn')+'"><span class="tp-dir">'+chev+(over?'Higher':'Lower')+'</span><span class="tp-num"><span class="tp-line">'+r.line+'</span><span class="tp-stat">'+esc(STATS[r.st].name)+'</span></span><span class="tp-pay">'+r.mult.toFixed(2)+'x</span></span>'+
-      (function(){var mv=r.m!=null?r.m:r.mEff;x.mv=mv;return ''})()+'<span class="tp-metrics"><span><em>Books</em><b class="up">'+Math.round(r.p*100)+'%</b></span><span><em>Model</em><b>'+(r.pm!=null||r.pModel!=null?Math.round((r.pm!=null?r.pm:r.pModel)*100)+'%':'–')+'</b></span><span><em>Matchup</em><b class="'+(x.mv==null?'':x.mv>=0?'up':'dn')+'">'+(x.mv==null?'–':(x.mv>=0?'+':'−')+Math.round(Math.abs(x.mv)*100)+'%')+'</b></span></span>'+
-      '<span class="emeter" title="The books\' no-vig chance this hits"><span class="ebar"><i style="width:'+Math.max(4,Math.min(100,(r.p-.5)/.3*100)).toFixed(0)+'%"></i></span></span>'+
+      (function(){var mv=r.m!=null?r.m:r.mEff;x.mv=mv;return ''})()+'<span class="tp-metrics"><span><em>Books</em><b class="up">'+(r.p!=null?Math.round(r.p*100)+'%':'–')+'</b></span><span><em>Model</em><b>'+(r.pm!=null||r.pModel!=null?Math.round((r.pm!=null?r.pm:r.pModel)*100)+'%':'–')+'</b></span><span><em>Matchup</em><b class="'+(x.mv==null?'':x.mv>=0?'up':'dn')+'">'+(x.mv==null?'–':(x.mv>=0?'+':'−')+Math.round(Math.abs(x.mv)*100)+'%')+'</b></span></span>'+
+      '<span class="emeter" title="The books\' no-vig chance this hits"><span class="ebar"><i style="width:'+(r.p!=null?Math.max(4,Math.min(100,(r.p-.5)/.3*100)):0).toFixed(0)+'%"></i></span></span>'+
       '<span class="reason">'+esc(r.note||reasonFor(x.p,r,g))+'</span>'+bestPrice(x.p,r)+
       '<span class="tp-foot"><span><em>Season</em><b>'+(sa!=null?(+sa).toFixed(1):'–')+'</b></span><span><em>Vs '+esc(opp||'opp')+'</em><b>'+(hm?hm[1]:'–')+'</b>'+(hm?'<small>'+hm[2]+' g</small>':'')+'</span><span><em>Projection</em><b>'+r.proj.toFixed(1)+'</b></span></span>'+
       '</button>'}).join('');

@@ -82,6 +82,19 @@
    "st": "pts",
    "side": "OVER",
    "line": 10.5
+  },
+  {
+   "n": "Rashee Rice",
+   "league": "nfl",
+   "t": "KC",
+   "opp": "LAR",
+   "home": false,
+   "time": "Thu 7:15pm CT",
+   "st": "recyd",
+   "stname": "Receiving Yards",
+   "side": "OVER",
+   "line": 43.5,
+   "mult": 1.87
   }
  ]
 }
