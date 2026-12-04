@@ -2066,7 +2066,9 @@
      "003594",
      "ffd100"
     ],
-    "jersey": "4"
+    "jersey": "4",
+    "result": "L",
+    "actual": 19
    },
    {
     "n": "Meleek Thomas",
@@ -2249,6 +2251,7 @@
      "Toumani Camara"
     ]
    }
-  ]
+  ],
+  "graded": true
  }
 }
