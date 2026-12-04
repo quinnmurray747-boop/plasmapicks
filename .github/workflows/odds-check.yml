@@ -6,12 +6,23 @@ jobs:
     steps:
       - run: |
           python3 - <<'PY'
-          import json,urllib.request,collections
+          import json,urllib.request,collections,re
           g=lambda u:json.load(urllib.request.urlopen(u,timeout=20))
-          eid='401909450'
-          pb=g(f'https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/events/{eid}/competitions/{eid}/odds/100/propBets?limit=2000')
-          its=pb['items'];print('count',pb.get('count'),len(its))
-          print('ITEM0',json.dumps(its[0])[:1500])
-          print('ITEM1',json.dumps(its[1])[:800])
-          c=collections.Counter((i.get('type',{}) or {}).get('name') for i in its);print('TYPES',c.most_common(40))
+          eid='401909450';base=f'https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/events/{eid}/competitions/{eid}/odds/100/propBets'
+          its=[];p=1
+          while True:
+            pb=g(base+f'?limit=1000&page={p}');its+=pb['items']
+            if p>=pb.get('pageCount',1): break
+            p+=1
+          print('total',len(its))
+          c=collections.Counter(i['type']['name'] for i in its);print('TYPES',c.most_common(60))
+          # group by athlete+type+target and show a few groups, incl. lopsided ones
+          G=collections.defaultdict(list)
+          for i in its:
+            aid=re.search(r'athletes/(\d+)',i['athlete']['$ref']).group(1)
+            G[(aid,i['type']['name'],i['current']['target']['value'])].append(i['odds']['american']['value'])
+          sz=collections.Counter(len(v) for v in G.values());print('GROUPSIZES',sz)
+          ex=[(k,v) for k,v in G.items() if k[1]=='Total Points'][:12];print('PTS',ex)
+          lop=[(k,v) for k,v in G.items() if len(v)==2 and any(x.startswith('-') and int(x)<-400 for x in v)][:8];print('LOP',lop)
+          a=g(its[0]['athlete']['$ref'].replace('http:','https:'));print('ATH',a.get('displayName'),a.get('id'))
           PY
