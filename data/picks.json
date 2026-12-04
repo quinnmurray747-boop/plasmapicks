@@ -2041,7 +2041,9 @@
     "h": "22.0 (6)",
     "m": -0.016,
     "pm": 0.4953,
-    "staff": true
+    "staff": true,
+    "result": "L",
+    "actual": 3
    },
    {
     "n": "Konata Mumpfield",
@@ -2078,7 +2080,9 @@
     "proj": 12.7,
     "h": "",
     "m": -0.051,
-    "staff": true
+    "staff": true,
+    "result": "L",
+    "actual": 5
    },
    {
     "n": "Rashee Rice",
@@ -2101,7 +2105,9 @@
      "e31837",
      "ffb612"
     ],
-    "jersey": "4"
+    "jersey": "4",
+    "result": "W",
+    "actual": 45
    },
    {
     "n": "Toumani Camara",
@@ -2116,7 +2122,9 @@
     "h": "",
     "m": 0.009,
     "staff": true,
-    "repick": "Replaced after injury news"
+    "repick": "Replaced after injury news",
+    "result": "W",
+    "actual": 7
    }
   ],
   "locked": true,
