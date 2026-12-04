@@ -14,15 +14,12 @@ jobs:
             pb=g(base+f'?limit=1000&page={p}');its+=pb['items']
             if p>=pb.get('pageCount',1): break
             p+=1
-          print('total',len(its))
-          c=collections.Counter(i['type']['name'] for i in its);print('TYPES',c.most_common(60))
-          # group by athlete+type+target and show a few groups, incl. lopsided ones
-          G=collections.defaultdict(list)
+          its=[i for i in its if 'athlete' in i]
+          A=collections.defaultdict(lambda:collections.defaultdict(list))
           for i in its:
             aid=re.search(r'athletes/(\d+)',i['athlete']['$ref']).group(1)
-            G[(aid,i['type']['name'],i['current']['target']['value'])].append(i['odds']['american']['value'])
-          sz=collections.Counter(len(v) for v in G.values());print('GROUPSIZES',sz)
-          ex=[(k,v) for k,v in G.items() if k[1]=='Total Points'][:12];print('PTS',ex)
-          lop=[(k,v) for k,v in G.items() if len(v)==2 and any(x.startswith('-') and int(x)<-400 for x in v)][:8];print('LOP',lop)
-          a=g(its[0]['athlete']['$ref'].replace('http:','https:'));print('ATH',a.get('displayName'),a.get('id'))
+            A[aid][i['type']['name']].append((i['current']['target']['value'],i['odds']['american']['value']))
+          for aid in list(A)[:5]:
+            d=A[aid];print('ATH',aid,'TOTAL',d.get('Total Points'),'MILE',sorted(d.get('Points Milestones',[]))[:8],'REB',d.get('Total Rebounds'),'REBMILE',sorted(d.get('Rebounds Milestones',[]))[:6])
+          a=g(its[0]['athlete']['$ref'].replace('http:','https:'));print('ATHNAME',a.get('displayName'),a.get('id'))
           PY
