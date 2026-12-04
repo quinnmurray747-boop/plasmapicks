@@ -2263,13 +2263,12 @@
     "st": "ast",
     "side": "OVER",
     "line": 5.5,
-    "mult": 1.658,
-    "p": 0.5657,
-    "edge": -3.74,
-    "proj": 7.17,
-    "h": "5.6 (9)",
+    "mult": 1.99,
+    "p": null,
+    "edge": null,
+    "proj": 6.6,
+    "h": "",
     "m": 0.055,
-    "pm": 0.6124,
     "staff": true
    },
    {
@@ -2284,7 +2283,7 @@
     "proj": 16.04,
     "h": "13.4 (7)",
     "m": 0.049,
-    "pm": 0.5381,
+    "pm": 0.5399,
     "staff": true
    },
    {
@@ -2293,13 +2292,12 @@
     "st": "pts",
     "side": "UNDER",
     "line": 25.5,
-    "mult": 1.833,
-    "p": 0.5135,
-    "edge": -3.2,
-    "proj": 21.7,
-    "h": "34.3 (3)",
+    "mult": 1.877,
+    "p": null,
+    "edge": null,
+    "proj": 25.1,
+    "h": "",
     "m": 0.101,
-    "pm": 0.6212,
     "staff": true
    }
   ],
@@ -2354,6 +2352,55 @@
    }
   ],
   "refresh_8am": "2026-12-04T10:30-06:00",
-  "midnight": "skipped"
+  "midnight": "skipped",
+  "overnight": [
+   {
+    "n": "Stephon Castle",
+    "t": "SAS",
+    "st": "ast",
+    "side": "OVER",
+    "line": 5.5,
+    "mult": 1.658,
+    "p": 0.5657,
+    "edge": -3.74,
+    "proj": 7.17,
+    "h": "5.6 (9)",
+    "m": 0.055,
+    "pm": 0.6124,
+    "staff": true
+   },
+   {
+    "n": "Dyson Daniels",
+    "t": "ATL",
+    "st": "ra",
+    "side": "OVER",
+    "line": 14.5,
+    "mult": 1.943,
+    "p": 0.4817,
+    "edge": -3.29,
+    "proj": 16.04,
+    "h": "13.4 (7)",
+    "m": 0.049,
+    "pm": 0.5381,
+    "staff": true
+   },
+   {
+    "n": "Tyrese Maxey",
+    "t": "PHI",
+    "st": "pts",
+    "side": "UNDER",
+    "line": 25.5,
+    "mult": 1.833,
+    "p": 0.5135,
+    "edge": -3.2,
+    "proj": 21.7,
+    "h": "34.3 (3)",
+    "m": 0.101,
+    "pm": 0.6212,
+    "staff": true
+   }
+  ],
+  "final": true,
+  "final_at": "2026-12-04T16:11-06:00"
  }
 }
