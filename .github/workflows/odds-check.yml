@@ -18,7 +18,7 @@ jobs:
           A=collections.defaultdict(lambda:collections.defaultdict(list))
           for i in its:
             aid=re.search(r'athletes/(\d+)',i['athlete']['$ref']).group(1)
-            A[aid][i['type']['name']].append((i['current']['target']['value'],i['odds']['american']['value']))
+            t=(i.get('current') or {}).get('target',{}).get('value') or (i.get('odds',{}).get('total',{}) or {}).get('value');A[aid][i['type']['name']].append((t,i['odds']['american']['value']))
           for aid in list(A)[:5]:
             d=A[aid];print('ATH',aid,'TOTAL',d.get('Total Points'),'MILE',sorted(d.get('Points Milestones',[]))[:8],'REB',d.get('Total Rebounds'),'REBMILE',sorted(d.get('Rebounds Milestones',[]))[:6])
           a=g(its[0]['athlete']['$ref'].replace('http:','https:'));print('ATHNAME',a.get('displayName'),a.get('id'))
