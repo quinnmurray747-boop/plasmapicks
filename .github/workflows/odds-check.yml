@@ -7,5 +7,20 @@ jobs:
       - env:
           KEY: ${{ secrets.ODDS_API_KEY }}
         run: |
-          curl -s -D - -o body.json -H "x-api-key: $KEY" "https://api.sportsgameodds.com/v2/account/usage" | grep -iE "^HTTP|ratelimit|retry|x-" || true
-          python3 -c "import json;print(json.dumps(json.load(open('body.json')),indent=1)[:3000])" || head -c 1500 body.json
+          curl -s -H "x-api-key: $KEY" "https://api.sportsgameodds.com/v2/account/usage" | head -c 600; echo
+          python3 - <<'PY'
+          import json,urllib.request
+          g=lambda u:json.load(urllib.request.urlopen(u,timeout=20))
+          sb=g('https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261204')
+          ev=sb['events'];print('games',len(ev))
+          e=ev[0];eid=e['id'];print(e['shortName'],eid)
+          base=f'https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/events/{eid}/competitions/{eid}/odds'
+          try:
+            o=g(base);print('odds providers',[ (i.get('provider',{}).get('id'),i.get('provider',{}).get('name')) for i in o.get('items',[])][:8] if o.get('items') and 'provider' in o['items'][0] else [i.get('$ref') for i in o.get('items',[])][:5])
+          except Exception as x: print('odds err',x)
+          for pid in (58,100,1002,40):
+            try:
+              pb=g(base+f'/{pid}/propBets?limit=1000');its=pb.get('items',[]);print('provider',pid,'propBets',pb.get('count'),len(its))
+              if its: print(json.dumps(its[0])[:900]); break
+            except Exception as x: print('provider',pid,'err',x)
+          PY
