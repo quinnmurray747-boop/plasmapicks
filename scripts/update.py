@@ -27,16 +27,22 @@ def main(box_path):
             if e.date()==now.date(): marks.append(e)
         return any(last<m<=now for m in marks)
     for _ in range(5):                            # no games that day (Thanksgiving, All-Star break): show the next slate
+        # DraftKings lines come free from ESPN on every run; SportsGameOdds only adds the other books at the scheduled times.
+        odds=None
+        try: odds=fetch_odds.espn_slate(today, known)
+        except Exception as ex: print('ESPN props failed:',ex)
+        c=json.load(open(CACHE)) if os.path.exists(CACHE) else {}
         if due():
             try:
-                odds=fetch_odds.slate(today, known)   # games, lines per book
-                if odds['games']: json.dump({'day':today.isoformat(),'at':now.isoformat(),'odds':odds},open(CACHE,'w'))
-            except Exception as ex:                   # plan limit or outage: keep the site on the last good lines for this slate
-                c=json.load(open(CACHE)) if os.path.exists(CACHE) else {}
-                if c.get('day')!=today.isoformat(): raise
-                print('odds pull failed (',ex,'), using saved lines from',c['at']); odds=c['odds']
-        else:
-            odds=json.load(open(CACHE))['odds']; print('using saved lines from',json.load(open(CACHE))['at'])
+                sg=fetch_odds.slate(today, known)
+                if sg['games']:
+                    c={'day':today.isoformat(),'at':now.isoformat(),'odds':sg}; json.dump(c,open(CACHE,'w'))
+            except Exception as ex: print('SportsGameOdds pull failed (',str(ex)[:80],'): DraftKings from ESPN only')
+        sg=c.get('odds') if c.get('day')==today.isoformat() else None
+        if odds and odds['games']:
+            if sg: odds['books']={b:v for b,v in sg.get('books',{}).items() if b!='DraftKings'}; odds['books'].update({sg['underdog'].get('book','FanDuel'):{k:v for k,v in sg['underdog'].items()}} if sg['underdog'].get('book')!='DraftKings' else {})
+        elif sg: odds=sg; print('using saved lines from',c['at'])
+        else: odds=odds or {'first_tip':None,'games':[],'underdog':{'book':'DraftKings'},'books':{},'out':[],'yesterday':[]}
         if odds['games'] or os.environ.get('SLATE_DATE'): break
         print('no games on',today,'- moving to the next day'); today+=dt.timedelta(days=1)
     teams=build_stats.teams_str(d,today)
