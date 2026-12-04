@@ -96,5 +96,25 @@
    "line": 43.5,
    "mult": 1.87
   }
+ ],
+ "2026-12-04": [
+  {
+   "n": "Stephon Castle",
+   "st": "ast",
+   "side": "OVER",
+   "line": 5.5
+  },
+  {
+   "n": "Dyson Daniels",
+   "st": "ra",
+   "side": "OVER",
+   "line": 14.5
+  },
+  {
+   "n": "Tyrese Maxey",
+   "st": "pts",
+   "side": "UNDER",
+   "line": 25.5
+  }
  ]
 }
