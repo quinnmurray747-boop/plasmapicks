@@ -122,7 +122,8 @@
    "n": "Ausar Thompson",
    "st": "reb",
    "side": "OVER",
-   "line": 5.5
+   "line": 5.5,
+   "mult": 1.667
   },
   {
    "n": "Duncan Robinson",
@@ -134,7 +135,8 @@
    "n": "Cedric Coward",
    "st": "pts",
    "side": "OVER",
-   "line": 13.5
+   "line": 13.5,
+   "mult": 1.667
   },
   {
    "n": "Donovan Clingan",
