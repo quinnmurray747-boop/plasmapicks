@@ -2284,7 +2284,9 @@
     "h": "13.4 (7)",
     "m": 0.049,
     "pm": 0.5399,
-    "staff": true
+    "staff": true,
+    "result": "L",
+    "actual": 13
    },
    {
     "n": "Tyrese Maxey",
@@ -2298,7 +2300,9 @@
     "proj": 25.1,
     "h": "",
     "m": 0.101,
-    "staff": true
+    "staff": true,
+    "result": "W",
+    "actual": 15
    }
   ],
   "locked": true,
