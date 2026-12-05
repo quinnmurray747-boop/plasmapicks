@@ -2536,6 +2536,68 @@
    }
   ],
   "refresh_8am": "2026-12-05T14:23-06:00",
-  "midnight": "skipped"
+  "midnight": "skipped",
+  "overnight": [
+   {
+    "n": "Ausar Thompson",
+    "t": "DET",
+    "st": "reb",
+    "side": "OVER",
+    "line": 5.5,
+    "mult": 1.87,
+    "p": null,
+    "edge": null,
+    "proj": 8,
+    "h": "",
+    "m": 0.081,
+    "staff": true
+   },
+   {
+    "n": "Duncan Robinson",
+    "t": "DET",
+    "st": "tpm",
+    "side": "OVER",
+    "line": 2.5,
+    "mult": 1.758,
+    "p": 0.5322,
+    "edge": -3.66,
+    "proj": 2.84,
+    "h": "N/A",
+    "m": 0.046,
+    "pm": 0.5274,
+    "staff": true
+   },
+   {
+    "n": "Cedric Coward",
+    "t": "MEM",
+    "st": "pts",
+    "side": "OVER",
+    "line": 13.5,
+    "mult": 1.87,
+    "p": null,
+    "edge": null,
+    "proj": 15.9,
+    "h": "",
+    "m": 0.21,
+    "staff": true
+   },
+   {
+    "n": "Donovan Clingan",
+    "t": "POR",
+    "st": "fs",
+    "side": "OVER",
+    "line": 34.5,
+    "mult": 1.87,
+    "p": null,
+    "edge": null,
+    "proj": 36.91,
+    "h": "",
+    "m": 0,
+    "staff": true,
+    "stname": "Fantasy Score"
+   }
+  ],
+  "final": true,
+  "final_at": "2026-12-05T16:07-06:00"
  }
 }
