@@ -2269,7 +2269,9 @@
     "proj": 6.6,
     "h": "",
     "m": 0.055,
-    "staff": true
+    "staff": true,
+    "result": "L",
+    "actual": 4
    },
    {
     "n": "Dyson Daniels",
@@ -2405,6 +2407,7 @@
    }
   ],
   "final": true,
-  "final_at": "2026-12-04T16:11-06:00"
+  "final_at": "2026-12-04T16:11-06:00",
+  "graded": true
  }
 }
