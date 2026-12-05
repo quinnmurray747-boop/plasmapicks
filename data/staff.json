@@ -116,5 +116,32 @@
    "side": "UNDER",
    "line": 25.5
   }
+ ],
+ "2026-12-05": [
+  {
+   "n": "Ausar Thompson",
+   "st": "reb",
+   "side": "OVER",
+   "line": 5.5
+  },
+  {
+   "n": "Duncan Robinson",
+   "st": "tpm",
+   "side": "OVER",
+   "line": 2.5
+  },
+  {
+   "n": "Cedric Coward",
+   "st": "pts",
+   "side": "OVER",
+   "line": 13.5
+  },
+  {
+   "n": "Donovan Clingan",
+   "st": "fs",
+   "stname": "Fantasy Score",
+   "side": "OVER",
+   "line": 34.5
+  }
  ]
 }

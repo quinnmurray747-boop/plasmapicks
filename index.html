@@ -1064,7 +1064,7 @@ var slate=null,slateGame=0,SCORING={pts:1,tpm:1,pra:1,pr:1,pa:1};
 function norm(x){return String(x||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]/g,'').trim()}
 function findPlayer(name){if(!slate||!slate.players)return null;var k=norm(name);if(!k)return null;for(var i=0;i<slate.players.length;i++)if(norm(slate.players[i].n)===k)return slate.players[i];return null}
 function gameFor(t){if(!slate||!slate.games)return null;for(var i=0;i<slate.games.length;i++){var g=slate.games[i];if(g.home===t||g.away===t)return g}return null}
-function statAvg(p,st){var a=+p.pts||0,r=+p.reb||0,s=+p.ast||0,l=+p.stl||0,b=+p.blk||0;return {pts:a,reb:r,ast:s,tpm:+p.tpm||0,pra:a+r+s,pr:a+r,pa:a+s,ra:r+s,stl:l,blk:b,sb:l+b}[st]}
+function statAvg(p,st){var a=+p.pts||0,r=+p.reb||0,s=+p.ast||0,l=+p.stl||0,b=+p.blk||0;return {pts:a,reb:r,ast:s,tpm:+p.tpm||0,pra:a+r+s,pr:a+r,pa:a+s,ra:r+s,stl:l,blk:b,sb:l+b,fs:a+1.2*r+1.5*s+3*l+3*b}[st]}
 function fillStat(p){
   var st=$('p_stat').value,g=gameFor(p.t),opp=g?(g.home===p.t?g.away:g.home):'',tm=(slate.teams||{})[opp]||{};
   $('seasonAvg').value=statAvg(p,st).toFixed(1);
@@ -1345,9 +1345,9 @@ function renderNbaTop(){
     (STAFF||[]).forEach(function(sp){if(sp.league==='nfl'){if(out.length<5)out.push({r:Object.assign({p:null,proj:null,edge:null,mult:1.87,staff:true},sp),p:{n:sp.n,t:sp.t},g:null});return}
       var p=findPlayer(sp.n);if(!p||out.length>=5||seen[p.n])return;
       var mine=function(r){return norm(r.n)===norm(sp.n)&&r.st===sp.st&&+r.line===+sp.line},r=(udRows||[]).filter(function(r){return mine(r)&&r.side===sp.side})[0];
-      var u=udFor(p,sp.st),price=u?(sp.side==='OVER'?u.hi:u.lo):1.87;
+      var u=udFor(p,sp.st),price=u&&+u.line===+sp.line?(sp.side==='OVER'?u.hi:u.lo):(sp.mult||1.87);
       if(!r){var o=(udRows||[]).filter(mine)[0];   // the model leans the other way: same projection, flipped chance
-        r=o?Object.assign({},o,{side:sp.side,p:1-o.p,mult:price}):{n:p.n,t:p.t,st:sp.st,side:sp.side,line:+sp.line,mult:price,p:null,proj:+statAvg(p,sp.st)||+sp.line,h:'',nodata:true}}var gi=-1;slate.games.forEach(function(g,i){if(g.home===p.t||g.away===p.t)gi=i});var g=slate.games[gi];
+        r=o?Object.assign({},o,{side:sp.side,p:1-o.p,mult:price}):{n:p.n,t:p.t,st:sp.st,side:sp.side,line:+sp.line,mult:price,p:null,proj:+statAvg(p,sp.st)||+sp.line,h:'',nodata:true,stname:sp.stname}}var gi=-1;slate.games.forEach(function(g,i){if(g.home===p.t||g.away===p.t)gi=i});var g=slate.games[gi];
       var opp=g?(g.home===p.t?g.away:g.home):'',me=matchupEff(dvpFor(p,r.st,opp),r.st)*(r.side==='OVER'?1:-1);
       var mk=[];Object.keys(OB).forEach(function(b){var u=(OB[b][norm(p.n)]||{})[r.st];if(u&&+u.line===+r.line&&u.hi>1&&u.lo>1){var io=1/u.hi,iu=1/u.lo;mk.push(io/(io+iu))}});
       var ff=fairFor(p,r.st,r.line),pb=ff?(r.side==='OVER'?ff.over:1-ff.over):null;
@@ -1382,7 +1382,7 @@ function renderNbaTop(){
       '<span class="tp-top"><span class="tp-rank">'+String(i+1).padStart(2,'0')+'</span>'+bd.html+'<span class="who">'+esc(r.n)+'<i>'+esc(x.p.t)+' '+at+' '+esc(opp)+'</i></span></span>'+
       (r.staff?'<span class="tp-tag staff">Staff pick</span>':(i===0&&out.length>1?'<span class="tp-tag">Best play</span>':''))+
       '<span class="stamp" data-k="'+esc(r.n+'|'+r.st)+'"></span>'+
-      '<span class="tp-bet '+(over?'up':'dn')+'"><span class="tp-dir">'+chev+(over?'Higher':'Lower')+'</span><span class="tp-num"><span class="tp-line">'+r.line+'</span><span class="tp-stat">'+esc(STATS[r.st].name)+'</span></span><span class="tp-pay">'+r.mult.toFixed(2)+'x</span></span>'+
+      '<span class="tp-bet '+(over?'up':'dn')+'"><span class="tp-dir">'+chev+(over?'Higher':'Lower')+'</span><span class="tp-num"><span class="tp-line">'+r.line+'</span><span class="tp-stat">'+esc(STATS[r.st]?STATS[r.st].name:(r.stname||r.st))+'</span></span><span class="tp-pay">'+r.mult.toFixed(2)+'x</span></span>'+
       (function(){var mv=r.m!=null?r.m:r.mEff;x.mv=mv;return ''})()+'<span class="tp-metrics"><span><em>Books</em><b class="up">'+(r.p!=null?Math.round(r.p*100)+'%':'–')+'</b></span><span><em>Model</em><b>'+(r.pm!=null||r.pModel!=null?Math.round((r.pm!=null?r.pm:r.pModel)*100)+'%':'–')+'</b></span><span><em>Matchup</em><b class="'+(x.mv==null?'':x.mv>=0?'up':'dn')+'">'+(x.mv==null?'–':(x.mv>=0?'+':'−')+Math.round(Math.abs(x.mv)*100)+'%')+'</b></span></span>'+
       '<span class="emeter" title="The books\' no-vig chance this hits"><span class="ebar"><i style="width:'+(r.p!=null?Math.max(4,Math.min(100,(r.p-.5)/.3*100)):0).toFixed(0)+'%"></i></span></span>'+
       '<span class="reason">'+esc(r.note||reasonFor(x.p,r,g))+'</span>'+bestPrice(x.p,r)+

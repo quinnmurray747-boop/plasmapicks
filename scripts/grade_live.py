@@ -6,7 +6,8 @@ API='https://site.api.espn.com/apis/site/v2/sports/basketball/nba/'
 TEAM={'NO':'NOP','SA':'SAS','UTAH':'UTA','GS':'GSW','NY':'NYK','WSH':'WAS'}
 KEYS={'pts':['points'],'reb':['rebounds'],'ast':['assists'],'tpm':['threePointFieldGoalsMade-threePointFieldGoalsAttempted'],
       'pra':['points','rebounds','assists'],'pr':['points','rebounds'],'pa':['points','assists'],'ra':['rebounds','assists'],
-      'stl':['steals'],'blk':['blocks'],'sb':['steals','blocks']}
+      'stl':['steals'],'blk':['blocks'],'sb':['steals','blocks'],'fs':['points','rebounds','assists','steals','blocks','turnovers']}
+WT={'fs':{'rebounds':1.2,'assists':1.5,'steals':3,'blocks':3,'turnovers':-1}}   # PrizePicks NBA fantasy score
 tm=lambda a:TEAM.get(a,a)
 def nm(s):
     s=unicodedata.normalize('NFD',str(s)).encode('ascii','ignore').decode().lower()
@@ -69,10 +70,10 @@ def main():
             if not ath or ath.get('didNotPlay') or not ath.get('stats'):
                 if g['state']=='post': x['result']='V'; changed=True
                 continue
-            a=sum(float(str(ath['stats'][keys.index(k)]).split('-')[0] or 0) for k in KEYS[x['st']] if k in keys)
+            a=round(sum(float(str(ath['stats'][keys.index(k)]).split('-')[0] or 0)*WT.get(x['st'],{}).get(k,1) for k in KEYS[x['st']] if k in keys),1)
             over=x['side']=='OVER'
             if g['state']=='post': x['result']='P' if a==x['line'] else ('W' if (a>x['line'])==over else 'L')
-            elif a>x['line']: x['result']='W' if over else 'L'
+            elif a>x['line'] and x['st']!='fs': x['result']='W' if over else 'L'
             else: continue
             x['actual']=int(a) if a==int(a) else a; changed=True
             print(day,x['n'],x['side'],x['line'],x['st'],'->',x['result'],x['actual'])
