@@ -2458,7 +2458,9 @@
     "proj": 15.9,
     "h": "",
     "m": 0.21,
-    "staff": true
+    "staff": true,
+    "result": "L",
+    "actual": 9
    },
    {
     "n": "Donovan Clingan",
@@ -2473,7 +2475,9 @@
     "h": "",
     "m": 0,
     "staff": true,
-    "stname": "Fantasy Score"
+    "stname": "Fantasy Score",
+    "result": "L",
+    "actual": 28.2
    }
   ],
   "locked": true,
@@ -2602,6 +2606,7 @@
    }
   ],
   "final": true,
-  "final_at": "2026-12-05T16:07-06:00"
+  "final_at": "2026-12-05T16:07-06:00",
+  "graded": true
  }
 }
