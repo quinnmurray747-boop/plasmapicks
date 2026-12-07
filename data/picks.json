@@ -2676,50 +2676,6 @@
   "label": "Monday, Dec. 7",
   "picks": [
    {
-    "n": "Bam Adebayo",
-    "t": "MIA",
-    "st": "reb",
-    "side": "UNDER",
-    "line": 10.5,
-    "mult": 1.87,
-    "p": null,
-    "edge": null,
-    "proj": 8.6,
-    "h": "",
-    "m": 0,
-    "staff": true
-   },
-   {
-    "n": "Giannis Antetokounmpo",
-    "t": "MIA",
-    "st": "tpm",
-    "side": "UNDER",
-    "line": 0.5,
-    "mult": 1.538,
-    "p": 0.6094,
-    "edge": -4.07,
-    "proj": 0.63,
-    "h": "N/A",
-    "m": -0.105,
-    "pm": 0.572,
-    "staff": true
-   },
-   {
-    "n": "Josh Giddey",
-    "t": "CHI",
-    "st": "ra",
-    "side": "OVER",
-    "line": 15.5,
-    "mult": 1.763,
-    "p": 0.5302,
-    "edge": -3.7,
-    "proj": 19.88,
-    "h": "20.8 (4)",
-    "m": 0.086,
-    "pm": 0.6461,
-    "staff": true
-   },
-   {
     "n": "Matas Buzelis",
     "t": "CHI",
     "st": "pts",
@@ -2747,6 +2703,52 @@
     "m": 0,
     "staff": true,
     "stname": "1Q Points"
+   },
+   {
+    "n": "Bam Adebayo",
+    "t": "MIA",
+    "st": "reb",
+    "side": "UNDER",
+    "line": 10.5,
+    "mult": 1.885,
+    "p": 0.4969,
+    "edge": -3.36,
+    "proj": 9.78,
+    "h": "9.1 (7)",
+    "m": 0,
+    "pm": 0.5522,
+    "staff": true,
+    "repick": "Replaced after injury news"
+   },
+   {
+    "n": "Giannis Antetokounmpo",
+    "t": "MIA",
+    "st": "tpm",
+    "side": "UNDER",
+    "line": 0.5,
+    "mult": 1.87,
+    "p": null,
+    "edge": null,
+    "proj": 0.6,
+    "h": "",
+    "m": -0.105,
+    "staff": true,
+    "repick": "Replaced after injury news"
+   },
+   {
+    "n": "Josh Giddey",
+    "t": "CHI",
+    "st": "ra",
+    "side": "OVER",
+    "line": 15.5,
+    "mult": 1.87,
+    "p": null,
+    "edge": null,
+    "proj": 15.5,
+    "h": "",
+    "m": 0.086,
+    "staff": true,
+    "repick": "Replaced after injury news"
    }
   ],
   "locked": true,
@@ -2833,6 +2835,14 @@
     "at": "2026-12-07T11:54-06:00",
     "dropped": [
      "Trey Murphy III"
+    ]
+   },
+   {
+    "at": "2026-12-07T17:37-06:00",
+    "dropped": [
+     "Bam Adebayo",
+     "Giannis Antetokounmpo",
+     "Josh Giddey"
     ]
    }
   ],
