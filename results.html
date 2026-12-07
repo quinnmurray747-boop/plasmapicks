@@ -109,8 +109,8 @@ footer{color:var(--muted);font-size:12px}
 <script src="live.js?v=1"></script>
 <script>
 (function(){
-var ST={pts:'Points',reb:'Rebounds',ast:'Assists',tpm:'Threes',pra:'Pts + Reb + Ast',pr:'Pts + Reb',pa:'Pts + Ast',ra:'Reb + Ast',stl:'Steals',blk:'Blocks',sb:'Steals + Blocks',fs:'Fantasy Score',fgm:'FG Made',dunk:'Dunks',lrec:'Longest Reception',recyd:'Receiving Yards',rec:'Receptions'};
-var SH={pts:'Pts',reb:'Reb',ast:'Ast',tpm:'3PM',pra:'PRA',pr:'P+R',pa:'P+A',ra:'R+A',stl:'Stl',blk:'Blk',sb:'S+B',fs:'Fantasy',fgm:'FGM',dunk:'Dunks',lrec:'Long Rec',recyd:'Rec Yds',rec:'Rec'};
+var ST={pts:'Points',reb:'Rebounds',ast:'Assists',tpm:'Threes',pra:'Pts + Reb + Ast',pr:'Pts + Reb',pa:'Pts + Ast',ra:'Reb + Ast',stl:'Steals',blk:'Blocks',sb:'Steals + Blocks',fs:'Fantasy Score',fgm:'FG Made',pts1q:'1Q Points',dunk:'Dunks',lrec:'Longest Reception',recyd:'Receiving Yards',rec:'Receptions'};
+var SH={pts:'Pts',reb:'Reb',ast:'Ast',tpm:'3PM',pra:'PRA',pr:'P+R',pa:'P+A',ra:'R+A',stl:'Stl',blk:'Blk',sb:'S+B',fs:'Fantasy',fgm:'FGM',pts1q:'1Q Pts',dunk:'Dunks',lrec:'Long Rec',recyd:'Rec Yds',rec:'Rec'};
 function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function units(x){return x.result==='W'?(+x.mult||1.91)-1:x.result==='L'?-1:0}
 function fu(u){return (u>=0?'+':'−')+Math.abs(u).toFixed(2)}

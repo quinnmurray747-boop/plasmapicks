@@ -177,5 +177,38 @@
    "line": 10.5,
    "mult": 1.87
   }
+ ],
+ "2026-12-07": [
+  {
+   "n": "Bam Adebayo",
+   "st": "reb",
+   "side": "UNDER",
+   "line": 10.5
+  },
+  {
+   "n": "Giannis Antetokounmpo",
+   "st": "tpm",
+   "side": "UNDER",
+   "line": 0.5
+  },
+  {
+   "n": "Josh Giddey",
+   "st": "ra",
+   "side": "OVER",
+   "line": 15.5
+  },
+  {
+   "n": "Matas Buzelis",
+   "st": "pts",
+   "side": "OVER",
+   "line": 19.5
+  },
+  {
+   "n": "Trey Murphy III",
+   "st": "pts1q",
+   "stname": "1Q Points",
+   "side": "OVER",
+   "line": 4.5
+  }
  ]
 }
