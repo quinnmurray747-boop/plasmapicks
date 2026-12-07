@@ -2622,7 +2622,9 @@
     "mult": 1.87,
     "p": null,
     "edge": null,
-    "staff": true
+    "staff": true,
+    "result": "W",
+    "actual": 6
    },
    {
     "n": "Kel'el Ware",
@@ -2646,7 +2648,9 @@
     "mult": 1.87,
     "p": null,
     "edge": null,
-    "staff": true
+    "staff": true,
+    "result": "W",
+    "actual": 20
    },
    {
     "n": "Landry Shamet",
@@ -2657,12 +2661,15 @@
     "mult": 1.87,
     "p": null,
     "edge": null,
-    "staff": true
+    "staff": true,
+    "result": "W",
+    "actual": 15
    }
   ],
   "locked": true,
   "final": true,
   "first_tip": "2026-12-06T20:30+00:00",
-  "source": "discord"
+  "source": "discord",
+  "graded": true
  }
 }
