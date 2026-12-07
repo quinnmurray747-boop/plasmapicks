@@ -2747,7 +2747,8 @@
     "h": "",
     "m": 0,
     "staff": true,
-    "stname": "1Q Points"
+    "stname": "1Q Points",
+    "repick": "Replaced after injury news"
    }
   ],
   "locked": true,
@@ -2828,6 +2829,14 @@
    }
   ],
   "midnight": "2026-12-07T00:09-06:00",
-  "refresh_8am": "2026-12-07T08:11-06:00"
+  "refresh_8am": "2026-12-07T08:11-06:00",
+  "repicks": [
+   {
+    "at": "2026-12-07T11:54-06:00",
+    "dropped": [
+     "Trey Murphy III"
+    ]
+   }
+  ]
  }
 }
