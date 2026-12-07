@@ -2671,5 +2671,85 @@
   "first_tip": "2026-12-06T20:30+00:00",
   "source": "discord",
   "graded": true
+ },
+ "2026-12-07": {
+  "label": "Monday, Dec. 7",
+  "picks": [
+   {
+    "n": "Bam Adebayo",
+    "t": "MIA",
+    "st": "reb",
+    "side": "UNDER",
+    "line": 10.5,
+    "mult": 1.87,
+    "p": null,
+    "edge": null,
+    "proj": 8.6,
+    "h": "",
+    "m": -0.002,
+    "staff": true
+   },
+   {
+    "n": "Giannis Antetokounmpo",
+    "t": "MIA",
+    "st": "tpm",
+    "side": "UNDER",
+    "line": 0.5,
+    "mult": 1.637,
+    "p": 0.5722,
+    "edge": -3.86,
+    "proj": 0.63,
+    "h": "N/A",
+    "m": -0.102,
+    "pm": 0.5544,
+    "staff": true
+   },
+   {
+    "n": "Josh Giddey",
+    "t": "CHI",
+    "st": "ra",
+    "side": "OVER",
+    "line": 15.5,
+    "mult": 1.87,
+    "p": null,
+    "edge": null,
+    "proj": 15.5,
+    "h": "",
+    "m": 0.087,
+    "staff": true
+   },
+   {
+    "n": "Matas Buzelis",
+    "t": "CHI",
+    "st": "pts",
+    "side": "OVER",
+    "line": 19.5,
+    "mult": 1.87,
+    "p": null,
+    "edge": null,
+    "proj": 16.4,
+    "h": "",
+    "m": -0.027,
+    "staff": true
+   },
+   {
+    "n": "Trey Murphy III",
+    "t": "NOP",
+    "st": "pts1q",
+    "side": "OVER",
+    "line": 4.5,
+    "mult": 1.87,
+    "p": null,
+    "edge": null,
+    "proj": 4.5,
+    "h": "",
+    "m": 0,
+    "staff": true,
+    "stname": "1Q Points"
+   }
+  ],
+  "locked": true,
+  "first_tip": "2026-12-08T00:00+00:00",
+  "lock_at": "2026-12-07T05:00:00+00:00"
  }
 }
