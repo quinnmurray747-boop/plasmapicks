@@ -6,7 +6,7 @@ API='https://site.api.espn.com/apis/site/v2/sports/basketball/nba/'
 TEAM={'NO':'NOP','SA':'SAS','UTAH':'UTA','GS':'GSW','NY':'NYK','WSH':'WAS'}
 KEYS={'pts':['points'],'reb':['rebounds'],'ast':['assists'],'tpm':['threePointFieldGoalsMade-threePointFieldGoalsAttempted'],
       'pra':['points','rebounds','assists'],'pr':['points','rebounds'],'pa':['points','assists'],'ra':['rebounds','assists'],
-      'stl':['steals'],'blk':['blocks'],'sb':['steals','blocks'],'fs':['points','rebounds','assists','steals','blocks','turnovers']}
+      'stl':['steals'],'blk':['blocks'],'sb':['steals','blocks'],'fgm':['fieldGoalsMade-fieldGoalsAttempted'],'fs':['points','rebounds','assists','steals','blocks','turnovers']}
 WT={'fs':{'rebounds':1.2,'assists':1.5,'steals':3,'blocks':3,'turnovers':-1}}   # PrizePicks NBA fantasy score
 tm=lambda a:TEAM.get(a,a)
 def nm(s):
@@ -58,7 +58,7 @@ def main():
             games.append({'id':e['id'],'state':e['status']['type']['state'],'teams':[tm(c['team']['abbreviation']) for c in e['competitions'][0]['competitors']]})
         box={}
         for x in v['picks']:
-            if x.get('result'): continue
+            if x.get('result') or x['st'] not in KEYS: continue
             g=next((g for g in games if x['t'] in g['teams']),None)
             if not g or g['state']=='pre': continue
             if g['id'] not in box: box[g['id']]=get(API+'summary?event='+g['id']).get('boxscore',{}).get('players',[])

@@ -145,5 +145,37 @@
    "side": "OVER",
    "line": 34.5
   }
+ ],
+ "2026-12-06": [
+  {
+   "n": "Aday Mara",
+   "st": "fgm",
+   "stname": "FG Made",
+   "side": "OVER",
+   "line": 3.5,
+   "mult": 1.87
+  },
+  {
+   "n": "Kel'el Ware",
+   "st": "dunk",
+   "stname": "Dunks",
+   "side": "OVER",
+   "line": 1.5,
+   "mult": 1.87
+  },
+  {
+   "n": "Desmond Bane",
+   "st": "pts",
+   "side": "OVER",
+   "line": 18.5,
+   "mult": 1.87
+  },
+  {
+   "n": "Landry Shamet",
+   "st": "pts",
+   "side": "OVER",
+   "line": 10.5,
+   "mult": 1.87
+  }
  ]
 }

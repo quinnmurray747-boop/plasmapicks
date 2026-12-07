@@ -6,7 +6,7 @@
   var TEAM={NO:'NOP',SA:'SAS',UTAH:'UTA',GS:'GSW',NY:'NYK',WSH:'WAS'};
   var KEYS={pts:['points'],reb:['rebounds'],ast:['assists'],tpm:['threePointFieldGoalsMade-threePointFieldGoalsAttempted'],
     pra:['points','rebounds','assists'],pr:['points','rebounds'],pa:['points','assists'],ra:['rebounds','assists'],
-    stl:['steals'],blk:['blocks'],sb:['steals','blocks'],fs:['points','rebounds','assists','steals','blocks','turnovers']};
+    stl:['steals'],blk:['blocks'],sb:['steals','blocks'],fgm:['fieldGoalsMade-fieldGoalsAttempted'],fs:['points','rebounds','assists','steals','blocks','turnovers']};
   var WT={fs:{rebounds:1.2,assists:1.5,steals:3,blocks:3,turnovers:-1}};   // PrizePicks NBA fantasy score
   function tm(a){return TEAM[a]||a}
   function nm(s){return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\b(jr|sr|ii|iii|iv)\b\.?/g,'').replace(/[^a-z]/g,'')}
@@ -23,7 +23,7 @@
       if(g.state==='post'){x.result='V';delete x.live;delete x.actual;delete x.clock}
       return;
     }
-    var v=0;KEYS[x.st].forEach(function(k){var i=ath.keys.indexOf(k);v+=i<0?0:(parseFloat(String(ath.a.stats[i]).split('-')[0])||0)*((WT[x.st]||{})[k]||1)});v=Math.round(v*10)/10;
+    if(!KEYS[x.st])return;var v=0;KEYS[x.st].forEach(function(k){var i=ath.keys.indexOf(k);v+=i<0?0:(parseFloat(String(ath.a.stats[i]).split('-')[0])||0)*((WT[x.st]||{})[k]||1)});v=Math.round(v*10)/10;
     x.actual=v;
     var over=x.side==='OVER';
     if(g.state==='post'){x.result=v===x.line?'P':((v>x.line)===over?'W':'L');delete x.live;delete x.clock;return}

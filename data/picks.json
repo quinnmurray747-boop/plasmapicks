@@ -2608,5 +2608,61 @@
   "final": true,
   "final_at": "2026-12-05T16:07-06:00",
   "graded": true
+ },
+ "2026-12-06": {
+  "label": "Sunday, Dec. 6",
+  "picks": [
+   {
+    "n": "Aday Mara",
+    "t": "OKC",
+    "st": "fgm",
+    "stname": "FG Made",
+    "side": "OVER",
+    "line": 3.5,
+    "mult": 1.87,
+    "p": null,
+    "edge": null,
+    "staff": true
+   },
+   {
+    "n": "Kel'el Ware",
+    "t": "MIL",
+    "st": "dunk",
+    "stname": "Dunks",
+    "side": "OVER",
+    "line": 1.5,
+    "mult": 1.87,
+    "p": null,
+    "edge": null,
+    "staff": true,
+    "result": "W"
+   },
+   {
+    "n": "Desmond Bane",
+    "t": "ORL",
+    "st": "pts",
+    "side": "OVER",
+    "line": 18.5,
+    "mult": 1.87,
+    "p": null,
+    "edge": null,
+    "staff": true
+   },
+   {
+    "n": "Landry Shamet",
+    "t": "NYK",
+    "st": "pts",
+    "side": "OVER",
+    "line": 10.5,
+    "mult": 1.87,
+    "p": null,
+    "edge": null,
+    "staff": true
+   }
+  ],
+  "locked": true,
+  "final": true,
+  "first_tip": "2026-12-06T20:30+00:00",
+  "source": "discord"
  }
 }
