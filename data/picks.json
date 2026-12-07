@@ -2695,13 +2695,13 @@
     "st": "tpm",
     "side": "UNDER",
     "line": 0.5,
-    "mult": 1.637,
-    "p": 0.5722,
-    "edge": -3.86,
+    "mult": 1.538,
+    "p": 0.6094,
+    "edge": -4.07,
     "proj": 0.63,
     "h": "N/A",
     "m": -0.105,
-    "pm": 0.5534,
+    "pm": 0.572,
     "staff": true
    },
    {
@@ -2710,13 +2710,13 @@
     "st": "ra",
     "side": "OVER",
     "line": 15.5,
-    "mult": 1.741,
-    "p": 0.5383,
-    "edge": -3.61,
-    "proj": 19.8,
+    "mult": 1.763,
+    "p": 0.5302,
+    "edge": -3.7,
+    "proj": 19.88,
     "h": "20.8 (4)",
     "m": 0.086,
-    "pm": 0.6434,
+    "pm": 0.6461,
     "staff": true
    },
    {
@@ -2725,13 +2725,12 @@
     "st": "pts",
     "side": "OVER",
     "line": 19.5,
-    "mult": 1.877,
-    "p": 0.5021,
-    "edge": -3.06,
-    "proj": 18.74,
-    "h": "16.4 (7)",
+    "mult": 1.87,
+    "p": null,
+    "edge": null,
+    "proj": 16.4,
+    "h": "",
     "m": -0.031,
-    "pm": 0.4645,
     "staff": true
    },
    {
@@ -2747,8 +2746,7 @@
     "h": "",
     "m": 0,
     "staff": true,
-    "stname": "1Q Points",
-    "repick": "Replaced after injury news"
+    "stname": "1Q Points"
    }
   ],
   "locked": true,
@@ -2837,6 +2835,85 @@
      "Trey Murphy III"
     ]
    }
-  ]
+  ],
+  "overnight": [
+   {
+    "n": "Bam Adebayo",
+    "t": "MIA",
+    "st": "reb",
+    "side": "UNDER",
+    "line": 10.5,
+    "mult": 1.87,
+    "p": null,
+    "edge": null,
+    "proj": 8.6,
+    "h": "",
+    "m": 0,
+    "staff": true
+   },
+   {
+    "n": "Giannis Antetokounmpo",
+    "t": "MIA",
+    "st": "tpm",
+    "side": "UNDER",
+    "line": 0.5,
+    "mult": 1.637,
+    "p": 0.5722,
+    "edge": -3.86,
+    "proj": 0.63,
+    "h": "N/A",
+    "m": -0.105,
+    "pm": 0.5534,
+    "staff": true
+   },
+   {
+    "n": "Josh Giddey",
+    "t": "CHI",
+    "st": "ra",
+    "side": "OVER",
+    "line": 15.5,
+    "mult": 1.741,
+    "p": 0.5383,
+    "edge": -3.61,
+    "proj": 19.8,
+    "h": "20.8 (4)",
+    "m": 0.086,
+    "pm": 0.6434,
+    "staff": true
+   },
+   {
+    "n": "Matas Buzelis",
+    "t": "CHI",
+    "st": "pts",
+    "side": "OVER",
+    "line": 19.5,
+    "mult": 1.877,
+    "p": 0.5021,
+    "edge": -3.06,
+    "proj": 18.74,
+    "h": "16.4 (7)",
+    "m": -0.031,
+    "pm": 0.4645,
+    "staff": true
+   },
+   {
+    "n": "Trey Murphy III",
+    "t": "NOP",
+    "st": "pts1q",
+    "side": "OVER",
+    "line": 4.5,
+    "mult": 1.87,
+    "p": null,
+    "edge": null,
+    "proj": 4.5,
+    "h": "",
+    "m": 0,
+    "staff": true,
+    "stname": "1Q Points",
+    "repick": "Replaced after injury news"
+   }
+  ],
+  "final": true,
+  "final_at": "2026-12-07T16:07-06:00"
  }
 }
