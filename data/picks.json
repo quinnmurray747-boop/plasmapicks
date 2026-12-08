@@ -2702,7 +2702,9 @@
     "h": "",
     "m": 0,
     "staff": true,
-    "stname": "1Q Points"
+    "stname": "1Q Points",
+    "result": "W",
+    "actual": 7
    },
    {
     "n": "Bam Adebayo",
