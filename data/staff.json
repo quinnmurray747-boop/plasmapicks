@@ -210,5 +210,25 @@
    "side": "OVER",
    "line": 4.5
   }
+ ],
+ "2026-12-08": [
+  {
+   "n": "Jalen Johnson",
+   "st": "reb",
+   "side": "OVER",
+   "line": 9.5
+  },
+  {
+   "n": "Stephon Castle",
+   "st": "ast",
+   "side": "OVER",
+   "line": 6.5
+  },
+  {
+   "n": "Nickeil Alexander-Walker",
+   "st": "pts",
+   "side": "OVER",
+   "line": 19.5
+  }
  ]
 }
