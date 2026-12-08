@@ -2687,7 +2687,9 @@
     "proj": 16.4,
     "h": "",
     "m": -0.031,
-    "staff": true
+    "staff": true,
+    "result": "L",
+    "actual": 8
    },
    {
     "n": "Trey Murphy III",
@@ -2753,7 +2755,8 @@
     "h": "",
     "m": 0.086,
     "staff": true,
-    "repick": "Replaced after injury news"
+    "repick": "Replaced after injury news",
+    "result": "V"
    }
   ],
   "locked": true,
@@ -2929,6 +2932,7 @@
    }
   ],
   "final": true,
-  "final_at": "2026-12-07T16:07-06:00"
+  "final_at": "2026-12-07T16:07-06:00",
+  "graded": true
  }
 }
