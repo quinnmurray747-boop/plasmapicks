@@ -78,6 +78,17 @@ def h2h(hist, games):
         out.append(f"{n}|{len(m)}|{m.points.mean():.1f}|{m.rebounds.mean():.1f}|{m.assists.mean():.1f}|{m.steals.mean():.2f}|{m.blocks.mean():.2f}")
     return ';'.join(out)
 
+def h2h_all(hist):
+    """Every player's last 10 regular-season games against each opponent (any team he played for), for the any-game engine.
+    {name: {OPP: 'g|pts|reb|ast|stl|blk'}}"""
+    P=hist[hist.played].sort_values('date')
+    cur=set(P[P.season==P.season.max()].name) if 'season' in P else set(P.name)
+    P=P[P.name.isin(cur)].groupby(['name','op']).tail(10)
+    a=P.groupby(['name','op']).agg(g=('points','size'),pts=('points','mean'),reb=('rebounds','mean'),ast=('assists','mean'),stl=('steals','mean'),blk=('blocks','mean'))
+    out={}
+    for (n,o),r in a.iterrows(): out.setdefault(n,{})[o]=f"{int(r.g)}|{r.pts:.1f}|{r.reb:.1f}|{r.ast:.1f}|{r.stl:.2f}|{r.blk:.2f}"
+    return out
+
 def looks(d):
     """Jersey numbers (latest game) and team colors, for the Top 10 player badges."""
     last=d.sort_values('date').groupby('name').tail(1)

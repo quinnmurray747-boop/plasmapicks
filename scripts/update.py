@@ -82,7 +82,13 @@ def main(box_path):
     try:   # history vs tonight's opponent, last 10 meetings across this season and the two before
         prev=[build_stats.load(x) for x in sys.argv[2:] if os.path.exists(x)]
         fb['h2h']=build_stats.h2h(build_stats.pd.concat([d]+prev,ignore_index=True),odds['games'])
+        cur_ids=set(d.name)   # any-game engine: history vs every opponent, for players active this season
+        ha=build_stats.h2h_all(build_stats.pd.concat([d]+prev,ignore_index=True)); ha={k:v for k,v in ha.items() if k in cur_ids}
+        json.dump(ha,open(os.path.join(ROOT,'data','h2h_all.json'),'w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
     except Exception as e: print('h2h skipped:',e)
+    try:
+        import schedule; schedule.refresh(ROOT, now.date())
+    except Exception as e: print('schedule skipped:',e)
     fb['firstTip']=odds.get('first_tip')
     try: fb['jersey'],fb['tcol']=build_stats.looks(d)
     except Exception as e: print('badges skipped:',e)

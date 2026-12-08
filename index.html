@@ -529,6 +529,15 @@ footer a{color:var(--accent)}
 .viewtabs button[aria-pressed="true"]{background:var(--accent);color:var(--plum)}
 .viewtabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 body:not(.vboard) #udBoard{display:none!important}
+body:not(.vany) #anyGame{display:none!important}
+body.vany .pitch,body.vany #nbaTop5,body.vany #slate,body.vany #trackedCard{display:none!important}
+#anyGame{display:flex;flex-direction:column;gap:12px}
+.anybar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.anybar input[type=date]{min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:inherit;font-weight:700;color-scheme:dark}
+.anybar button{min-height:44px;min-width:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:inherit;font-weight:800;cursor:pointer;padding:0 14px}
+.anybar button:hover{border-color:var(--accent)}
+#anyGames .game[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.anynote{color:var(--muted);font-size:13px;margin:0}
 body.vboard .pitch,body.vboard .pagehead,body.vboard #nbaTop5,body.vboard #slate,body.vboard .grid.quad,body.vboard #trackedCard{display:none!important}
 body.vboard #udBoard{margin-top:16px}
 @media(max-width:700px){.viewtabs{width:100%}.viewtabs button{flex:1;padding:10px 8px;font-size:13px}}
@@ -622,6 +631,7 @@ body.vboard #udBoard{margin-top:16px}
 <nav class="viewtabs" aria-label="Site sections">
   <button type="button" data-view="engine" aria-pressed="true">Prop Engine</button>
   <button type="button" data-view="board" aria-pressed="false"><span class="bkname">DraftKings</span> Edge Board</button>
+  <button type="button" data-view="any" aria-pressed="false">Any Game</button>
 </nav>
 <header class="pagehead">
   <h1>Prop Engine</h1>
@@ -644,6 +654,14 @@ body.vboard #udBoard{margin-top:16px}
   <div class="games" id="slateGames"></div>
   <div class="quick" id="slateQuick"></div>
   <div id="slateOut" style="display:flex;flex-direction:column;gap:6px"></div>
+</section>
+
+<section class="panel" id="anyGame" aria-live="polite">
+  <div class="slatehead"><h2>Any Game</h2><span id="anyStatus">Pick a day on the NBA schedule, then a game and a player.</span></div>
+  <div class="anybar"><button type="button" id="anyPrev" aria-label="Previous game day">&lsaquo;</button><input type="date" id="anyDate" aria-label="Game day"><button type="button" id="anyNext" aria-label="Next game day">&rsaquo;</button><button type="button" id="anyToday">Today</button></div>
+  <div class="games" id="anyGames"></div>
+  <div class="quick" id="anyQuick"></div>
+  <p class="anynote">Uses the same engine with that game's opponent, home court, rest and his history vs that team. Today's games use real DraftKings lines. Other days have no lines yet, so the spread and total are estimated from each team's scoring and you enter the line you want to check.</p>
 </section>
 
 <div class="grid quad">
@@ -1061,9 +1079,10 @@ $('exampleBtn').addEventListener('click',function(){isExample=true;fill(EXAMPLE)
 
 /* ---------- today's slate (loaded by Claude into the page's data store) ---------- */
 var slate=null,slateGame=0,SCORING={pts:1,tpm:1,pra:1,pr:1,pa:1};
+var CUSTOM=null;
 function norm(x){return String(x||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]/g,'').trim()}
 function findPlayer(name){if(!slate||!slate.players)return null;var k=norm(name);if(!k)return null;for(var i=0;i<slate.players.length;i++)if(norm(slate.players[i].n)===k)return slate.players[i];return null}
-function gameFor(t){if(!slate||!slate.games)return null;for(var i=0;i<slate.games.length;i++){var g=slate.games[i];if(g.home===t||g.away===t)return g}return null}
+function gameFor(t){if(CUSTOM&&(CUSTOM.home===t||CUSTOM.away===t))return CUSTOM;if(!slate||!slate.games)return null;for(var i=0;i<slate.games.length;i++){var g=slate.games[i];if(g.home===t||g.away===t)return g}return null}
 function statAvg(p,st){var a=+p.pts||0,r=+p.reb||0,s=+p.ast||0,l=+p.stl||0,b=+p.blk||0;return {pts:a,reb:r,ast:s,tpm:+p.tpm||0,pra:a+r+s,pr:a+r,pa:a+s,ra:r+s,stl:l,blk:b,sb:l+b,fs:a+1.2*r+1.5*s+3*l+3*b}[st]}
 function fillStat(p){
   var st=$('p_stat').value,g=gameFor(p.t),opp=g?(g.home===p.t?g.away:g.home):'',tm=(slate.teams||{})[opp]||{};
@@ -1081,11 +1100,11 @@ function applyPlayer(p){
   $('total').value=g&&g.total!=null?g.total:'';
   $('spread').value=g&&g.spread!=null?(g.home===p.t?g.spread:-g.spread):'';
   $('teamPPG').value=me.ppg!=null?me.ppg:'';
-  $('b2b').checked=!!me.b2b;
+  $('b2b').checked=CUSTOM&&!CUSTOM.today?!!(CUSTOM.b2b&&CUSTOM.b2b[p.t]):!!me.b2b;
   for(var i=0;i<NB;i++)['name','line','over','under'].forEach(function(k){$('bk'+i+'_'+k).value=''});
   fillStat(p);
   outKey='';$('boost').value=boostFor(p,$('p_stat').value,autoSet(p))||'';
-  $('fillNote').textContent='Filled from today\'s slate: '+p.n+', '+p.g+' games played. '+(udFor(p,$('p_stat').value)?BK()+' line and payouts loaded.':'Add the book line for a verdict.');
+  $('fillNote').textContent=(CUSTOM&&!CUSTOM.today?'Any Game: '+p.n+', '+CUSTOM.away+' @ '+CUSTOM.home+' on '+CUSTOM.label+'. Spread and total are estimates; no book line yet, so enter the line you want to check.':'Filled from today\'s slate: '+p.n+', '+p.g+' games played. '+(udFor(p,$('p_stat').value)?BK()+' line and payouts loaded.':'Add the book line for a verdict.'));
   isExample=false;render();
 }
 function renderSlate(msg){
@@ -1115,6 +1134,55 @@ $('slate').addEventListener('click',function(e){
   if(t.dataset.player){var p=findPlayer(t.dataset.player);if(p)applyPlayer(p)}
   if(t.dataset.restore){if(udRestored[t.dataset.restore])delete udRestored[t.dataset.restore];else udRestored[t.dataset.restore]=1;outKey='';renderSlate();var cur=findPlayer($('p_name').value);if(cur)$('boost').value=boostFor(cur,$('p_stat').value,autoSet(cur))||'';render();setTimeout(function(){computeBoard();renderBoard()},30)}
 });
+/* ---------- Any Game: run the engine for any game on the NBA schedule ---------- */
+var SCHED=null,H2HALL=null,anyDay='',anyGame=0;
+function anyH2H(p){var r=H2HALL&&H2HALL[p.n],opp=CUSTOM?(CUSTOM.home===p.t?CUSTOM.away:CUSTOM.home):'';if(!H2HALL)return null;var f=r&&r[opp]?String(r[opp]).split('|'):null;if(!f)return {g:0};
+  var g=+f[0]||0;return {g:g,pts:+f[1],reb:+f[2],ast:+f[3],stl:+f[4],blk:+f[5]}}
+function ymd(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function dayShift(d,n){var x=new Date(d+'T12:00:00');x.setDate(x.getDate()+n);return ymd(x)}
+function dayLabel(d){return new Date(d+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}
+function estLine(a,h){var T=(slate&&slate.teams)||{},A=T[a],H=T[h];if(!A||!H||!A.ppg||!H.ppg)return {spread:null,total:null};
+  var margin=.8*((H.ppg-H.opp)-(A.ppg-A.opp))+2;   // home court about 2 points
+  return {spread:Math.round(-margin*2)/2,total:Math.round(((H.ppg+A.opp)/2+(A.ppg+H.opp)/2)*2)/2}}
+function anyGames(d){return (SCHED&&SCHED.days[d])||[]}
+function anyRender(){
+  var st=$('anyStatus'),gm=$('anyGames'),qk=$('anyQuick');if(!st)return;
+  if(!SCHED){st.textContent='Loading the NBA schedule.';return}
+  $('anyDate').value=anyDay;var G=anyGames(anyDay);
+  if(!G.length){st.textContent='No NBA games on '+dayLabel(anyDay)+'. Use the arrows to jump to the next game day.';gm.innerHTML='';qk.innerHTML='';return}
+  st.textContent=dayLabel(anyDay)+' · '+G.length+' game'+(G.length>1?'s':'')+(slate&&anyDay===slate.date?' · live DraftKings lines':' · estimated spreads and totals');
+  if(anyGame>=G.length)anyGame=0;
+  gm.innerHTML=G.map(function(g,i){var e=slate&&anyDay===slate.date?(gameFor(g[1])||{}):estLine(g[0],g[1]),sp=e.spread,fav=sp==null?'':(sp<0?g[1]+' '+sp:sp>0?g[0]+' -'+sp:'Pick');
+    return '<button type="button" class="game" data-agame="'+i+'" aria-pressed="'+(i===anyGame)+'"><b>'+esc(g[0])+' @ '+esc(g[1])+'</b><span class="ln">'+esc(g[2])+(fav?' · '+esc(fav):'')+(e.total!=null?' · O/U '+esc(e.total):'')+(slate&&anyDay===slate.date?'':' (est.)')+'</span></button>'}).join('');
+  var g=G[anyGame],h='';
+  [g[0],g[1]].forEach(function(t){h+='<span class="tm">'+esc(t)+'</span>';
+    slate.players.filter(function(p){return p.t===t&&p.g>=3}).sort(function(a,b){return (b.m||0)-(a.m||0)}).slice(0,10).forEach(function(p){h+='<button type="button" data-aplayer="'+esc(p.n)+'">'+esc(p.n)+'</button>'})});
+  qk.innerHTML=h;
+}
+function anySet(){var G=anyGames(anyDay),g=G[anyGame];if(!g){CUSTOM=null;return}
+  if(slate&&anyDay===slate.date){var sg=null;(slate.games||[]).forEach(function(x){if(x.home===g[1]&&x.away===g[0])sg=x});if(sg){CUSTOM={away:sg.away,home:sg.home,spread:sg.spread,total:sg.total,time:sg.time,today:true,label:dayLabel(anyDay)};return}}
+  var e=estLine(g[0],g[1]),prev=anyGames(dayShift(anyDay,-1)),b2b={};prev.forEach(function(x){b2b[x[0]]=1;b2b[x[1]]=1});
+  CUSTOM={away:g[0],home:g[1],time:g[2],spread:e.spread,total:e.total,today:false,est:true,b2b:b2b,label:dayLabel(anyDay)}}
+function anyJump(dir){if(!SCHED)return;var ks=Object.keys(SCHED.days);if(!ks.length)return;
+  var i,k=null;if(dir>0){for(i=0;i<ks.length;i++)if(ks[i]>anyDay){k=ks[i];break}}else{for(i=ks.length-1;i>=0;i--)if(ks[i]<anyDay){k=ks[i];break}}
+  if(k){anyDay=k;anyGame=0;anyRender()}}
+function anyOpen(){
+  if(!anyDay){var t=ymd(new Date());anyDay=slate&&slate.date&&slate.date>=t?slate.date:t}
+  if(SCHED){anyRender();return}
+  if(typeof fetch!=='function')return;
+  fetch('data/schedule.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){SCHED=d;var ks=Object.keys(d.days);
+    if(ks.length){$('anyDate').min=ks[0];$('anyDate').max=ks[ks.length-1]}if(!anyGames(anyDay).length)anyJump(1);anyRender()}).catch(function(){$('anyStatus').textContent='The schedule could not be loaded. Refresh to try again.'});
+  fetch('data/h2h_all.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){H2HALL=d}).catch(function(){H2HALL={}});
+}
+window.ppAnyOpen=anyOpen;window.ppAnyClose=function(){if(CUSTOM){CUSTOM=null;var p=findPlayer($('p_name').value);if(p&&gameFor(p.t))applyPlayer(p)}};
+if($('anyGame')){
+  $('anyGame').addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;
+    if(t.dataset.agame!=null){anyGame=+t.dataset.agame;anyRender()}
+    if(t.dataset.aplayer){var p=findPlayer(t.dataset.aplayer);if(p){anySet();applyPlayer(p);setTimeout(function(){var f=$('f');if(f)f.scrollIntoView({block:'start',behavior:'smooth'})},30)}}});
+  $('anyPrev').addEventListener('click',function(){anyJump(-1)});$('anyNext').addEventListener('click',function(){anyJump(1)});
+  $('anyToday').addEventListener('click',function(){var t=ymd(new Date());anyDay=slate&&slate.date>t?slate.date:t;anyGame=0;if(!anyGames(anyDay).length)anyJump(1);else anyRender()});
+  $('anyDate').addEventListener('change',function(){if(this.value){anyDay=this.value;anyGame=0;anyRender()}});
+}
 var FB=null;var JERSEY=JERSEY||{},TCOL=TCOL||{},STAFF=STAFF||[];
 (function(){try{var r=JSON.parse(document.getElementById('fbdata').textContent);
   var teams={};r.teams.split(';').forEach(function(x){var f=x.split('|');teams[f[0]]={ppg:+f[1],opp:+f[2],def:+f[3],defReb:+f[4],defAst:+f[5],b2b:f[6]==='1',defStl:+f[7]||0,defBlk:+f[8]||0}});
@@ -1182,7 +1250,7 @@ var FBTOP=FBTOP||null;
   b.addEventListener('click',function(){var o=pop.hidden;pop.hidden=!o;b.setAttribute('aria-expanded',String(o))});
   document.addEventListener('click',function(e){if(!pop.hidden&&!e.target.closest('.recwrap')){pop.hidden=true;b.setAttribute('aria-expanded','false')}});
 })();
-function otherBooks(p,st){var out=[];Object.keys(OB).forEach(function(b){var u=(OB[b][norm(p.n)]||{})[st];if(u&&out.length<NB-1)out.push({name:b,line:u.line,over:m2a(u.hi),under:m2a(u.lo)})});return out}
+function otherBooks(p,st){var out=[];if(CUSTOM&&!CUSTOM.today)return out;Object.keys(OB).forEach(function(b){var u=(OB[b][norm(p.n)]||{})[st];if(u&&out.length<NB-1)out.push({name:b,line:u.line,over:m2a(u.hi),under:m2a(u.lo)})});return out}
 function setOthers(p,st){var o=otherBooks(p,st);for(var i=1;i<NB;i++){var b=o[i-1]||{name:'',line:'',over:'',under:''};$('bk'+i+'_name').value=b.name;$('bk'+i+'_line').value=b.line;$('bk'+i+'_over').value=b.over;$('bk'+i+'_under').value=b.under}}
 function parseLines(ln){
   UD={};udMeta=null;udRows=null;
@@ -1203,7 +1271,7 @@ function parseH2H(d){
     H2H[norm(f[0])]={g:g,pts:g&&f[2]!==''&&f[2]!=null?+f[2]:null,reb:g&&f[3]!==''&&f[3]!=null?+f[3]:null,ast:g&&f[4]!==''&&f[4]!=null?+f[4]:null,stl:g&&f[5]!=null&&f[5]!==''?+f[5]:null,blk:g&&f[6]!=null&&f[6]!==''?+f[6]:null}});
 }
 function h2hFor(p,st){
-  var h=H2H[norm(p.n)];if(!h)return null;if(!h.g)return {g:0,v:null};
+  var h=CUSTOM&&!CUSTOM.today?anyH2H(p):H2H[norm(p.n)];if(!h)return null;if(!h.g)return {g:0,v:null};
   var a=h.pts,r=h.reb,s=h.ast,v={pts:a,reb:r,ast:s,pra:a!=null&&r!=null&&s!=null?a+r+s:null,pr:a!=null&&r!=null?a+r:null,pa:a!=null&&s!=null?a+s:null,ra:r!=null&&s!=null?r+s:null,tpm:null,stl:h.stl,blk:h.blk,sb:h.stl!=null&&h.blk!=null?h.stl+h.blk:null}[st];
   return {g:h.g,v:v==null?null:Math.round(v*10)/10};
 }
@@ -1217,9 +1285,9 @@ function findOut(){
   String(udMeta.out||'').split(';').forEach(function(n){var p=findPlayer(n);if(p)udOut[p.n]='report'});
   String(udMeta['in']||'').split(';').forEach(function(n){var p=findPlayer(n);if(p)delete udOut[p.n]});
 }
-function isOut(p){return !!udOut[p.n]&&!udRestored[p.n]}
-function autoSet(p){var o={};slate.players.forEach(function(q){if(q.t===p.t&&q.n!==p.n&&isOut(q))o[q.n]=1});return o}
-function udFor(p,st){var u=UD[norm(p.n)];return u&&u[st]?u[st]:null}
+function isOut(p){if(CUSTOM&&!CUSTOM.today)return false;return !!udOut[p.n]&&!udRestored[p.n]}
+function autoSet(p){var o={};if(CUSTOM&&!CUSTOM.today)return o;slate.players.forEach(function(q){if(q.t===p.t&&q.n!==p.n&&isOut(q))o[q.n]=1});return o}
+function udFor(p,st){if(CUSTOM&&!CUSTOM.today)return null;var u=UD[norm(p.n)];return u&&u[st]?u[st]:null}
 function setBook0(u){
   if(u){$('bk0_name').value=BK();$('bk0_line').value=u.line;$('bk0_over').value=m2a(u.hi);$('bk0_under').value=m2a(u.lo)}
   else if($('bk0_name').value===BK())['name','line','over','under'].forEach(function(k){$('bk0_'+k).value=''});
@@ -1809,12 +1877,12 @@ if(typeof module!=='undefined')module.exports=NFL;
 
 /* Prop Engine / Edge Board tabs. The board lives on its own tab (#board); picking a player there opens him in the engine. */
 (function(){
-  function setView(v,push){document.body.classList.toggle('vboard',v==='board');
+  function setView(v,push){document.body.classList.toggle('vboard',v==='board');document.body.classList.toggle('vany',v==='any');if(v==='any'){if(window.ppAnyOpen)window.ppAnyOpen()}else if(window.ppAnyClose)window.ppAnyClose();
     document.querySelectorAll('.viewtabs button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.view===v))});
-    if(push){try{history.replaceState(null,'',v==='board'?'#board':location.pathname+location.search)}catch(e){}}}
+    if(push){try{history.replaceState(null,'',v==='board'?'#board':v==='any'?'#any':location.pathname+location.search)}catch(e){}}}
   document.querySelectorAll('.viewtabs button').forEach(function(b){b.addEventListener('click',function(){setView(b.dataset.view,true);var t=document.querySelector('.viewtabs');if(t)t.scrollIntoView({block:'start',behavior:'smooth'})})});
   var ub=document.getElementById('udBoard');if(ub)ub.addEventListener('click',function(e){var t=e.target.closest('[data-udp]');if(t){setView('engine',true);setTimeout(function(){var f=document.getElementById('f');if(f)f.scrollIntoView({block:'start'})},30)}},true);
-  setView(location.hash==='#board'?'board':'engine',false);
+  setView(location.hash==='#board'?'board':location.hash==='#any'?'any':'engine',false);
 })();
 
 (function(){var h=document.getElementById('hdrProps');if(!h)return;h.addEventListener('click',function(e){var t=e.target.closest('[data-udp]');if(!t)return;var eng=document.querySelector('.viewtabs button[data-view=engine]');if(eng&&document.body.classList.contains('vboard'))eng.click();var c=Array.prototype.filter.call(document.querySelectorAll('#nbaTopCards .pick'),function(b){return b.dataset.udp===t.dataset.udp&&b.dataset.uds===t.dataset.uds})[0];if(c)c.click()})})();
