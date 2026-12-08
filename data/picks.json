@@ -2720,7 +2720,9 @@
     "m": 0,
     "pm": 0.5522,
     "staff": true,
-    "repick": "Replaced after injury news"
+    "repick": "Replaced after injury news",
+    "result": "W",
+    "actual": 1
    },
    {
     "n": "Giannis Antetokounmpo",
@@ -2735,7 +2737,8 @@
     "h": "",
     "m": -0.105,
     "staff": true,
-    "repick": "Replaced after injury news"
+    "repick": "Replaced after injury news",
+    "result": "V"
    },
    {
     "n": "Josh Giddey",
