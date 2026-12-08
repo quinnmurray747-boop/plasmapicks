@@ -540,6 +540,72 @@ body.vany .pitch,body.vany #nbaTop5,body.vany #slate,body.vany #trackedCard{disp
 .anynote{color:var(--muted);font-size:13px;margin:0}
 body.vboard .pitch,body.vboard .pagehead,body.vboard #nbaTop5,body.vboard #slate,body.vboard .grid.quad,body.vboard #trackedCard{display:none!important}
 body.vboard #udBoard{margin-top:16px}
+.ep{background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important;display:flex;flex-direction:column;gap:14px}
+.ep-top{display:flex;align-items:center;gap:16px;padding:16px 20px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,#160d2b,#100822);flex-wrap:wrap}
+.ep-top img{width:54px;height:54px;border-radius:14px}
+.ep-top h2{font-family:var(--display);font-style:italic;font-size:clamp(20px,2.6vw,30px);letter-spacing:.01em;margin:0;line-height:1}
+.ep-top h2 span{color:#c084fc}
+.ep-pill{border:1px dashed #4b3a73;color:#a995cc;font-size:13px;border-radius:999px;padding:5px 12px}
+.ep-asof{margin-left:auto;color:#a995cc;font-size:14px;text-align:right;line-height:1.45}
+.ep-asof b{color:var(--ink)}
+.ep-filters{display:flex;gap:8px;flex-wrap:wrap}
+.ep-filters button{border:1px solid #33285a;border-radius:999px;padding:9px 16px;font-size:14.5px;color:#d8ccf2;font-weight:600;background:transparent;cursor:pointer;min-height:40px}
+.ep-filters button:hover{border-color:#a855f7}
+.ep-filters button[aria-pressed="true"]{background:#a855f7;border-color:#a855f7;color:#0b0716;font-weight:800}
+.ep-filters .sep{width:1px;background:#33285a;margin:4px 4px}
+.ep-legend{color:#a995cc;font-size:14px;line-height:1.55;margin:0 2px}
+.ep-legend b{color:var(--ink)}
+.ep-main{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:16px;align-items:start}
+@media(max-width:900px){.ep-main{grid-template-columns:1fr}.ep-asof{margin-left:0;text-align:left}}
+.ep-card{border:1px solid var(--line);border-radius:20px;background:#120a24;padding:20px;min-width:0}
+.ep-ct{font-family:var(--display);font-style:italic;font-size:19px;letter-spacing:.01em}
+.ep-sub{color:#a995cc;font-size:13.5px;line-height:1.5;margin:10px 0 10px}
+#udList{max-height:900px;overflow:auto;margin:0 -6px;padding:0 6px}
+.ep-row{display:flex;gap:12px;align-items:center;padding:12px;border-radius:14px;border:1px solid transparent;border-bottom-color:#22193d;width:100%;background:transparent;color:inherit;text-align:left;cursor:pointer;font:inherit}
+.ep-row:hover{background:#180f30}
+.ep-row[aria-pressed="true"]{background:#1c1236;border-color:#a855f7}
+.ep-chip{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-family:var(--display);font-size:13px;border:2px solid;flex:none}
+.ep-rb{flex:1;min-width:0}
+.ep-rn{font-weight:800;font-size:16.5px}
+.ep-rp{font-size:14.5px;margin-top:2px;color:#e7defa}
+.ep-rs{font-size:12.5px;color:#a995cc;margin-top:3px}
+.ep-rs b{color:#e7defa}
+.ep-ov{color:#4ade80;font-weight:800}.ep-un{color:#f472b6;font-weight:800}
+.ep-re{text-align:right;flex:none}
+.ep-re b{display:block;color:#4ade80;font-size:22px;font-weight:900;font-family:var(--mono,inherit)}
+.ep-re small{color:#a995cc;font-size:11.5px}
+.ep-ph{display:flex;align-items:center;gap:18px}
+.ep-jn{width:76px;height:76px;border-radius:18px;border:3px solid;display:grid;place-items:center;font-family:var(--display);font-size:32px;flex:none}
+.ep-ph h3{font-family:var(--display);font-style:italic;font-size:clamp(28px,3.6vw,46px);letter-spacing:.01em;line-height:1;margin:0;text-transform:uppercase}
+.ep-ph p{color:#a995cc;font-size:16px;margin:6px 0 0}
+.ep-hero{margin-top:18px;border:1px solid #2f7a4d;background:linear-gradient(135deg,#0f2a1d,#0d1a16 60%,#120a24);border-radius:18px;padding:18px 20px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.ep-hero.neg{border-color:#4b3a73;background:#160d2b}
+.ep-hero .k{color:#4ade80;font-size:12.5px;font-weight:800;letter-spacing:.1em}
+.ep-hero.neg .k{color:#a995cc}
+.ep-hero .v{font-size:23px;font-weight:900;margin-top:6px}
+.ep-hero .d{color:#cfe9d9;font-size:15px;margin-top:6px;line-height:1.45}
+.ep-hero .big{margin-left:auto;text-align:right}
+.ep-hero .big b{font-size:44px;color:#4ade80;font-weight:900;display:block;line-height:1}
+.ep-hero.neg .big b{color:#a995cc}
+.ep-hero .big small{color:#a995cc;font-size:13px}
+.ep-bars{display:flex;gap:6px;align-items:flex-end;height:96px;width:280px;max-width:100%;flex:none;border-left:1px solid #2f7a4d55;padding:18px 0 0 18px}
+.ep-bar{flex:1;background:#3a2c5e;border-radius:5px 5px 0 0;position:relative;min-height:3px}
+.ep-bar.ok{background:#4ade80}
+.ep-bar i{position:absolute;top:-17px;left:-4px;right:-4px;text-align:center;font-style:normal;font-size:11px;color:#a995cc;font-weight:700}
+.ep-tabs{display:flex;gap:8px;margin:18px 0 10px;flex-wrap:wrap}
+.ep-tabs button{border:1px solid #33285a;border-radius:999px;padding:7px 14px;font-size:14px;color:#d8ccf2;background:transparent;cursor:pointer;font:inherit;font-size:14px}
+.ep-tabs button[aria-pressed="true"]{background:#a855f7;color:#0b0716;border-color:#a855f7;font-weight:800}
+.ep-tw{overflow-x:auto}
+.ep table{width:100%;border-collapse:collapse;font-size:15.5px;min-width:640px}
+.ep th{text-align:left;color:#8f7fb3;font-size:11.5px;letter-spacing:.09em;font-weight:700;padding:10px 12px;border-bottom:1px solid #2c2148;text-transform:uppercase;background:transparent}
+.ep td{padding:11px 10px;border-bottom:1px solid #1f1638;font-variant-numeric:tabular-nums;background:transparent!important;white-space:nowrap}
+.ep th{padding:10px!important;white-space:nowrap}
+.ep table{font-size:15px!important}
+.ep td.mk{font-weight:800}
+.ep tr.hot td{background:linear-gradient(90deg,#4ade8014,transparent)}
+.ep td.pos{color:#4ade80;font-weight:900}.ep td.neg{color:#8f7fb3;font-weight:700}
+.ep td .sm{padding:4px 10px;font-size:12px}
+.ep-empty{color:#a995cc;padding:12px}
 @media(max-width:700px){.viewtabs{width:100%}.viewtabs button{flex:1;padding:10px 8px;font-size:13px}}
 
 /* header: fixed banner, today's props in the middle, Discord + record on the right */
@@ -728,11 +794,14 @@ body.vboard #udBoard{margin-top:16px}
 <section class="panel" id="ctxPanel" hidden></section>
 </div>
 
-<section class="panel" id="udBoard" hidden>
-  <div class="slatehead"><h2><span class="bkname">Underdog</span> board, ranked by edge</h2><span id="udStatus"></span></div>
-  <div class="quick" id="udFilters"></div>
-  <div class="tw"><table id="udTable"></table></div>
-  <p class="notes" style="padding:0">Needs is the hit rate that breaks even at that payout (1 ÷ payout). The board only ranks regulars (24+ minutes, 5+ games). Chance is an even blend of the simulation and the book's own price. The simulation uses season averages, so a big gap can mean a recent role change it cannot see. Open loads the player so you can add teammates out or recent games before trusting it.</p>
+<section class="panel ep" id="udBoard" hidden>
+  <div class="ep-top"><img src="logo-128.png" alt="" width="54" height="54"><h2>PLASMA<span>PICKS</span> EDGE PANEL</h2><span class="ep-pill" id="udDay"></span><div class="ep-asof" id="udStatus"></div></div>
+  <div class="ep-filters" id="udFilters"></div>
+  <p class="ep-legend"><b>Edge</b> = our model's chance minus the market's fair chance (<span class="bkname">DraftKings</span>' price with the book's cut taken out). <b>+10</b> means the model gives the play 10 percentage points more than the price implies. The model includes matchup vs position, minutes and pace. Estimates, not guarantees.</p>
+  <div class="ep-main">
+    <div class="ep-card"><div class="ep-ct">BEST EDGES ON THE BOARD</div><p class="ep-sub">Green number is how far our model's chance sits above the market's fair price. Hit rate is the last 10 games at tonight's line. Tap a player to see every market.</p><div id="udList"></div></div>
+    <div class="ep-card" id="udPlayer"></div>
+  </div>
 </section>
 
 <section class="panel" id="trackedCard" hidden>
@@ -1306,7 +1375,8 @@ function computeBoard(){
       var u=udFor(p,st);if(!u)return;
       var r=evaluate(slateInput(p,st),2000);if(r.error||!r.best)return;
       var b=r.best,mult=b.side==='OVER'?u.hi:u.lo;if(!(mult>1))return;
-      udRows.push({h:h2hText(p,st),n:p.n,t:p.t,st:st,side:b.side,line:u.line,mult:mult,p:b.pModel,need:1/mult,edge:(b.pModel-1/mult)*100,proj:r.proj});
+      var fo=(u.hi>1&&u.lo>1)?(1/u.hi)/(1/u.hi+1/u.lo):1/mult,fair=b.side==='OVER'?fo:1-fo,hit=hitsFor(p,st,b.side,u.line);
+      udRows.push({h:h2hText(p,st),n:p.n,t:p.t,st:st,side:b.side,line:u.line,mult:mult,hi:u.hi,lo:u.lo,p:b.pModel,need:1/mult,fair:fair,fe:(b.pModel-fair)*100,edge:(b.pModel-1/mult)*100,proj:r.proj,hits:hit,pos:p.pos||''});
     });
   });
   udRows.sort(function(a,b){return b.edge-a.edge});
@@ -1461,20 +1531,55 @@ function renderNbaTop(){
   paintStamps();renderTonight();watchTop();
 }
 $('nbaTop5').addEventListener('click',function(e){var t=e.target.closest('button');if(!t||!t.dataset.udp)return;var p=findPlayer(t.dataset.udp);if(!p)return;$('p_stat').value=t.dataset.uds;applyPlayer(p);$('f').scrollIntoView({block:'start'})});
+function hitsFor(p,st,side,line){var lg=SPLIT&&logFor(p),g=[];if(lg)lg.me.forEach(function(x){if(x&&x[0]>0)g.push(x)});g=g.slice(-10);
+  var h=0;g.forEach(function(x){var v=gstat(x,st);if(side==='OVER'?v>line:v<line)h++});return {h:h,n:g.length,v:g.map(function(x){return gstat(x,st)})}}
+var udSide='all',udSel=null,udTab='all';
+function epChip(t){var c=TCOL[t]||['6d28d9','ffffff'];return '<span class="ep-chip" style="background:#'+c[0]+';color:#'+c[1]+';border-color:#'+c[1]+'55">'+esc(t)+'</span>'}
+function epAm(m){var a=m2a(m);return a===''?'–':(a>0?'+'+a:String(a))}
+function epPick(r){return '<span class="'+(r.side==='OVER'?'ep-ov':'ep-un')+'">'+(r.side==='OVER'?'Over ':'Under ')+r.line+'</span> '+esc(STATS[r.st].name)}
+function epGame(t){var g=gameFor(t);return g?(g.home===t?'vs '+g.away:'@ '+g.home)+' · Tonight '+String(g.time||'').replace(/^[A-Z][a-z]{2} /,''):''}
 function renderBoard(){
   var box=$('udBoard');
   if(!udMeta||!udRows){box.hidden=true;return}
   box.hidden=false;renderNbaTop();
   var have={};udRows.forEach(function(r){have[r.st]=1});
-  $('udFilters').innerHTML=['all'].concat(UDSTATS.filter(function(s){return have[s]})).map(function(s){return '<button type="button" data-udf="'+s+'" aria-pressed="'+(udFilter===s)+'">'+(s==='all'?'All props':esc(STATS[s].name))+'</button>'}).join('');
-  var rows=udRows.filter(function(r){return (udFilter==='all'||r.st===udFilter)&&r.edge>0}),pos=udRows.filter(function(r){return r.edge>0}).length;
-  $('udStatus').textContent=udRows.length+' '+BK()+' lines read '+(udMeta.updated||'')+'. '+pos+' clear their break-even on the engine\'s numbers.';
-  $('udTable').innerHTML='<thead><tr><th>Player</th><th>Pick</th><th class="n">Pays</th><th class="n">Vs opp</th><th class="n">Proj</th><th class="n">Chance</th><th class="n">Needs</th><th class="n">Edge</th><th></th></tr></thead><tbody>'+
-    (rows.length?rows.slice(0,30).map(function(r){return '<tr><td>'+esc(r.n)+' <small style="color:var(--muted)">'+esc(r.t)+'</small></td><td>'+(r.side==='OVER'?'Higher':'Lower')+' '+r.line+' '+esc(STATS[r.st].short)+'</td><td class="n">'+r.mult.toFixed(2)+'x</td><td class="n">'+esc(r.h||'–')+'</td><td class="n">'+r.proj.toFixed(1)+'</td><td class="n">'+Math.round(r.p*100)+'%</td><td class="n">'+Math.round(r.need*100)+'%</td><td class="n up">'+sgn(r.edge)+'</td><td><button type="button" class="sm ghost" data-udp="'+esc(r.n)+'" data-uds="'+r.st+'">Open</button></td></tr>'}).join(''):'<tr><td colspan="9" style="color:var(--muted)">No line in this view clears its break-even.</td></tr>')+'</tbody>';
+  var players={};udRows.forEach(function(r){players[r.n]=1});
+  var big=udRows.filter(function(r){return r.fe>=5}).length;
+  $('udDay').textContent=(slate&&slate.label?String(slate.label).replace(/\.$/,''):'Tonight')+' slate';
+  $('udStatus').innerHTML='As of <b>'+esc(udMeta.updated||'')+'</b><br>'+esc(BK())+' lines · '+Object.keys(players).length+' players · '+big+' edges of 5+ pts';
+  $('udFilters').innerHTML=[['all','All'],['OVER','Overs'],['UNDER','Unders'],['hot','Hit 7/10+']].map(function(c){return '<button type="button" data-uside="'+c[0]+'" aria-pressed="'+(udSide===c[0])+'">'+c[1]+'</button>'}).join('')+'<span class="sep"></span>'+
+    ['all'].concat(UDSTATS.filter(function(s){return have[s]})).map(function(s){return '<button type="button" data-udf="'+s+'" aria-pressed="'+(udFilter===s)+'">'+(s==='all'?'Every prop':esc(STATS[s].short||STATS[s].name))+'</button>'}).join('');
+  var ok=function(r){return (udFilter==='all'||r.st===udFilter)&&(udSide==='all'||(udSide==='hot'?r.hits&&r.hits.h>=7:r.side===udSide))};
+  var best=[],seen={};udRows.filter(ok).slice().sort(function(a,b){return b.fe-a.fe}).forEach(function(r){if(seen[r.n]||r.fe<=0)return;seen[r.n]=1;best.push(r)});
+  best=best.slice(0,15);
+  if(!udSel||!udRows.some(function(r){return r.n===udSel}))udSel=best.length?best[0].n:null;
+  $('udList').innerHTML=best.length?best.map(function(r){return '<button type="button" class="ep-row" data-usel="'+esc(r.n)+'" aria-pressed="'+(r.n===udSel)+'">'+epChip(r.t)+'<span class="ep-rb"><span class="ep-rn" style="display:block">'+esc(r.n)+'</span><span class="ep-rp" style="display:block">'+epPick(r)+'</span><span class="ep-rs" style="display:block"><b>DK '+epAm(r.mult)+'</b> · fair '+Math.round(r.fair*100)+'%'+(r.hits&&r.hits.n?' · hit '+r.hits.h+' of last '+r.hits.n:'')+'</span></span><span class="ep-re"><b>+'+Math.round(r.fe)+'</b><small>pts vs fair</small></span></button>'}).join(''):'<p class="ep-empty">No line in this view clears the fair price.</p>';
+  renderEpPlayer();
+}
+function renderEpPlayer(){
+  var box=$('udPlayer');if(!udSel){box.innerHTML='<p class="ep-empty">Pick a player.</p>';return}
+  var mine=udRows.filter(function(r){return r.n===udSel}),p=findPlayer(udSel)||{n:udSel,t:mine[0]&&mine[0].t};
+  var order=['pts','reb','ast','tpm','pr','pa','ra','pra','stl','blk','sb'];mine.sort(function(a,b){return order.indexOf(a.st)-order.indexOf(b.st)});
+  var top=mine.slice().sort(function(a,b){return b.fe-a.fe})[0],c=TCOL[p.t]||['6d28d9','ffffff'],j=JERSEY[udSel];
+  var hv=top.hits||{v:[],h:0,n:0},mx=Math.max.apply(null,hv.v.concat([top.line*1.6,1]));
+  var bars=hv.v.map(function(v){return '<div class="ep-bar'+((top.side==='OVER'?v>top.line:v<top.line)?' ok':'')+'" style="height:'+Math.max(3,Math.round(v/mx*100))+'%"><i>'+(Math.round(v*10)/10)+'</i></div>'}).join('');
+  var tabs=[['all','Every market']].concat(mine.map(function(r){return [r.st,STATS[r.st].short||STATS[r.st].name]}));
+  if(udTab!=='all'&&!mine.some(function(r){return r.st===udTab}))udTab='all';
+  var rows=mine.filter(function(r){return udTab==='all'||r.st===udTab});
+  var pos=top.fe>0;
+  box.innerHTML='<div class="ep-ph"><div class="ep-jn" style="background:#'+c[0]+';color:#'+c[1]+';border-color:#'+c[1]+'">'+esc(j!=null&&j!==''?j:p.t)+'</div><div><h3>'+esc(udSel)+'</h3><p>'+esc(p.t)+' · '+esc(epGame(p.t))+(p.pos?' · '+esc(p.pos):'')+'</p></div></div>'+
+    '<div class="ep-hero'+(pos?'':' neg')+'"><div style="flex:1;min-width:220px"><div class="k">'+(pos?'HIS BEST EDGE':'NO EDGE ON HIS LINES')+'</div><div class="v">'+(top.side==='OVER'?'Over ':'Under ')+top.line+' '+esc(STATS[top.st].name)+' · DK '+epAm(top.mult)+'</div><div class="d">Model '+Math.round(top.p*100)+'% vs fair '+Math.round(top.fair*100)+'% · projects '+top.proj.toFixed(1)+(hv.n?' · cleared it in '+hv.h+' of his last '+hv.n:'')+'</div></div>'+
+    (bars?'<div class="ep-bars" aria-label="Last 10 games">'+bars+'</div>':'')+'<div class="big"><b>'+(pos?'+':'')+Math.round(top.fe)+'</b><small>pts vs fair</small></div></div>'+
+    '<div class="ep-tabs">'+tabs.map(function(t){return '<button type="button" data-utab="'+t[0]+'" aria-pressed="'+(udTab===t[0])+'">'+esc(t[1])+'</button>'}).join('')+'</div>'+
+    '<div class="ep-tw"><table><thead><tr><th>Market</th><th>Line</th><th>DK over / under</th><th>Fair over</th><th>Model</th><th>Proj</th><th>Last 10</th><th>Edge</th><th></th></tr></thead><tbody>'+
+    rows.map(function(r){var fo=r.side==='OVER'?r.fair:1-r.fair;return '<tr class="'+(r.fe>=8?'hot':'')+'"><td class="mk">'+esc(STATS[r.st].short||STATS[r.st].name)+'</td><td>'+r.line+'</td><td>'+epAm(r.hi)+' / '+epAm(r.lo)+'</td><td>'+Math.round(fo*100)+'%</td><td><span class="'+(r.side==='OVER'?'ep-ov':'ep-un')+'">'+r.side[0]+'</span> '+Math.round(r.p*100)+'%</td><td>'+r.proj.toFixed(1)+'</td><td>'+(r.hits&&r.hits.n?r.hits.h+'/'+r.hits.n:'–')+'</td><td class="'+(r.fe>0?'pos':'neg')+'">'+(r.fe>0?'+':'−')+Math.abs(Math.round(r.fe))+'</td><td><button type="button" class="sm ghost" data-udp="'+esc(r.n)+'" data-uds="'+r.st+'">Open</button></td></tr>'}).join('')+'</tbody></table></div>';
 }
 $('udBoard').addEventListener('click',function(e){
   var t=e.target.closest('button');if(!t)return;
   if(t.dataset.udf){udFilter=t.dataset.udf;renderBoard();return}
+  if(t.dataset.uside){udSide=t.dataset.uside;renderBoard();return}
+  if(t.dataset.usel){udSel=t.dataset.usel;udTab='all';renderBoard();return}
+  if(t.dataset.utab){udTab=t.dataset.utab;renderEpPlayer();return}
   if(t.dataset.udp){var p=findPlayer(t.dataset.udp);if(!p)return;$('p_stat').value=t.dataset.uds;applyPlayer(p);$('f').scrollIntoView({block:'start'})}
 });
 
