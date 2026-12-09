@@ -2968,7 +2968,9 @@
     "h": "5.5 (6)",
     "m": -0.093,
     "pm": 0.4271,
-    "staff": true
+    "staff": true,
+    "result": "L",
+    "actual": 4
    },
    {
     "n": "Nickeil Alexander-Walker",
@@ -3088,6 +3090,7 @@
    }
   ],
   "final": true,
-  "final_at": "2026-12-08T16:12-06:00"
+  "final_at": "2026-12-08T16:12-06:00",
+  "graded": true
  }
 }
