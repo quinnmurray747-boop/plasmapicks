@@ -2951,7 +2951,9 @@
     "h": "11.0 (8)",
     "m": 0.076,
     "pm": 0.5276,
-    "staff": true
+    "staff": true,
+    "result": "L",
+    "actual": 7
    },
    {
     "n": "Stephon Castle",
@@ -2981,7 +2983,9 @@
     "h": "14.9 (7)",
     "m": -0.058,
     "pm": 0.4363,
-    "staff": true
+    "staff": true,
+    "result": "W",
+    "actual": 20
    }
   ],
   "locked": true,
