@@ -108,6 +108,12 @@ def main(box_path):
     open(p,'w',encoding='utf-8').write(s)
     # ---- Top 5: compute with the page itself, lock before the first tip, grade past days ----
     top=json.loads(subprocess.run(['node',os.path.join(HERE,'top5.js'),p],capture_output=True,text=True,timeout=180).stdout or '[]')
+    try:   # +EV tracker: log every +EV line on tonight's board until its game tips
+        import ev_track
+        evr=json.loads(subprocess.run(['node',os.path.join(HERE,'ev_rows.js'),p],capture_output=True,text=True,timeout=180).stdout or '[]')
+        if evr: ev_track.snapshot(ROOT,today,fb['games'],evr,now)
+        ev_track.summarize(ROOT)
+    except Exception as ex: print('+EV tracker skipped:',ex)
     rp=os.path.join(ROOT,'data','picks.json')
     hist=json.load(open(rp)) if os.path.exists(rp) else {}
     day=hist.get(today.isoformat())

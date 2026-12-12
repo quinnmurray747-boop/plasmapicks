@@ -230,5 +230,37 @@
    "side": "OVER",
    "line": 19.5
   }
+ ],
+ "2026-12-12": [
+  {
+   "n": "Anthony Black",
+   "st": "ra",
+   "side": "OVER",
+   "line": 6.5
+  },
+  {
+   "n": "Brayden Burries",
+   "st": "reb",
+   "side": "OVER",
+   "line": 4.5
+  },
+  {
+   "n": "Landry Shamet",
+   "st": "pts",
+   "side": "OVER",
+   "line": 10.5
+  },
+  {
+   "n": "Moussa Diabaté",
+   "st": "reb",
+   "side": "OVER",
+   "line": 10.5
+  },
+  {
+   "n": "LeBron James",
+   "st": "tpm",
+   "side": "OVER",
+   "line": 1.5
+  }
  ]
 }

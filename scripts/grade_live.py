@@ -95,4 +95,43 @@ def main():
     s,n=re.subn(r'(<script id="recdata" type="application/json">).*?(</script>)',lambda m:m.group(1)+blob+m.group(2),s,count=1,flags=re.S); assert n==1
     open(p,'w',encoding='utf-8').write(s)
 
-if __name__=='__main__': main()
+def grade_ev():
+    """Final-score grading for the +EV tracker (data/ev/*.json), last 4 days."""
+    import datetime as dt, ev_track
+    d=os.path.join(ROOT,'data','ev')
+    if not os.path.isdir(d): return
+    cut=(dt.date.today()-dt.timedelta(days=4)).isoformat(); changed=False
+    for f in sorted(os.listdir(d)):
+        day=f[:-5]
+        if not f.endswith('.json') or day<cut: continue
+        fp=os.path.join(d,f); D=json.load(open(fp,encoding='utf-8')); P=D['plays']
+        if all(x.get('result') for x in P.values()): continue
+        try: evs=get(API+'scoreboard?dates='+day.replace('-','')).get('events',[])
+        except Exception as ex: print('+EV grading: scoreboard failed',ex); continue
+        games=[{'id':e['id'],'state':e['status']['type']['state'],'teams':[tm(c['team']['abbreviation']) for c in e['competitions'][0]['competitors']]} for e in evs]
+        box={}; n=0
+        for x in P.values():
+            if x.get('result') or x['st'] not in KEYS: continue
+            g=next((g for g in games if x['t'] in g['teams']),None)
+            if not g or g['state']!='post': continue
+            if g['id'] not in box:
+                try: box[g['id']]=get(API+'summary?event='+g['id']).get('boxscore',{}).get('players',[])
+                except Exception: continue
+            ath=keys=None
+            for t in box[g['id']]:
+                if tm(t['team']['abbreviation'])!=x['t'] or not t.get('statistics'): continue
+                keys=t['statistics'][0]['keys']
+                ath=next((a for a in t['statistics'][0]['athletes'] if nm(a['athlete']['displayName'])==nm(x['n'])),None)
+            if not ath or ath.get('didNotPlay') or not ath.get('stats'): x['result']='V'; n+=1; continue
+            a=round(sum(float(str(ath['stats'][keys.index(k)]).split('-')[0] or 0) for k in KEYS[x['st']] if k in keys),1)
+            x['actual']=int(a) if a==int(a) else a
+            x['result']='P' if a==x['line'] else ('W' if (a>x['line'])==(x['side']=='OVER') else 'L'); n+=1
+        if n:
+            json.dump(D,open(fp,'w',encoding='utf-8'),ensure_ascii=False,separators=(',',':')); changed=True
+            print('+EV tracker:',day,n,'plays graded')
+    if changed: ev_track.summarize(ROOT)
+
+if __name__=='__main__':
+    main()
+    try: grade_ev()
+    except Exception as ex: print('+EV grading skipped:',ex)

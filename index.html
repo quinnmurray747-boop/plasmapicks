@@ -606,6 +606,20 @@ body.vboard #udBoard{margin-top:16px}
 .ep td.pos{color:#4ade80;font-weight:900}.ep td.neg{color:#8f7fb3;font-weight:700}
 .ep td .sm{padding:4px 10px;font-size:12px}
 .ep-empty{color:#a995cc;padding:12px}
+.ep-trk{margin-top:2px}
+.et-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:6px 0 18px}
+.et-k div{border:1px solid #2c2148;border-radius:14px;padding:14px;background:#0f0820}
+.et-k span{display:block;font-size:11.5px;letter-spacing:.09em;color:#8f7fb3;font-weight:700;text-transform:uppercase}
+.et-k b{display:block;font-size:26px;font-weight:900;margin-top:6px;font-variant-numeric:tabular-nums}
+.et-k small{color:#a995cc;font-size:12.5px}
+.et-k .pos{color:#4ade80}.et-k .neg{color:#fb7185}
+.et-g{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:900px){.et-g{grid-template-columns:1fr}}
+.et-h{font-weight:800;font-size:14px;margin:6px 0 8px;color:#e7defa}
+.ep .et td.pos{color:#4ade80;font-weight:800}.ep .et td.neg{color:#fb7185;font-weight:800}
+.ep .et table{min-width:0}
+.et-r{display:inline-block;min-width:22px;text-align:center;border-radius:6px;padding:2px 6px;font-size:12px;font-weight:800}
+.et-r.W{background:#4ade8022;color:#4ade80}.et-r.L{background:#fb718522;color:#fb7185}.et-r.P,.et-r.V{background:#ffffff14;color:#a995cc}.et-r.o{background:#a855f722;color:#c084fc}
 @media(max-width:700px){.viewtabs{width:100%}.viewtabs button{flex:1;padding:10px 8px;font-size:13px}}
 
 /* header: fixed banner, today's props in the middle, Discord + record on the right */
@@ -1036,6 +1050,7 @@ body.vhome .topbar{order:0}body.vhome #homeA{order:1}body.vhome #nbaTop5{order:2
     <div class="ep-card"><div class="ep-ct">BEST +EV ON THE BOARD</div><p class="ep-sub">Green number is the expected value of the bet at the posted price. Hit rate is the last 10 games at tonight's line. Tap a player to see every market.</p><div id="udList"></div></div>
     <div class="ep-card" id="udPlayer"></div>
   </div>
+  <div class="ep-card ep-trk" id="evTrack"><div class="ep-ct">+EV TRACKER</div><p class="ep-sub">Every +EV play the engine puts on this board, logged before tip and graded from the final box score. 1 unit = a bet to win 1 unit at the posted price.</p><div id="evTrackBody"><p class="ep-empty">Loading the tracker…</p></div></div>
 </section>
 
 <section class="panel" id="trackedCard" hidden>
@@ -1604,7 +1619,7 @@ function slateInput(p,st){
     books:(u?[{name:BK(),line:u.line,over:m2a(u.hi),under:m2a(u.lo)}]:[]).concat(otherBooks(p,st))};
 }
 function computeBoard(){
-  udRows=[];
+  udRows=[];window.__udRows=function(){return udRows};
   slate.players.forEach(function(p){
     if(!(p.m>=24&&p.g>=5)||isOut(p))return;
     UDSTATS.forEach(function(st){
@@ -1792,6 +1807,7 @@ function renderBoard(){
   $('udList').innerHTML=best.length?best.map(function(r){return '<button type="button" class="ep-row" data-usel="'+esc(r.n)+'" aria-pressed="'+(r.n===udSel)+'">'+epChip(r.t)+'<span class="ep-rb"><span class="ep-rn" style="display:block">'+esc(r.n)+'</span><span class="ep-rp" style="display:block">'+epPick(r)+'</span><span class="ep-rs" style="display:block"><b>DK '+epAm(r.mult)+'</b> · fair '+Math.round(r.fair*100)+'%'+(r.hits&&r.hits.n?' · hit '+r.hits.h+' of last '+r.hits.n:'')+'</span></span><span class="ep-re"><b>+'+r.ev.toFixed(1)+'%</b><small>EV</small></span></button>'}).join(''):'<p class="ep-empty">No +EV line in this view.</p>';
   renderEpPlayer();
   try{renderHome()}catch(e){}
+  try{renderEvTrack()}catch(e){}
 }
 function renderEpPlayer(){
   var box=$('udPlayer');if(!udSel){box.innerHTML='<p class="ep-empty">Pick a player.</p>';return}
@@ -1860,6 +1876,28 @@ function renderHome(){
 }
 $('homeB')&&$('homeB').addEventListener('click',function(e){var t=e.target.closest('[data-hsel]');if(t){udSel=t.dataset.hsel;udTab='all';if(window.ppSetView)window.ppSetView('board',true);renderBoard();window.scrollTo({top:0,behavior:'smooth'})}});
 document.addEventListener('click',function(e){var t=e.target.closest('[data-go]');if(t&&window.ppSetView){window.ppSetView(t.dataset.go,true);window.scrollTo({top:0,behavior:'smooth'})}});
+
+/* ---------- +EV tracker: every +EV play logged before tip, graded at the final ---------- */
+var EVT=null,evtLoading=false;
+function evtLoad(){if(EVT||evtLoading||typeof fetch!=='function')return;evtLoading=true;
+  fetch('data/ev_summary.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(d){EVT=d||{};renderEvTrack()}).catch(function(){EVT={};renderEvTrack()})}
+function renderEvTrack(){var box=$('evTrackBody');if(!box)return;if(!EVT){evtLoad();return}
+  var T=EVT.total;if(!T){box.innerHTML='<p class="ep-empty">Tracking starts with tonight\'s board. Plays are logged until their game tips and graded after the final buzzer.</p>';return}
+  var pc=function(o){return o.w+o.l?Math.round(o.w/(o.w+o.l)*100)+'%':'–'},sg=function(v){return (v>=0?'+':'−')+Math.abs(v).toFixed(2)},roi=function(o){return o.risk?((o.u/o.risk)*100).toFixed(1)+'%':'–'},cls=function(v){return v>0?'pos':v<0?'neg':''};
+  var mp=T.w+T.l?Math.round(T.pm/(T.w+T.l)*100)+'%':'–';
+  var h='<div class="et-k"><div><span>Record</span><b>'+T.w+'-'+T.l+(T.p?'-'+T.p:'')+'</b><small>'+pc(T)+' hit rate</small></div>'+
+    '<div><span>Units</span><b class="'+cls(T.u)+'">'+sg(T.u)+'u</b><small>'+(T.u>=0?'+':'−')+'$'+Math.abs(T.u*10).toFixed(0)+' at $10 a unit</small></div>'+
+    '<div><span>ROI</span><b class="'+cls(T.u)+'">'+roi(T)+'</b><small>units won per unit risked</small></div>'+
+    '<div><span>Model said</span><b>'+mp+'</b><small>average chance vs '+pc(T)+' actual</small></div>'+
+    '<div><span>Waiting</span><b>'+(EVT.pending||0)+'</b><small>plays not graded yet</small></div></div>';
+  var tb=function(head,rows){return '<div class="ep-tw et"><table><thead><tr>'+head.map(function(x){return '<th>'+x+'</th>'}).join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>'};
+  h+='<div class="et-g"><div><div class="et-h">By +EV size</div>'+tb(['+EV','Record','Hit','Model','Units','ROI'],(EVT.buckets||[]).map(function(b){return '<tr><td class="mk">'+esc(b.name)+'</td><td>'+b.w+'-'+b.l+'</td><td>'+pc(b)+'</td><td>'+(b.w+b.l?Math.round(b.pm/(b.w+b.l)*100)+'%':'–')+'</td><td class="'+cls(b.u)+'">'+sg(b.u)+'</td><td class="'+cls(b.u)+'">'+roi(b)+'</td></tr>'}))+'</div>'+
+    '<div><div class="et-h">By stat and side</div>'+tb(['Prop','Record','Hit','Units','ROI'],Object.keys(EVT.sides||{}).concat(Object.keys(EVT.stats||{})).map(function(k){var o=(EVT.sides||{})[k]||EVT.stats[k];if(!(o.w+o.l))return '';return '<tr><td class="mk">'+esc(k==='OVER'?'All Overs':k==='UNDER'?'All Unders':(STATS[k]?STATS[k].name:k))+'</td><td>'+o.w+'-'+o.l+'</td><td>'+pc(o)+'</td><td class="'+cls(o.u)+'">'+sg(o.u)+'</td><td class="'+cls(o.u)+'">'+roi(o)+'</td></tr>'}))+'</div></div>';
+  h+='<div class="et-g" style="margin-top:16px"><div><div class="et-h">Night by night</div>'+tb(['Date','Plays','Record','Units'],(EVT.days||[]).slice(0,14).map(function(d){return '<tr><td class="mk">'+esc(d.date.slice(5).replace('-','/'))+'</td><td>'+d.n+'</td><td>'+(d.w+d.l?d.w+'-'+d.l:'pending')+'</td><td class="'+cls(d.u)+'">'+(d.w+d.l?sg(d.u):'–')+'</td></tr>'}))+'</div>';
+  var L=EVT.latest;
+  h+='<div><div class="et-h">'+(L?'Logged for '+esc(L.date.slice(5).replace('-','/'))+' · biggest +EV first':'Latest night')+'</div>'+(L?tb(['Play','Price','+EV','Result'],L.plays.slice(0,25).map(function(x){var r=x.result||'o';return '<tr><td class="mk" style="white-space:normal">'+esc(x.n)+' <span class="'+(x.side==='OVER'?'ep-ov':'ep-un')+'">'+(x.side==='OVER'?'O':'U')+x.line+'</span> '+esc(STATS[x.st]?STATS[x.st].short||STATS[x.st].name:x.st)+'</td><td>'+epAm(x.mult)+'</td><td class="pos">+'+(+x.ev).toFixed(1)+'%</td><td><span class="et-r '+r+'">'+(x.result?(x.result==='V'?'DNP':x.result)+(x.actual!=null?' '+x.actual:''):'Open')+'</span></td></tr>'})):'')+'</div></div>';
+  box.innerHTML=h;
+}
 $('udBoard').addEventListener('click',function(e){
   var t=e.target.closest('button');if(!t)return;
   if(t.dataset.udf){udFilter=t.dataset.udf;renderBoard();return}
