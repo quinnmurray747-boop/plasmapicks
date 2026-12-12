@@ -529,8 +529,8 @@ footer a{color:var(--accent)}
 .viewtabs button[aria-pressed="true"]{background:var(--accent);color:var(--plum)}
 .viewtabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 body:not(.vboard) #udBoard{display:none!important}
-body:not(.vany) #anyGame{display:none!important}
-body.vany .pitch,body.vany #nbaTop5,body.vany #slate,body.vany #trackedCard{display:none!important}
+body.vhome #anyGame,body.vboard #anyGame{display:none!important}
+#slate{display:none!important}   /* the game picker below replaces tonight's slate list: today is the default day */
 #anyGame{display:flex;flex-direction:column;gap:12px}
 .anybar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .anybar input[type=date]{min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:inherit;font-weight:700;color-scheme:dark}
@@ -844,7 +844,6 @@ body.vhome .topbar{order:0}body.vhome #hdrProps{display:none!important}body.vhom
     <button type="button" data-view="home" aria-pressed="false">Home</button>
     <button type="button" data-view="engine" aria-pressed="true">Prop Engine</button>
     <button type="button" data-view="board" aria-pressed="false"><span class="bkname">DraftKings</span> +EV Board</button>
-    <button type="button" data-view="any" aria-pressed="false">Any Game</button>
     <a href="results.html">Results</a>
   </nav>
 </nav>
@@ -919,7 +918,7 @@ body.vhome .topbar{order:0}body.vhome #hdrProps{display:none!important}body.vhom
       <details open><summary>Which sports and books does PlasmaPicks cover?</summary><p>The engine covers NBA player props: points, rebounds, assists, threes, combos, steals and blocks. Lines come from DraftKings, and our picks can be played anywhere those props are offered, including FanDuel, Caesars, ESPN Bet and pick'em apps like Underdog and PrizePicks. Staff picks occasionally include NFL.</p></details>
       <details><summary>How does the PlasmaPicks engine work?</summary><p>It builds a projection from his per-minute production and expected minutes, then adjusts it for what tonight's opponent allows to his position group, his history against that team (with injury-boosted games adjusted), and teammates who are out. It then simulates the game thousands of times, including blowouts and the scoring environment, and compares how often he clears the line to the sportsbook's price.</p></details>
       <details><summary>How should I manage my bankroll when betting props?</summary><p>Bet a small, fixed share of your bankroll on each play. Our unit tracker uses 1 unit = a bet to win $10. Never chase losses, and treat every number here as an estimate, not a guarantee.</p></details>
-      <details><summary>Is the free tier really free?</summary><p>Yes. The Prop Engine, the +EV Board, the Any Game tool and the daily cheat sheet in Discord cost nothing.</p></details>
+      <details><summary>Is the free tier really free?</summary><p>Yes. The Prop Engine (any game on the schedule), the +EV Board and the daily cheat sheet in Discord cost nothing.</p></details>
       <details><summary>How do injury and line alerts reach me?</summary><p>Premium alerts go out in the VIP Discord. On this site, the slate refreshes through the day and an injury check runs every 4 hours; when a key player is ruled out, the projections update automatically.</p></details>
     </div>
   </div>
@@ -980,7 +979,7 @@ body.vhome .topbar{order:0}body.vhome #hdrProps{display:none!important}body.vhom
 </section>
 
 <section class="panel" id="anyGame" aria-live="polite">
-  <div class="slatehead"><h2>Any Game</h2><span id="anyStatus">Pick a day on the NBA schedule, then a game and a player.</span></div>
+  <div class="slatehead"><h2>Pick a game</h2><span id="anyStatus">Tonight by default. Use the date to pick any game on the NBA schedule.</span></div>
   <div class="anybar"><button type="button" id="anyPrev" aria-label="Previous game day">&lsaquo;</button><input type="date" id="anyDate" aria-label="Game day"><button type="button" id="anyNext" aria-label="Next game day">&rsaquo;</button><button type="button" id="anyToday">Today</button></div>
   <div class="games" id="anyGames"></div>
   <div class="quick" id="anyQuick"></div>
@@ -1434,7 +1433,7 @@ function applyPlayer(p){
   for(var i=0;i<NB;i++)['name','line','over','under'].forEach(function(k){$('bk'+i+'_'+k).value=''});
   fillStat(p);
   outKey='';$('boost').value=boostFor(p,$('p_stat').value,autoSet(p))||'';
-  $('fillNote').textContent=(CUSTOM&&!CUSTOM.today?'Any Game: '+p.n+', '+CUSTOM.away+' @ '+CUSTOM.home+' on '+CUSTOM.label+'. Spread and total are estimates; no book line yet, so enter the line you want to check.':'Filled from today\'s slate: '+p.n+', '+p.g+' games played. '+(udFor(p,$('p_stat').value)?BK()+' line and payouts loaded.':'Add the book line for a verdict.'));
+  $('fillNote').textContent=(CUSTOM&&!CUSTOM.today?p.n+', '+CUSTOM.away+' @ '+CUSTOM.home+' on '+CUSTOM.label+'. Spread and total are estimates; no book line yet, so enter the line you want to check.':'Filled from today\'s slate: '+p.n+', '+p.g+' games played. '+(udFor(p,$('p_stat').value)?BK()+' line and payouts loaded.':'Add the book line for a verdict.'));
   isExample=false;render();
 }
 function renderSlate(msg){
@@ -1791,7 +1790,7 @@ function renderNbaTop(){
   var sw=$('tpSwipe');if(sw)sw.textContent=out.length>1?'Swipe for all '+out.length+' →':'';
   paintStamps();renderTonight();watchTop();
 }
-$('nbaTop5').addEventListener('click',function(e){var t=e.target.closest('button');if(!t||!t.dataset.udp)return;var p=findPlayer(t.dataset.udp);if(!p)return;$('p_stat').value=t.dataset.uds;applyPlayer(p);$('f').scrollIntoView({block:'start'})});
+$('nbaTop5').addEventListener('click',function(e){var t=e.target.closest('button');if(!t||!t.dataset.udp)return;var p=findPlayer(t.dataset.udp);if(!p)return;CUSTOM=null;$('p_stat').value=t.dataset.uds;applyPlayer(p);$('f').scrollIntoView({block:'start'})});
 function hitsFor(p,st,side,line){var lg=SPLIT&&logFor(p),g=[];if(lg)lg.me.forEach(function(x){if(x&&x[0]>0)g.push(x)});g=g.slice(-10);
   var h=0;g.forEach(function(x){var v=gstat(x,st);if(side==='OVER'?v>line:v<line)h++});return {h:h,n:g.length,v:g.map(function(x){return gstat(x,st)})}}
 var udSide='all',udSel=null,udTab='all';
@@ -1921,7 +1920,7 @@ $('udBoard').addEventListener('click',function(e){
   if(t.dataset.uside){udSide=t.dataset.uside;renderBoard();return}
   if(t.dataset.usel){udSel=t.dataset.usel;udTab='all';renderBoard();return}
   if(t.dataset.utab){udTab=t.dataset.utab;renderEpPlayer();return}
-  if(t.dataset.udp){var p=findPlayer(t.dataset.udp);if(!p)return;$('p_stat').value=t.dataset.uds;applyPlayer(p);$('f').scrollIntoView({block:'start'})}
+  if(t.dataset.udp){var p=findPlayer(t.dataset.udp);if(!p)return;CUSTOM=null;$('p_stat').value=t.dataset.uds;applyPlayer(p);$('f').scrollIntoView({block:'start'})}
 });
 
 /* ---------- context: teammates out tonight -> role boost ---------- */
@@ -2324,13 +2323,13 @@ if(typeof module!=='undefined')module.exports=NFL;
 
 /* Prop Engine / Edge Board tabs. The board lives on its own tab (#board); picking a player there opens him in the engine. */
 (function(){
-  function setView(v,push){document.body.classList.toggle('vhome',v==='home');document.body.classList.toggle('vboard',v==='board');document.body.classList.toggle('vany',v==='any');if(v==='any'){if(window.ppAnyOpen)window.ppAnyOpen()}else if(window.ppAnyClose)window.ppAnyClose();
+  function setView(v,push){document.body.classList.toggle('vhome',v==='home');document.body.classList.toggle('vboard',v==='board');if(v==='any')v='engine';if(v==='engine'){if(window.ppAnyOpen)window.ppAnyOpen()}else if(window.ppAnyClose)window.ppAnyClose();
     document.querySelectorAll('.viewtabs button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.view===v))});
-    if(push){try{history.replaceState(null,'',v==='board'?'#board':v==='any'?'#any':v==='engine'?'#engine':location.pathname+location.search)}catch(e){}}}
+    if(push){try{history.replaceState(null,'',v==='board'?'#board':v==='engine'?'#engine':location.pathname+location.search)}catch(e){}}}
   document.querySelectorAll('.viewtabs button').forEach(function(b){b.addEventListener('click',function(){setView(b.dataset.view,true);window.scrollTo({top:0,behavior:'smooth'})})});
   var ub=document.getElementById('udBoard');if(ub)ub.addEventListener('click',function(e){var t=e.target.closest('[data-udp]');if(t){setView('engine',true);setTimeout(function(){var f=document.getElementById('f');if(f)f.scrollIntoView({block:'start'})},30)}},true);
   window.ppSetView=setView;
-  setView(location.hash==='#board'?'board':location.hash==='#any'?'any':location.hash==='#engine'?'engine':'home',false);
+  setView(location.hash==='#board'?'board':(location.hash==='#any'||location.hash==='#engine')?'engine':'home',false);
 })();
 
 (function(){var h=document.getElementById('hdrProps');if(!h)return;h.addEventListener('click',function(e){var t=e.target.closest('[data-udp]');if(!t)return;var eng=document.querySelector('.viewtabs button[data-view=engine]');if(eng&&document.body.classList.contains('vboard'))eng.click();var c=Array.prototype.filter.call(document.querySelectorAll('#nbaTopCards .pick'),function(b){return b.dataset.udp===t.dataset.udp&&b.dataset.uds===t.dataset.uds})[0];if(c)c.click()})})();
