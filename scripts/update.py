@@ -81,9 +81,10 @@ def main(box_path):
         'books':odds['books'],'h2h':'','staff':STAFF.get(today.isoformat(),[])}
     try:   # history vs tonight's opponent, last 10 meetings across this season and the two before
         prev=[build_stats.load(x) for x in sys.argv[2:] if os.path.exists(x)]
-        fb['h2h']=build_stats.h2h(build_stats.pd.concat([d]+prev,ignore_index=True),odds['games'])
+        HB=build_stats.boost_adjusted(build_stats.pd.concat([d]+prev,ignore_index=True))   # head-to-head with injury boosts taken out
+        fb['h2h']=build_stats.h2h(HB,odds['games'])
         cur_ids=set(d.name)   # any-game engine: history vs every opponent, for players active this season
-        ha=build_stats.h2h_all(build_stats.pd.concat([d]+prev,ignore_index=True)); ha={k:v for k,v in ha.items() if k in cur_ids}
+        ha=build_stats.h2h_all(HB); ha={k:v for k,v in ha.items() if k in cur_ids}
         json.dump(ha,open(os.path.join(ROOT,'data','h2h_all.json'),'w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
     except Exception as e: print('h2h skipped:',e)
     try:

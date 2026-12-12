@@ -523,7 +523,7 @@ footer a{color:var(--accent)}
 #tabNBA .grid.quad>#allProps[hidden],#tabNBA .grid.quad>#ctxPanel[hidden]{display:none}
 @media(max-width:900px){#tabNBA .grid.quad{grid-template-columns:minmax(0,1fr)}#tabNBA .grid.quad>.panel{max-height:none;overflow:visible}#tabNBA .grid.quad>.panel h2{position:static}}
 
-/* ===== Prop Engine / Edge Board tabs ===== */
+/* ===== Prop Engine / +EV Board tabs ===== */
 .viewtabs{display:flex;gap:6px;padding:5px;margin:18px 0 0;border-radius:16px;background:var(--panel);border:1px solid var(--line);width:max-content;max-width:100%}
 .viewtabs button{appearance:none;border:0;cursor:pointer;font:inherit;font-weight:800;font-size:14px;letter-spacing:.02em;padding:11px 18px;border-radius:12px;background:transparent;color:var(--muted);min-height:44px}
 .viewtabs button[aria-pressed="true"]{background:var(--accent);color:var(--plum)}
@@ -675,7 +675,7 @@ body.vboard #udBoard{margin-top:16px}
   </div>
   <nav class="viewtabs" aria-label="Site sections">
     <button type="button" data-view="engine" aria-pressed="true">Prop Engine</button>
-    <button type="button" data-view="board" aria-pressed="false"><span class="bkname">DraftKings</span> Edge Board</button>
+    <button type="button" data-view="board" aria-pressed="false"><span class="bkname">DraftKings</span> +EV Board</button>
     <button type="button" data-view="any" aria-pressed="false">Any Game</button>
   </nav>
 </nav>
@@ -801,11 +801,11 @@ body.vboard #udBoard{margin-top:16px}
 </div>
 
 <section class="panel ep" id="udBoard" hidden>
-  <div class="ep-top"><img src="logo-128.png" alt="" width="54" height="54"><h2>PLASMA<span>PICKS</span> EDGE PANEL</h2><span class="ep-pill" id="udDay"></span><div class="ep-asof" id="udStatus"></div></div>
+  <div class="ep-top"><img src="logo-128.png" alt="" width="54" height="54"><h2>PLASMA<span>PICKS</span> +EV PANEL</h2><span class="ep-pill" id="udDay"></span><div class="ep-asof" id="udStatus"></div></div>
   <div class="ep-filters" id="udFilters"></div>
-  <p class="ep-legend"><b>Edge</b> = our model's chance minus the market's fair chance (<span class="bkname">DraftKings</span>' price with the book's cut taken out). <b>+10</b> means the model gives the play 10 percentage points more than the price implies. The model includes matchup vs position, minutes and pace. Estimates, not guarantees.</p>
+  <p class="ep-legend"><b>+EV</b> = expected value: what the bet is worth on average at <span class="bkname">DraftKings</span>' price, using our model's chance. <b>+5%</b> means a $100 bet is worth $5 more than it costs over the long run. The model is built on matchup vs position first, history vs the opponent second (with games a key teammate missed adjusted), role boosts third, and a simulated game script for the scoring environment. Estimates, not guarantees.</p>
   <div class="ep-main">
-    <div class="ep-card"><div class="ep-ct">BEST EDGES ON THE BOARD</div><p class="ep-sub">Green number is how far our model's chance sits above the market's fair price. Hit rate is the last 10 games at tonight's line. Tap a player to see every market.</p><div id="udList"></div></div>
+    <div class="ep-card"><div class="ep-ct">BEST +EV ON THE BOARD</div><p class="ep-sub">Green number is the expected value of the bet at the posted price. Hit rate is the last 10 games at tonight's line. Tap a player to see every market.</p><div id="udList"></div></div>
     <div class="ep-card" id="udPlayer"></div>
   </div>
 </section>
@@ -920,26 +920,28 @@ function project(inp){
   var spread=num(inp.spread),total=num(inp.total),ppg=num(inp.teamPPG);
   var rank=num(inp.oppRank);
   var dv=inp.dvp&&inp.dvp.ratio>0?inp.dvp:null;
-  if(rank!==null&&!dv){rank=Math.max(1,Math.min(30,rank));var mm=1+((rank-15.5)/14.5)*st.swing;
-    apply('Matchup','Opponent team defense ranks '+rank+' of 30 ('+(mm>=1?'+':'')+((mm-1)*100).toFixed(1)+'%)',mm)}
-  else if(!dv){steps.push({label:'Matchup',detail:'Opponent rank not entered',delta:0,value:v});notes.push('No matchup rank entered. The projection ignores the opponent\'s defense.')}
-  /* the matchup that matters most: what this opponent allows to his position (shrunk 40% for small samples, capped at 15%) */
+  /* 1. Matchup vs position (the biggest factor): what this opponent allows to his group (guards, forwards or centers),
+        scaled by how many games the defense has played, up to ±25% */
   var mEff=0;
   if(dv){mEff=matchupEff(dv,inp.stat);var dm=1+mEff;
-    apply('Matchup vs position',dv.opp+' allows '+dv.v.toFixed(1)+' to '+dv.pos+'s vs '+dv.avg.toFixed(1)+' league average, '+dv.rk+' most ('+(dm>=1?'+':'')+((dm-1)*100).toFixed(1)+'%)',dm)}
-  if(total!==null&&spread!==null&&ppg){var imp=total/2-spread/2,ratio=Math.max(.85,Math.min(1.15,imp/ppg)),sm=1+(ratio-1)*st.sens*.5;
-    apply('Scoring environment','Team implied for '+imp.toFixed(1)+' vs '+ppg.toFixed(1)+' season average',sm)}
-  else{steps.push({label:'Scoring environment',detail:'Needs game total, spread and team points per game',delta:0,value:v});notes.push('No scoring environment entered. The projection ignores the game total.')}
+    apply('Matchup vs position',dv.opp+' allows '+dv.v.toFixed(1)+' to '+String(dv.pos).toLowerCase()+' vs '+dv.avg.toFixed(1)+' league average, '+dv.rk+' most ('+(dm>=1?'+':'')+((dm-1)*100).toFixed(1)+'%)',dm)}
+  else if(rank!==null){rank=Math.max(1,Math.min(30,rank));var mm=1+((rank-15.5)/14.5)*st.swing;
+    apply('Matchup','Opponent team defense ranks '+rank+' of 30 ('+(mm>=1?'+':'')+((mm-1)*100).toFixed(1)+'%)',mm)}
+  else{steps.push({label:'Matchup vs position',detail:'No opponent data',delta:0,value:v});notes.push('No matchup data. The projection ignores the opponent\'s defense.')}
+  /* 2. History vs this opponent (second): his last games against them, with any game he played while a key teammate sat
+        scaled back down to what it would have been at full strength. Up to 40% weight, capped at ±12% */
+  var hA=num(inp.h2hAvg),hG=num(inp.h2hGames),hAdj=num(inp.h2hAdj)||0;
+  if(hA!==null&&hG){var w=Math.min(.4,hG/(hG+8)),nv=(1-w)*v+w*hA;nv=Math.max(v*.88,Math.min(v*1.12,nv));
+    steps.push({label:'History vs opponent',detail:hA+' average in '+hG+' game'+(hG>1?'s':'')+(hAdj?' ('+hAdj+' adjusted for teammates who sat)':'')+', weighted '+Math.round(w*100)+'%, capped at ±12%',delta:nv-v,value:nv});v=nv}
+  else steps.push({label:'History vs opponent',detail:'No past games against this opponent',delta:0,value:v});
+  /* 3. Role boost (third): teammates out tonight, ±10% */
   var boost=num(inp.boost);
-  if(boost){boost=Math.max(-12,Math.min(15,boost));apply('Role boost','Teammates out, '+(boost>0?'+':'')+boost+'%',1+boost/100)}
+  if(boost){boost=Math.max(-10,Math.min(10,boost));apply('Role boost','Teammates out, '+(boost>0?'+':'')+boost+'%',1+boost/100)}
   if(inp.b2b)apply('Back-to-back','Second night, −2%',.98);
-  var hA=num(inp.h2hAvg),hG=num(inp.h2hGames);
-  /* supporting factor only: at most ~15% weight and never more than ±6% of the projection (matchup vs position can move it ±15%) */
-  if(hA!==null&&hG){var g=Math.min(6,hG),w=g/(g+34),nv=(1-w)*v+w*hA;nv=Math.max(v*.94,Math.min(v*1.06,nv));
-    steps.push({label:'History vs opponent',detail:hA+' average in '+hG+' games, weighted '+Math.round(w*100)+'%, capped at ±6%',delta:nv-v,value:nv});v=nv}
+  if(!(total!==null&&spread!==null))notes.push('No spread or total, so the simulation cannot play out the game script or scoring environment.');
   if(n&&n<5)notes.push('Only '+n+' recent games. Treat the result as low confidence.');
   if(pm===null)notes.push('Projected minutes left blank, so they come from his averages. Check injury news before betting.');
-  return {pre:v,minutes:mins,steps:steps,notes:notes,stat:st,spread:spread,total:total,mEff:mEff};
+  return {pre:v,minutes:mins,steps:steps,notes:notes,stat:st,spread:spread,total:total,ppg:ppg,mEff:mEff};
 }
 
 /* Monte Carlo: play the game many times. Each run draws a final margin and total (game script),
@@ -947,14 +949,14 @@ function project(inp){
 function simulate(pr,inp,N){
   var st=pr.stat,r=makeRng(seedOf(String(inp.p_name||'')+'|'+inp.stat)),games=num(inp.games);
   var cv=Math.sqrt(st.cv*st.cv+(games?0.08/Math.max(1,games):0)),shape=1/(cv*cv);
-  var rate=pr.pre/pr.minutes,sp=pr.spread,tot=pr.total,imp=sp!==null&&tot!==null?(tot-sp)/2:null;
+  var rate=pr.pre/pr.minutes,sp=pr.spread,tot=pr.total,imp=sp!==null&&tot!==null?(tot-sp)/2:null,base=pr.ppg||imp,tsum=0;
   var counts=[],sum=0,sum2=0,blow=0,close=0,i,x;
   for(i=0;i<N;i++){
     var mult=1,env=1;
     if(sp!==null){
       var margin=-sp+MARGIN_SD*r.n(),am=Math.abs(margin);
       if(am>=22){mult=.84;blow++}else if(am>=15){mult=.92;blow++}else if(am<=5){mult=1.03;close++}
-      if(imp){var team=(tot+TOTAL_SD*r.n()+margin)/2;env=Math.max(.6,Math.min(1.4,1+.6*st.sens*(team/imp-1)))}
+      if(imp){var team=(tot+TOTAL_SD*r.n()+margin)/2;tsum+=team;env=Math.max(.6,Math.min(1.4,1+.6*st.sens*(team/base-1)))}
     }
     var mins=Math.max(0,Math.min(46,pr.minutes*mult+MIN_SD*r.n()));
     x=r.pois(r.gamma(shape)/shape*rate*env*mins);
@@ -963,13 +965,13 @@ function simulate(pr,inp,N){
   var d=[],c=0,p10=null,p90=null,k;
   for(k=0;k<counts.length;k++){d[k]=(counts[k]||0)/N;c+=d[k];if(p10===null&&c>=.1)p10=k;if(p90===null&&c>=.9)p90=k}
   var mean=sum/N;
-  return {dist:d,mean:mean,sd:Math.sqrt(Math.max(0,sum2/N-mean*mean)),p10:p10,p90:p90,blow:sp!==null?blow/N:null,close:sp!==null?close/N:null,n:N};
+  return {dist:d,mean:mean,sd:Math.sqrt(Math.max(0,sum2/N-mean*mean)),p10:p10,p90:p90,blow:sp!==null?blow/N:null,close:sp!==null?close/N:null,n:N,team:imp?tsum/N:null,base:base};
 }
 
 function evaluate(inp,N){
   var pr=project(inp);if(pr.error)return pr;
   var sim=simulate(pr,inp,N||10000),d=sim.dist,rows=[],best=null,calK=num(inp.calK),blended=false;
-  if(sim.blow!==null)pr.steps.push({label:'Game script',detail:'Blowout in '+Math.round(sim.blow*100)+'% of simulated games, close finish in '+Math.round(sim.close*100)+'%',delta:sim.mean-pr.pre,value:sim.mean});
+  if(sim.blow!==null)pr.steps.push({label:'Game script & scoring environment',detail:'Team scores '+sim.team.toFixed(1)+' on average in the simulated games vs '+(+sim.base).toFixed(1)+' a game this season. Blowout in '+Math.round(sim.blow*100)+'%, close finish in '+Math.round(sim.close*100)+'%',delta:sim.mean-pr.pre,value:sim.mean});
   else pr.notes.push('No spread entered, so the simulation cannot model blowouts or close games.');
   pr.steps.push({label:'Projection',detail:'Average of '+sim.n.toLocaleString()+' simulated games',value:sim.mean});
   if(calK!==null)pr.notes.push('Chances are scaled by your tracked results: past edges have run '+Math.round(calK*100)+'% as large as the engine claimed.');
@@ -1212,7 +1214,7 @@ $('slate').addEventListener('click',function(e){
 /* ---------- Any Game: run the engine for any game on the NBA schedule ---------- */
 var SCHED=null,H2HALL=null,anyDay='',anyGame=0;
 function anyH2H(p){var r=H2HALL&&H2HALL[p.n],opp=CUSTOM?(CUSTOM.home===p.t?CUSTOM.away:CUSTOM.home):'';if(!H2HALL)return null;var f=r&&r[opp]?String(r[opp]).split('|'):null;if(!f)return {g:0};
-  var g=+f[0]||0;return {g:g,pts:+f[1],reb:+f[2],ast:+f[3],stl:+f[4],blk:+f[5]}}
+  var g=+f[0]||0;return {g:g,pts:+f[1],reb:+f[2],ast:+f[3],stl:+f[4],blk:+f[5],tpm:f[6]!=null&&f[6]!==''?+f[6]:null,adj:+f[7]||0}}
 function ymd(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 function dayShift(d,n){var x=new Date(d+'T12:00:00');x.setDate(x.getDate()+n);return ymd(x)}
 function dayLabel(d){return new Date(d+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}
@@ -1343,12 +1345,12 @@ var H2H={},h2hMeta=null;
 function parseH2H(d){
   H2H={};h2hMeta=null;if(!d||!slate||d.date!==slate.date)return;h2hMeta=d;
   String(d.h2h||'').split(';').forEach(function(row){var f=row.split('|');if(f.length<2)return;var g=+f[1]||0;
-    H2H[norm(f[0])]={g:g,pts:g&&f[2]!==''&&f[2]!=null?+f[2]:null,reb:g&&f[3]!==''&&f[3]!=null?+f[3]:null,ast:g&&f[4]!==''&&f[4]!=null?+f[4]:null,stl:g&&f[5]!=null&&f[5]!==''?+f[5]:null,blk:g&&f[6]!=null&&f[6]!==''?+f[6]:null}});
+    H2H[norm(f[0])]={g:g,pts:g&&f[2]!==''&&f[2]!=null?+f[2]:null,reb:g&&f[3]!==''&&f[3]!=null?+f[3]:null,ast:g&&f[4]!==''&&f[4]!=null?+f[4]:null,stl:g&&f[5]!=null&&f[5]!==''?+f[5]:null,blk:g&&f[6]!=null&&f[6]!==''?+f[6]:null,tpm:g&&f[7]!=null&&f[7]!==''?+f[7]:null,adj:+f[8]||0}});
 }
 function h2hFor(p,st){
   var h=CUSTOM&&!CUSTOM.today?anyH2H(p):H2H[norm(p.n)];if(!h)return null;if(!h.g)return {g:0,v:null};
-  var a=h.pts,r=h.reb,s=h.ast,v={pts:a,reb:r,ast:s,pra:a!=null&&r!=null&&s!=null?a+r+s:null,pr:a!=null&&r!=null?a+r:null,pa:a!=null&&s!=null?a+s:null,ra:r!=null&&s!=null?r+s:null,tpm:null,stl:h.stl,blk:h.blk,sb:h.stl!=null&&h.blk!=null?h.stl+h.blk:null}[st];
-  return {g:h.g,v:v==null?null:Math.round(v*10)/10};
+  var a=h.pts,r=h.reb,s=h.ast,v={pts:a,reb:r,ast:s,pra:a!=null&&r!=null&&s!=null?a+r+s:null,pr:a!=null&&r!=null?a+r:null,pa:a!=null&&s!=null?a+s:null,ra:r!=null&&s!=null?r+s:null,tpm:h.tpm!=null?h.tpm:null,stl:h.stl,blk:h.blk,sb:h.stl!=null&&h.blk!=null?h.stl+h.blk:null}[st];
+  return {g:h.g,adj:h.adj||0,v:v==null?null:Math.round(v*10)/10};
 }
 function h2hText(p,st){var h=h2hFor(p,st);if(!h)return '';if(!h.g||h.v==null)return 'N/A';return h.v.toFixed(1)+' ('+h.g+')'}
 /* a regular who has no Underdog line at all, on a team whose lines are posted, is treated as out */
@@ -1370,7 +1372,7 @@ function setBook0(u){
 function slateInput(p,st){
   var g=gameFor(p.t),opp=g?(g.home===p.t?g.away:g.home):'',me=(slate.teams||{})[p.t]||{},u=udFor(p,st),ck=calibration(card).k;
   return {p_name:p.n,p_opp:opp,dvp:dvpFor(p,st,opp),stat:st,seasonAvg:statAvg(p,st).toFixed(1),seasonMin:p.m,recent:recentFor(p,st).recent,recentMin:recentFor(p,st).min,oppRank:oppRankFor(p,st,opp),
-    total:g&&g.total!=null?g.total:'',spread:g&&g.spread!=null?(g.home===p.t?g.spread:-g.spread):'',teamPPG:me.ppg!=null?me.ppg:'',b2b:!!me.b2b,games:p.g,calK:ck===null?'':ck,boost:boostFor(p,st,autoSet(p))||'',h2hAvg:(function(){var hh=h2hFor(p,st);return hh&&hh.g&&hh.v!=null?hh.v:''})(),h2hGames:(function(){var hh=h2hFor(p,st);return hh&&hh.g&&hh.v!=null?hh.g:''})(),
+    total:g&&g.total!=null?g.total:'',spread:g&&g.spread!=null?(g.home===p.t?g.spread:-g.spread):'',teamPPG:me.ppg!=null?me.ppg:'',b2b:!!me.b2b,games:p.g,calK:ck===null?'':ck,boost:boostFor(p,st,autoSet(p))||'',h2hAvg:(function(){var hh=h2hFor(p,st);return hh&&hh.g&&hh.v!=null?hh.v:''})(),h2hGames:(function(){var hh=h2hFor(p,st);return hh&&hh.g&&hh.v!=null?hh.g:''})(),h2hAdj:(function(){var hh=h2hFor(p,st);return hh&&hh.adj?hh.adj:0})(),
     books:(u?[{name:BK(),line:u.line,over:m2a(u.hi),under:m2a(u.lo)}]:[]).concat(otherBooks(p,st))};
 }
 function computeBoard(){
@@ -1382,7 +1384,7 @@ function computeBoard(){
       var r=evaluate(slateInput(p,st),2000);if(r.error||!r.best)return;
       var b=r.best,mult=b.side==='OVER'?u.hi:u.lo;if(!(mult>1))return;
       var fo=(u.hi>1&&u.lo>1)?(1/u.hi)/(1/u.hi+1/u.lo):1/mult,fair=b.side==='OVER'?fo:1-fo,hit=hitsFor(p,st,b.side,u.line);
-      udRows.push({h:h2hText(p,st),n:p.n,t:p.t,st:st,side:b.side,line:u.line,mult:mult,hi:u.hi,lo:u.lo,p:b.pModel,need:1/mult,fair:fair,fe:(b.pModel-fair)*100,edge:(b.pModel-1/mult)*100,proj:r.proj,hits:hit,pos:p.pos||''});
+      udRows.push({h:h2hText(p,st),n:p.n,t:p.t,st:st,side:b.side,line:u.line,mult:mult,hi:u.hi,lo:u.lo,p:b.pModel,need:1/mult,fair:fair,fe:(b.pModel-fair)*100,ev:(b.pModel*mult-1)*100,edge:(b.pModel-1/mult)*100,proj:r.proj,hits:hit,pos:p.pos||''});
     });
   });
   udRows.sort(function(a,b){return b.edge-a.edge});
@@ -1412,7 +1414,7 @@ function reasonFor(p,r,g){
   var rc=recentFor(p,r.st);if(rc.recent){var a=rc.recent.split(',').map(Number),av=a.reduce(function(x,y){return x+y},0)/a.length,m=(over?av-r.line:r.line-av)/r.line;
     if(m>=.06)best={m:m,t:'Averaging '+av.toFixed(1)+' '+st+' over his last '+a.length}}
   var opp=g?(g.home===p.t?g.away:g.home):'',d=opp&&dvpFor(p,r.st,opp);
-  if(d){var m2=over?d.ratio-1:1-d.ratio;if(m2>=.04)best={m:m2,t:opp+' allows '+d.v.toFixed(1)+' '+st+' to '+({PG:'point guards',SG:'shooting guards',SF:'small forwards',PF:'power forwards',C:'centers'}[d.pos]||d.pos+'s')+', '+Math.round(Math.abs(d.ratio-1)*100)+'% '+(d.ratio>1?'above':'below')+' average'}}
+  if(d){var m2=over?d.ratio-1:1-d.ratio;if(m2>=.04)best={m:m2,t:opp+' allows '+d.v.toFixed(1)+' '+st+' to '+String(d.pos).toLowerCase()+', '+Math.round(Math.abs(d.ratio-1)*100)+'% '+(d.ratio>1?'above':'below')+' average'}}
   return best?best.t:'Projects '+r.proj.toFixed(1)+' against a '+r.line+' line';
 }
 /* live result stamps on the Top 5 cards */
@@ -1550,35 +1552,35 @@ function renderBoard(){
   box.hidden=false;renderNbaTop();
   var have={};udRows.forEach(function(r){have[r.st]=1});
   var players={};udRows.forEach(function(r){players[r.n]=1});
-  var big=udRows.filter(function(r){return r.fe>=5}).length;
+  var big=udRows.filter(function(r){return r.ev>=5}).length;
   $('udDay').textContent=(slate&&slate.label?String(slate.label).replace(/\.$/,''):'Tonight')+' slate';
-  $('udStatus').innerHTML='As of <b>'+esc(udMeta.updated||'')+'</b><br>'+esc(BK())+' lines · '+Object.keys(players).length+' players · '+big+' edges of 5+ pts';
+  $('udStatus').innerHTML='As of <b>'+esc(udMeta.updated||'')+'</b><br>'+esc(BK())+' lines · '+Object.keys(players).length+' players · '+big+' plays at +5% EV or better';
   $('udFilters').innerHTML=[['all','All'],['OVER','Overs'],['UNDER','Unders'],['hot','Hit 7/10+']].map(function(c){return '<button type="button" data-uside="'+c[0]+'" aria-pressed="'+(udSide===c[0])+'">'+c[1]+'</button>'}).join('')+'<span class="sep"></span>'+
     ['all'].concat(UDSTATS.filter(function(s){return have[s]})).map(function(s){return '<button type="button" data-udf="'+s+'" aria-pressed="'+(udFilter===s)+'">'+(s==='all'?'Every prop':esc(STATS[s].short||STATS[s].name))+'</button>'}).join('');
   var ok=function(r){return (udFilter==='all'||r.st===udFilter)&&(udSide==='all'||(udSide==='hot'?r.hits&&r.hits.h>=7:r.side===udSide))};
-  var best=[],seen={};udRows.filter(ok).slice().sort(function(a,b){return b.fe-a.fe}).forEach(function(r){if(seen[r.n]||r.fe<=0)return;seen[r.n]=1;best.push(r)});
+  var best=[],seen={};udRows.filter(ok).slice().sort(function(a,b){return b.ev-a.ev}).forEach(function(r){if(seen[r.n]||r.ev<=0)return;seen[r.n]=1;best.push(r)});
   best=best.slice(0,15);
   if(!udSel||!udRows.some(function(r){return r.n===udSel}))udSel=best.length?best[0].n:null;
-  $('udList').innerHTML=best.length?best.map(function(r){return '<button type="button" class="ep-row" data-usel="'+esc(r.n)+'" aria-pressed="'+(r.n===udSel)+'">'+epChip(r.t)+'<span class="ep-rb"><span class="ep-rn" style="display:block">'+esc(r.n)+'</span><span class="ep-rp" style="display:block">'+epPick(r)+'</span><span class="ep-rs" style="display:block"><b>DK '+epAm(r.mult)+'</b> · fair '+Math.round(r.fair*100)+'%'+(r.hits&&r.hits.n?' · hit '+r.hits.h+' of last '+r.hits.n:'')+'</span></span><span class="ep-re"><b>+'+Math.round(r.fe)+'</b><small>pts vs fair</small></span></button>'}).join(''):'<p class="ep-empty">No line in this view clears the fair price.</p>';
+  $('udList').innerHTML=best.length?best.map(function(r){return '<button type="button" class="ep-row" data-usel="'+esc(r.n)+'" aria-pressed="'+(r.n===udSel)+'">'+epChip(r.t)+'<span class="ep-rb"><span class="ep-rn" style="display:block">'+esc(r.n)+'</span><span class="ep-rp" style="display:block">'+epPick(r)+'</span><span class="ep-rs" style="display:block"><b>DK '+epAm(r.mult)+'</b> · fair '+Math.round(r.fair*100)+'%'+(r.hits&&r.hits.n?' · hit '+r.hits.h+' of last '+r.hits.n:'')+'</span></span><span class="ep-re"><b>+'+r.ev.toFixed(1)+'%</b><small>EV</small></span></button>'}).join(''):'<p class="ep-empty">No +EV line in this view.</p>';
   renderEpPlayer();
 }
 function renderEpPlayer(){
   var box=$('udPlayer');if(!udSel){box.innerHTML='<p class="ep-empty">Pick a player.</p>';return}
   var mine=udRows.filter(function(r){return r.n===udSel}),p=findPlayer(udSel)||{n:udSel,t:mine[0]&&mine[0].t};
   var order=['pts','reb','ast','tpm','pr','pa','ra','pra','stl','blk','sb'];mine.sort(function(a,b){return order.indexOf(a.st)-order.indexOf(b.st)});
-  var top=mine.slice().sort(function(a,b){return b.fe-a.fe})[0],c=TCOL[p.t]||['6d28d9','ffffff'],j=JERSEY[udSel];
+  var top=mine.slice().sort(function(a,b){return b.ev-a.ev})[0],c=TCOL[p.t]||['6d28d9','ffffff'],j=JERSEY[udSel];
   var hv=top.hits||{v:[],h:0,n:0},mx=Math.max.apply(null,hv.v.concat([top.line*1.6,1]));
   var bars=hv.v.map(function(v){return '<div class="ep-bar'+((top.side==='OVER'?v>top.line:v<top.line)?' ok':'')+'" style="height:'+Math.max(3,Math.round(v/mx*100))+'%"><i>'+(Math.round(v*10)/10)+'</i></div>'}).join('');
   var tabs=[['all','Every market']].concat(mine.map(function(r){return [r.st,STATS[r.st].short||STATS[r.st].name]}));
   if(udTab!=='all'&&!mine.some(function(r){return r.st===udTab}))udTab='all';
   var rows=mine.filter(function(r){return udTab==='all'||r.st===udTab});
-  var pos=top.fe>0;
+  var pos=top.ev>0;
   box.innerHTML='<div class="ep-ph"><div class="ep-jn" style="background:#'+c[0]+';color:#'+c[1]+';border-color:#'+c[1]+'">'+esc(j!=null&&j!==''?j:p.t)+'</div><div><h3>'+esc(udSel)+'</h3><p>'+esc(p.t)+' · '+esc(epGame(p.t))+(p.pos?' · '+esc(p.pos):'')+'</p></div></div>'+
-    '<div class="ep-hero'+(pos?'':' neg')+'"><div style="flex:1;min-width:220px"><div class="k">'+(pos?'HIS BEST EDGE':'NO EDGE ON HIS LINES')+'</div><div class="v">'+(top.side==='OVER'?'Over ':'Under ')+top.line+' '+esc(STATS[top.st].name)+' · DK '+epAm(top.mult)+'</div><div class="d">Model '+Math.round(top.p*100)+'% vs fair '+Math.round(top.fair*100)+'% · projects '+top.proj.toFixed(1)+(hv.n?' · cleared it in '+hv.h+' of his last '+hv.n:'')+'</div></div>'+
-    (bars?'<div class="ep-bars" aria-label="Last 10 games">'+bars+'</div>':'')+'<div class="big"><b>'+(pos?'+':'')+Math.round(top.fe)+'</b><small>pts vs fair</small></div></div>'+
+    '<div class="ep-hero'+(pos?'':' neg')+'"><div style="flex:1;min-width:220px"><div class="k">'+(pos?'HIS BEST +EV':'NO +EV ON HIS LINES')+'</div><div class="v">'+(top.side==='OVER'?'Over ':'Under ')+top.line+' '+esc(STATS[top.st].name)+' · DK '+epAm(top.mult)+'</div><div class="d">Model '+Math.round(top.p*100)+'% vs fair '+Math.round(top.fair*100)+'% · projects '+top.proj.toFixed(1)+(hv.n?' · cleared it in '+hv.h+' of his last '+hv.n:'')+'</div></div>'+
+    (bars?'<div class="ep-bars" aria-label="Last 10 games">'+bars+'</div>':'')+'<div class="big"><b>'+(pos?'+':'')+top.ev.toFixed(1)+'%</b><small>expected value</small></div></div>'+
     '<div class="ep-tabs">'+tabs.map(function(t){return '<button type="button" data-utab="'+t[0]+'" aria-pressed="'+(udTab===t[0])+'">'+esc(t[1])+'</button>'}).join('')+'</div>'+
-    '<div class="ep-tw"><table><thead><tr><th>Market</th><th>Line</th><th>DK over / under</th><th>Fair over</th><th>Model</th><th>Proj</th><th>Last 10</th><th>Edge</th><th></th></tr></thead><tbody>'+
-    rows.map(function(r){var fo=r.side==='OVER'?r.fair:1-r.fair;return '<tr class="'+(r.fe>=8?'hot':'')+'"><td class="mk">'+esc(STATS[r.st].short||STATS[r.st].name)+'</td><td>'+r.line+'</td><td>'+epAm(r.hi)+' / '+epAm(r.lo)+'</td><td>'+Math.round(fo*100)+'%</td><td><span class="'+(r.side==='OVER'?'ep-ov':'ep-un')+'">'+r.side[0]+'</span> '+Math.round(r.p*100)+'%</td><td>'+r.proj.toFixed(1)+'</td><td>'+(r.hits&&r.hits.n?r.hits.h+'/'+r.hits.n:'–')+'</td><td class="'+(r.fe>0?'pos':'neg')+'">'+(r.fe>0?'+':'−')+Math.abs(Math.round(r.fe))+'</td><td><button type="button" class="sm ghost" data-udp="'+esc(r.n)+'" data-uds="'+r.st+'">Open</button></td></tr>'}).join('')+'</tbody></table></div>';
+    '<div class="ep-tw"><table><thead><tr><th>Market</th><th>Line</th><th>DK over / under</th><th>Fair over</th><th>Model</th><th>Proj</th><th>Last 10</th><th>+EV</th><th></th></tr></thead><tbody>'+
+    rows.map(function(r){var fo=r.side==='OVER'?r.fair:1-r.fair;return '<tr class="'+(r.ev>=8?'hot':'')+'"><td class="mk">'+esc(STATS[r.st].short||STATS[r.st].name)+'</td><td>'+r.line+'</td><td>'+epAm(r.hi)+' / '+epAm(r.lo)+'</td><td>'+Math.round(fo*100)+'%</td><td><span class="'+(r.side==='OVER'?'ep-ov':'ep-un')+'">'+r.side[0]+'</span> '+Math.round(r.p*100)+'%</td><td>'+r.proj.toFixed(1)+'</td><td>'+(r.hits&&r.hits.n?r.hits.h+'/'+r.hits.n:'–')+'</td><td class="'+(r.ev>0?'pos':'neg')+'">'+(r.ev>0?'+':'−')+Math.abs(r.ev).toFixed(1)+'%</td><td><button type="button" class="sm ghost" data-udp="'+esc(r.n)+'" data-uds="'+r.st+'">Open</button></td></tr>'}).join('')+'</tbody></table></div>';
 }
 $('udBoard').addEventListener('click',function(e){
   var t=e.target.closest('button');if(!t)return;
@@ -1663,8 +1665,9 @@ function renderL10(){
 }
 /* ---------- matchup context: teammates out, defense vs position (from this season's box scores) ---------- */
 var SPLIT=null;try{SPLIT=JSON.parse(document.getElementById('splitdata').textContent)}catch(e){SPLIT=null}
-var POSN=['','PG','SG','SF','PF','C'],POSL=['','point guards','shooting guards','small forwards','power forwards','centers'];
-function posNum(p){return {PG:1,SG:2,SF:3,PF:4,C:5}[String(p&&p.p||'').split('-')[0]]||0}
+var POSN={G:'Guards',F:'Forwards',C:'Centers'},POSL={G:'guards',F:'forwards',C:'centers'},GROUPS=['G','F','C'];
+/* defense vs position works in three groups: guards (PG/SG), forwards (SF/PF), centers */
+function posNum(p){return {PG:'G',SG:'G',G:'G',SF:'F',PF:'F',F:'F',C:'C'}[String(p&&p.p||'').split('-')[0]]||''}
 function gstat(g,st){var a=g[1],r=g[2],s=g[3],l=g[5]||0,b=g[6]||0;return {pts:a,reb:r,ast:s,tpm:g[4],pra:a+r+s,pr:a+r,pa:a+s,ra:r+s,stl:l,blk:b,sb:l+b}[st]}
 function dvpVal(t,pos,st){var r=SPLIT&&SPLIT.dvp[t]&&SPLIT.dvp[t][pos];if(!r)return null;var a=r[0],b=r[1],c=r[2],d=r[3],l=r[4],k=r[5];return {pts:a,reb:b,ast:c,tpm:d,pra:a+b+c,pr:a+b,pa:a+c,ra:b+c,stl:l,blk:k,sb:l!=null&&k!=null?l+k:undefined}[st]}
 function dvpRank(t,pos,st){
@@ -1720,13 +1723,13 @@ function renderCtx(){
   /* defense vs position */
   var opp=String($('p_opp').value||'').toUpperCase();if(!SPLIT.dvp[opp]){var g=gameFor(p.t);opp=g?(g.home===p.t?g.away:g.home):''}
   var me=posNum(p);
-  h+='<span class="bkh">'+(opp?esc(opp)+' defense by position':'Defense by position')+' <small>What opponents at each position have put up against them per game this season, ranked across all 30 teams. 1st = allows the most</small></span>';
+  h+='<span class="bkh">'+(opp?esc(opp)+' defense vs position':'Defense vs position')+' <small>What guards, forwards and centers have put up against them per game this season, ranked across all 30 teams. 1st = allows the most</small></span>';
   if(!opp||!SPLIT.dvp[opp])h+='<p class="notes" style="padding:0">Pick an opponent to see this.</p>';
   else{
-    if(me){var R=dvpRank(opp,me,st);h+='<p class="notes" style="padding:0;color:var(--ink)">'+esc(opp)+' allows <b>'+R.v.toFixed(1)+' '+esc(STATS[st].name.toLowerCase())+'</b> a game to '+POSL[me]+' ('+esc(p.n)+' is listed '+POSN[me]+'), the <b style="color:'+(R.rank<=10?'var(--good)':R.rank>=21?'var(--bad)':'var(--ink)')+'">'+ordn(R.rank)+'-most</b> in the NBA. League average: '+R.avg.toFixed(1)+'.</p>'}
+    if(me&&dvpRank(opp,me,st)){var R=dvpRank(opp,me,st);h+='<p class="notes" style="padding:0;color:var(--ink)">'+esc(opp)+' allows <b>'+R.v.toFixed(1)+' '+esc(STATS[st].name.toLowerCase())+'</b> a game to '+POSL[me]+' ('+esc(p.n)+' plays with the '+POSL[me]+'), the <b style="color:'+(R.rank<=10?'var(--good)':R.rank>=21?'var(--bad)':'var(--ink)')+'">'+ordn(R.rank)+'-most</b> in the NBA. League average: '+R.avg.toFixed(1)+'.</p>'}
     h+='<div class="tw"><table><thead><tr><th>Position</th><th class="n">Allowed per game</th><th class="n">League avg</th><th class="n">Rank</th></tr></thead><tbody>'+
-      [1,2,3,4,5].map(function(k){var R=dvpRank(opp,k,st);return '<tr'+(k===me?' class="best"':'')+'><td>'+POSN[k]+(k===me?' <small style="color:var(--accent)">his position</small>':'')+'</td><td class="n">'+R.v.toFixed(1)+'</td><td class="n">'+R.avg.toFixed(1)+'</td><td class="n" style="color:'+(R.rank<=10?'var(--good)':R.rank>=21?'var(--bad)':'var(--ink)')+'">'+ordn(R.rank)+'</td></tr>'}).join('')+
-      '</tbody></table></div><p class="notes" style="padding:0">Green = top-10 most allowed (a soft matchup for overs), red = bottom 10. Positions are Basketball-Reference\'s.</p>';
+      GROUPS.map(function(k){var R=dvpRank(opp,k,st);if(!R)return '';return '<tr'+(k===me?' class="best"':'')+'><td>'+POSN[k]+(k===me?' <small style="color:var(--accent)">his group</small>':'')+'</td><td class="n">'+R.v.toFixed(1)+'</td><td class="n">'+R.avg.toFixed(1)+'</td><td class="n" style="color:'+(R.rank<=10?'var(--good)':R.rank>=21?'var(--bad)':'var(--ink)')+'">'+ordn(R.rank)+'</td></tr>'}).join('')+
+      '</tbody></table></div><p class="notes" style="padding:0">Green = top-10 most allowed (a soft matchup for overs), red = bottom 10. Guards are PG/SG, forwards SF/PF, from Basketball-Reference positions.</p>';
   }
   box.innerHTML=h;
 }

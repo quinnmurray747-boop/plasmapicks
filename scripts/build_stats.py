@@ -50,9 +50,12 @@ def splits(d):
             a=pl.setdefault(r['name'],[0]*len(gm)); a[gi[r.game_id]]=[int(round(r.minutes)),int(r.points),int(r.rebounds),int(r.assists),int(r.three_point_field_goals_made),int(r.steals),int(r.blocks)]
         logs[t]={'g':[[x.strftime('%m-%d'),o,'@' if h=='away' else 'v'] for x,o,h in zip(gm.date,gm.op,gm.home_away)],'p':pl}
     cols=['points','rebounds','assists','three_point_field_goals_made','steals','blocks']
-    gp=P.groupby(['op','game_id','pos'])[cols].sum().reset_index(); ng=d.groupby('tm').game_id.nunique(); dvp={}
+    # defense vs position group: guards (PG/SG), forwards (SF/PF), centers. Bigger samples than five slots, and
+    # it matches how teams actually defend (switching guards, swapping forwards).
+    P=P.assign(grp=P.pos.map({1:'G',2:'G',3:'F',4:'F',5:'C'}).fillna('F'))
+    gp=P.groupby(['op','game_id','grp'])[cols].sum().reset_index(); ng=d.groupby('tm').game_id.nunique(); dvp={}
     for t in ng.index:
-        x=gp[gp.op==t]; dvp[t]={p:[round(float(v),2) for v in x[x.pos==p][cols].sum()/ng[t]] for p in range(1,6)}
+        x=gp[gp.op==t]; dvp[t]={g:[round(float(v),2) for v in x[x.grp==g][cols].sum()/ng[t]] for g in ('G','F','C')}
         dvp[t]['n']=int(ng[t])
     return {'asof':str(d.date.max()),'games':int(d.game_id.nunique()),'logs':logs,'dvp':dvp}
 
@@ -63,30 +66,71 @@ if __name__=='__main__':
     for n in ['Tyrese Maxey','Scottie Barnes','Alperen Şengün','Kyle Kuzma']:
         print([x for x in ps.split(';') if x.startswith(n)])
 
+H2HCOLS=['points','rebounds','assists','steals','blocks','three_point_field_goals_made']
+def boost_adjusted(hist):
+    """Takes the role boost back out of every game a player played while a key teammate sat.
+    Key teammate: 15+ points, or 28+ minutes and 10+ points, a game for that team that season (5+ games). The missing production is
+    shared out the same way the engine's role boost does it: about half goes to the players who did play, in
+    proportion to their share of the team's output, so a game with a star out counts for what it would have been."""
+    P=hist[hist.played].copy()
+    if 'season' not in P: P['season']=0
+    av=P.groupby(['season','tm','name']).agg(gp=('game_id','nunique'),pts=('points','mean'),mn=('minutes','mean'),
+        **{c:(c,'mean') for c in H2HCOLS if c!='points'}).reset_index()
+    key=av[(av.gp>=5)&((av.pts>=15)|((av.mn>=28)&(av.pts>=10)))]
+    team=P.groupby(['season','tm','game_id'])[H2HCOLS].sum().reset_index().groupby(['season','tm'])[H2HCOLS].mean()
+    games=P[['season','tm','game_id','date']].drop_duplicates(['tm','game_id'])
+    played=P.groupby(['tm','game_id']).name.apply(set)
+    rows=[]
+    for (se,tm),k in key.groupby(['season','tm']):
+        if (se,tm) not in team.index: continue
+        tt=team.loc[(se,tm)]; kk=k.set_index('name')
+        gs=games[(games.season==se)&(games.tm==tm)]
+        # a key player who had not joined yet / had left is not "missing": only count games between his first and last for this team
+        span=P[(P.season==se)&(P.tm==tm)&(P.name.isin(kk.index))].groupby('name').date.agg(['min','max'])
+        for _,g in gs.iterrows():
+            on=played.get((tm,g.game_id),set())
+            miss=[n for n in kk.index if n not in on and n in span.index and span.loc[n,'min']<=g.date<=span.loc[n,'max']]
+            if not miss: continue
+            r={'tm':tm,'game_id':g.game_id,'nmiss':len(miss)}
+            for c in H2HCOLS:
+                m=float(kk.loc[miss,'pts' if c=='points' else c].sum()); base=float(tt[c])
+                r['b_'+c]=min(.3,.5*m/max(base-m,1e-6)) if base>m else .3
+            rows.append(r)
+    if not rows:
+        for c in H2HCOLS: P['a_'+c]=P[c]
+        P['boosted']=False; return P
+    B=pd.DataFrame(rows)
+    P=P.merge(B,on=['tm','game_id'],how='left')
+    for c in H2HCOLS: P['a_'+c]=P[c]/(1+P['b_'+c].fillna(0))
+    P['boosted']=P.nmiss.fillna(0)>0
+    return P
+
+def _h2hrow(m):
+    return f"{len(m)}|{m.a_points.mean():.1f}|{m.a_rebounds.mean():.1f}|{m.a_assists.mean():.1f}|{m.a_steals.mean():.2f}|{m.a_blocks.mean():.2f}|{m.a_three_point_field_goals_made.mean():.2f}|{int(m.boosted.sum())}"
+
 def h2h(hist, games):
     """Each player's last 10 regular-season games against tonight's opponent (any team he played for).
     hist: load() frames for this season and earlier ones, concatenated. Returns 'name|g|pts|reb|ast;...'"""
     opp={}
     for g in games: opp[g[0]]=g[1]; opp[g[1]]=g[0]
-    P=hist[hist.played].sort_values('date')
+    P=(hist if 'a_points' in hist else boost_adjusted(hist)).sort_values('date')
     cur=P.groupby('name').tail(1).set_index('name')['tm']          # each player's current team
     out=[]
     for n,t in cur.items():
         if t not in opp: continue
         m=P[(P.name==n)&(P.op==opp[t])].tail(10)
         if m.empty: out.append(f'{n}|0'); continue
-        out.append(f"{n}|{len(m)}|{m.points.mean():.1f}|{m.rebounds.mean():.1f}|{m.assists.mean():.1f}|{m.steals.mean():.2f}|{m.blocks.mean():.2f}")
+        out.append(f"{n}|{_h2hrow(m)}")
     return ';'.join(out)
 
 def h2h_all(hist):
     """Every player's last 10 regular-season games against each opponent (any team he played for), for the any-game engine.
     {name: {OPP: 'g|pts|reb|ast|stl|blk'}}"""
-    P=hist[hist.played].sort_values('date')
-    cur=set(P[P.season==P.season.max()].name) if 'season' in P else set(P.name)
+    P=(hist if 'a_points' in hist else boost_adjusted(hist)).sort_values('date')
+    cur=set(P[P.season==P.season.max()].name)
     P=P[P.name.isin(cur)].groupby(['name','op']).tail(10)
-    a=P.groupby(['name','op']).agg(g=('points','size'),pts=('points','mean'),reb=('rebounds','mean'),ast=('assists','mean'),stl=('steals','mean'),blk=('blocks','mean'))
     out={}
-    for (n,o),r in a.iterrows(): out.setdefault(n,{})[o]=f"{int(r.g)}|{r.pts:.1f}|{r.reb:.1f}|{r.ast:.1f}|{r.stl:.2f}|{r.blk:.2f}"
+    for (n,o),m in P.groupby(['name','op']): out.setdefault(n,{})[o]=_h2hrow(m)
     return out
 
 def looks(d):
