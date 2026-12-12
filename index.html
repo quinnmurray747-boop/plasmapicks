@@ -677,7 +677,7 @@ body:not(.vhome) .hm{display:none!important}
 .pitch{display:none!important}
 body.vhome .wrap>*:not(.topbar):not(.hm):not(#nbaTop5):not(#units){display:none!important}
 body.vhome .wrap{display:flex;flex-direction:column}
-body.vhome .topbar{order:0}body.vhome #homeA{order:1}body.vhome #nbaTop5{order:2;margin-top:28px}body.vhome #units{order:3;margin-top:18px}body.vhome #homeB{order:4}
+body.vhome .topbar{order:0}body.vhome #hdrProps{display:none!important}body.vhome #homeA{order:1}body.vhome #nbaTop5{order:2;margin-top:28px}body.vhome #units{order:3;margin-top:18px}body.vhome #homeB{order:4}
 .hm{--hd:"Bricolage Grotesque","Inter",system-ui,sans-serif;--tx:"DM Sans","Inter",system-ui,sans-serif;font-family:var(--tx);color:var(--ink)}
 .hm h1,.hm h2,.hm h3{font-family:var(--hd);font-style:normal;letter-spacing:-.02em;margin:0;text-wrap:balance}
 .hm h1{font-size:clamp(36px,6vw,68px);line-height:1.02;font-weight:800}
@@ -806,6 +806,15 @@ body.vhome .topbar{order:0}body.vhome #homeA{order:1}body.vhome #nbaTop5{order:2
   .hm-bt,.hm-br{grid-template-columns:1fr 64px 52px 58px;gap:6px}
   .hm-tiles b{font-size:18px}
 }
+.evtop{--hd:"Bricolage Grotesque","Inter",system-ui,sans-serif;--tx:"DM Sans","Inter",system-ui,sans-serif;font-family:var(--tx);display:grid;grid-template-columns:1.1fr 1fr;gap:10px 28px;align-items:start}
+.evtop .hm-ct{grid-column:1/-1}.evtop .hm-pl{margin:4px 0 0}.evtop .hm-hit,.evtop .hm-foot{margin-top:0}
+@media(max-width:900px){.evtop{grid-template-columns:1fr}}
+.hm-tp{display:flex;align-items:center;gap:12px;border:1px solid rgba(192,132,252,.16);border-radius:14px;padding:12px;margin-top:10px;background:rgba(255,255,255,.02)}
+.hm-tp .hm-jn{width:44px;height:44px;border-radius:12px;font-size:16px}
+.hm-tp>span:nth-child(2){flex:1;min-width:0}
+.hm-tp b{display:block;font-size:16px}.hm-tp small{color:#b4a8d4;font-size:13px}
+.hm-tp em{font-style:normal;font-family:var(--mono);font-size:13px;font-weight:700;border-radius:8px;padding:5px 9px;background:rgba(192,132,252,.14);color:#d8b4fe;white-space:nowrap}
+.hm-tp em.W{background:#4ade8022;color:#4ade80}.hm-tp em.L{background:#fb718522;color:#fb7185}
 /* top bar: wordmark logo, section tabs, CTA */
 .topbar .bannerbrand{display:none!important}
 .pp-logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:"Bricolage Grotesque","Inter",sans-serif;font-weight:800;font-size:22px;letter-spacing:-.02em;flex:none}
@@ -848,7 +857,7 @@ body.vhome .topbar{order:0}body.vhome #homeA{order:1}body.vhome #nbaTop5{order:2
       <div class="hm-ctas"><button type="button" class="hm-btn" data-go="board">Open Tonight's +EV Board</button><a class="hm-btn ghost" href="https://discord.gg/JGDGrSrNk" target="_blank" rel="noopener noreferrer">Join Premium Discord</a></div>
       <p class="hm-small">Free daily props and cheat sheets in our Discord. Every Top Play is tracked in public: <span id="hmRec2">–</span>.</p>
     </div>
-    <div class="hm-card" id="hmLive"><p class="hm-empty">Loading tonight's best +EV play…</p></div>
+    <div class="hm-card" id="hmLive"><p class="hm-empty">Loading today's Top Plays…</p></div>
   </div>
 </section>
 <section class="hm hmB" id="homeB">
@@ -1046,6 +1055,7 @@ body.vhome .topbar{order:0}body.vhome #homeA{order:1}body.vhome #nbaTop5{order:2
   <div class="ep-top"><img src="logo-128.png" alt="" width="54" height="54"><h2>PLASMA<span>PICKS</span> +EV PANEL</h2><span class="ep-pill" id="udDay"></span><div class="ep-asof" id="udStatus"></div></div>
   <div class="ep-filters" id="udFilters"></div>
   <p class="ep-legend"><b>+EV</b> = expected value: what the bet is worth on average at <span class="bkname">DraftKings</span>' price, using our model's chance. <b>+5%</b> means a $100 bet is worth $5 more than it costs over the long run. The model is built on matchup vs position first, history vs the opponent second (with games a key teammate missed adjusted), role boosts third, and a simulated game script for the scoring environment. Estimates, not guarantees.</p>
+  <div class="hm-card evtop" id="evTop" hidden></div>
   <div class="ep-main">
     <div class="ep-card"><div class="ep-ct">BEST +EV ON THE BOARD</div><p class="ep-sub">Green number is the expected value of the bet at the posted price. Hit rate is the last 10 games at tonight's line. Tap a player to see every market.</p><div id="udList"></div></div>
     <div class="ep-card" id="udPlayer"></div>
@@ -1841,19 +1851,26 @@ function renderHome(){
     '<span class="hm-units">UNITS WON<b>'+(u>=0?'+':'−')+Math.abs(u).toFixed(2)+'u</b></span>'+
     '<div class="hm-grid">'+seq.slice(-36).map(function(s){return '<i class="'+s+'"></i>'}).join('')+'</div>'+
     '<div class="hm-wl"><span><i></i>Wins <b>'+w+'</b></span><span><i class="l"></i>Losses <b>'+l+'</b></span></div>';
+  var tp=(FBTOP&&FBTOP.picks&&FBTOP.picks.length?FBTOP.picks:(window.__top5||[])).filter(function(x){return x.staff||!window.__modelPicks});
+  if(!tp.length)$('hmLive').innerHTML='<div class="hm-ct"><span class="hm-live"><i></i>Today\'s Top Plays</span></div><p class="hm-empty" style="margin-top:14px">Today\'s Top Plays post here once they\'re set.</p>';
+  else $('hmLive').innerHTML='<div class="hm-ct"><span class="hm-live"><i></i>Today\'s Top Plays</span><span class="hm-ev">'+tp.length+' plays</span></div>'+tp.map(function(x){
+      var c=TCOL[x.t]||['6d28d9','ffffff'],j=JERSEY[x.n],st=STATS[x.st]?STATS[x.st].name:(x.stname||x.st),r=x.result,
+        res=r==='W'?'<em class="W">Win'+(x.actual!=null?' · '+x.actual:'')+'</em>':r==='L'?'<em class="L">Loss'+(x.actual!=null?' · '+x.actual:'')+'</em>':r==='P'?'<em>Push</em>':r==='V'?'<em>Reboot</em>':x.live?'<em>Live · '+x.actual+'</em>':'<em>'+(x.mult>1?epAm(x.mult):'')+'</em>';
+      return '<div class="hm-tp"><span class="hm-jn" style="background:#'+c[0]+';color:#'+c[1]+';border-color:#'+c[1]+'">'+esc(j!=null&&j!==''?j:x.t)+'</span><span><b>'+esc(x.n)+'</b><small>'+(x.side==='OVER'?'Over ':'Under ')+x.line+' '+esc(st)+' · '+esc(x.t)+'</small></span>'+res+'</div>'}).join('')+
+    '<p class="hm-foot" style="font-family:var(--tx);color:#8f84ad;font-size:12.5px">Posted before tip, graded live from the box score.</p>';
   var rows=(udRows||[]).filter(function(r){return r.ev>0&&r.st!=='stl'&&r.st!=='blk'&&r.st!=='sb'}).slice().sort(function(a,b){return b.ev-a.ev}),seen={},best=[];
   rows.forEach(function(r){if(!seen[r.n]){seen[r.n]=1;best.push(r)}});
-  if(!best.length){$('hmLive').innerHTML='<p class="hm-empty">Tonight\'s +EV plays appear here once DraftKings posts lines.</p>';$('hmBoard').innerHTML='<p class="hm-empty">Tonight\'s board loads once lines are posted.</p>';return}
+  if(!best.length){$('hmBoard').innerHTML='<p class="hm-empty">Tonight\'s board loads once lines are posted.</p>';return}
   var top=best[0],p=findPlayer(top.n)||{n:top.n,t:top.t},c=TCOL[top.t]||['6d28d9','ffffff'],j=JERSEY[top.n],g=gameFor(top.t);
   var lg=SPLIT&&logFor(p),all=[];if(lg)lg.me.forEach(function(x){if(x&&x[0]>0)all.push(gstat(x,top.st))});
   var hr=function(a){if(!a.length)return null;var h=0;a.forEach(function(v){if(top.side==='OVER'?v>top.line:v<top.line)h++});return Math.round(h/a.length*100)};
   var h5=hr(all.slice(-5)),h10=hr(all.slice(-10)),hs=hr(all);
   var bar=function(lab,v){return v==null?'':'<div class="hm-hr"><span>'+lab+'</span><div><i style="width:'+v+'%"></i></div><b>'+v+'%</b></div>'};
-  $('hmLive').innerHTML='<div class="hm-ct"><span class="hm-live"><i></i>Tonight\'s top +EV play</span><span class="hm-ev">+'+top.ev.toFixed(1)+'% EV</span></div>'+
+  var et=$('evTop');if(et){et.hidden=false;et.innerHTML='<div class="hm-ct"><span class="hm-live"><i></i>Tonight\'s top +EV play</span><span class="hm-ev">+'+top.ev.toFixed(1)+'% EV</span></div>'+
     '<div class="hm-pl"><span class="hm-jn" style="background:#'+c[0]+';color:#'+c[1]+';border-color:#'+c[1]+'">'+esc(j!=null&&j!==''?j:top.t)+'</span><span><b>'+esc(top.n)+'</b><small>'+esc(top.t)+(g?' '+(g.home===top.t?'vs '+g.away:'@ '+g.home):'')+' · '+esc(STATS[top.st].name)+'</small></span></div>'+
     '<div class="hm-tiles"><div><span>Book line</span><b>'+(top.side==='OVER'?'Over ':'Under ')+top.line+'</b></div><div><span>Model</span><b>'+top.proj.toFixed(1)+'</b></div><div><span>Price</span><b class="pos">'+epAm(top.mult)+'</b></div></div>'+
     '<div class="hm-hit"><span>How often it hit</span>'+bar('Last 5',h5)+bar('Last 10',h10)+bar('Season',hs)+'</div>'+
-    '<div class="hm-foot">The engine played this prop thousands of times: '+Math.round(top.p*100)+'% to hit, the price needs '+Math.round(100/top.mult)+'%<small>Live from tonight\'s DraftKings lines. Estimates, not guarantees.</small></div>';
+    '<div class="hm-foot">The engine played this prop thousands of times: '+Math.round(top.p*100)+'% to hit, the price needs '+Math.round(100/top.mult)+'%<small>Live from tonight\'s DraftKings lines. Estimates, not guarantees.</small></div>'}
   $('hmBoard').innerHTML=best.slice(0,5).map(function(r){return '<button type="button" class="hm-br" data-hsel="'+esc(r.n)+'"><span><b>'+esc(r.n)+'</b><small>'+esc(r.t)+' · '+esc(STATS[r.st].name)+'</small></span><span class="ln"><em>'+(r.side==='OVER'?'OVER':'UNDER')+'</em>'+r.line+'</span><span class="md">'+r.proj.toFixed(1)+'</span><span class="ev">+'+r.ev.toFixed(1)+'%</span></button>'}).join('');
   /* pillar 01: what tonight's opponent allows to each position group, vs league average */
   var opp=g?(g.home===top.t?g.away:g.home):'',me=posNum(p),dst=['pts','reb','ast','pra','pr','pa','ra'].indexOf(top.st)>=0?top.st:'pts';
