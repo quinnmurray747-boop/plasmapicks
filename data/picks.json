@@ -3109,7 +3109,9 @@
     "h": "5.9 (8)",
     "m": 0.02,
     "pm": 0.6511,
-    "staff": true
+    "staff": true,
+    "result": "W",
+    "actual": 10
    },
    {
     "n": "Brayden Burries",
@@ -3155,7 +3157,9 @@
     "h": "9.6 (10)",
     "m": 0.102,
     "pm": 0.5114,
-    "staff": true
+    "staff": true,
+    "result": "L",
+    "actual": 10
    },
    {
     "n": "LeBron James",
@@ -3170,7 +3174,9 @@
     "h": "1.5 (5)",
     "m": 0.039,
     "pm": 0.5051,
-    "staff": true
+    "staff": true,
+    "result": "W",
+    "actual": 3
    }
   ],
   "locked": true,
