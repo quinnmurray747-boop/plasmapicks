@@ -3142,7 +3142,9 @@
     "h": "10.7 (6)",
     "m": 0.145,
     "pm": 0.5858,
-    "staff": true
+    "staff": true,
+    "result": "L",
+    "actual": 3
    },
    {
     "n": "Moussa Diabaté",
@@ -3337,6 +3339,7 @@
    }
   ],
   "final": true,
-  "final_at": "2026-12-12T15:46-06:00"
+  "final_at": "2026-12-12T15:46-06:00",
+  "graded": true
  }
 }
