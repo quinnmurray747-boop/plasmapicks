@@ -540,6 +540,9 @@ body.vhome #anyGame,body.vboard #anyGame{display:none!important}
 .anynote{color:var(--muted);font-size:13px;margin:0}
 body.vboard .pitch,body.vboard .pagehead,body.vboard #nbaTop5,body.vboard #slate,body.vboard .grid.quad,body.vboard #trackedCard{display:none!important}
 body.vboard #udBoard{margin-top:16px}
+/* +EV page: the tracker leads, then the panel; Top Plays units and the slate strip follow */
+body.vboard .wrap{display:flex;flex-direction:column}
+body.vboard .wrap>*{order:5}body.vboard .topbar{order:0}body.vboard #tabNBA{order:1}body.vboard #udBoard{margin-top:20px}
 .ep{background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important;display:flex;flex-direction:column;gap:14px}
 .ep-top{display:flex;align-items:center;gap:16px;padding:16px 20px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,#160d2b,#100822);flex-wrap:wrap}
 .ep-top img{width:54px;height:54px;border-radius:14px}
@@ -1051,6 +1054,7 @@ body.vhome .topbar{order:0}body.vhome #hdrProps{display:none!important}body.vhom
 </div>
 
 <section class="panel ep" id="udBoard" hidden>
+  <div class="ep-card ep-trk" id="evTrack"><div class="ep-ct">+EV TRACKER</div><p class="ep-sub">Each night's Top 25 plays by +EV: logged before tip and graded from the final box score. 1 unit = a bet to win 1 unit at the posted price.</p><div id="evTrackBody"><p class="ep-empty">Loading the tracker…</p></div></div>
   <div class="ep-top"><img src="logo-128.png" alt="" width="54" height="54"><h2>PLASMA<span>PICKS</span> +EV PANEL</h2><span class="ep-pill" id="udDay"></span><div class="ep-asof" id="udStatus"></div></div>
   <div class="ep-filters" id="udFilters"></div>
   <p class="ep-legend"><b>+EV</b> = expected value: what the bet is worth on average at <span class="bkname">DraftKings</span>' price, using our model's chance. <b>+5%</b> means a $100 bet is worth $5 more than it costs over the long run. The model is built on matchup vs position first, history vs the opponent second (with games a key teammate missed adjusted), role boosts third, and a simulated game script for the scoring environment. Estimates, not guarantees.</p>
@@ -1059,7 +1063,6 @@ body.vhome .topbar{order:0}body.vhome #hdrProps{display:none!important}body.vhom
     <div class="ep-card"><div class="ep-ct">BEST +EV ON THE BOARD</div><p class="ep-sub">Green number is the expected value of the bet at the posted price. Hit rate is the last 10 games at tonight's line. Tap a player to see every market.</p><div id="udList"></div></div>
     <div class="ep-card" id="udPlayer"></div>
   </div>
-  <div class="ep-card ep-trk" id="evTrack"><div class="ep-ct">+EV TRACKER</div><p class="ep-sub">Each night's Top 25 plays by +EV: logged before tip and graded from the final box score. 1 unit = a bet to win 1 unit at the posted price.</p><div id="evTrackBody"><p class="ep-empty">Loading the tracker…</p></div></div>
 </section>
 
 <section class="panel" id="trackedCard" hidden>
