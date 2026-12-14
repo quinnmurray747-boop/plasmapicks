@@ -49,7 +49,8 @@ def summarize(root):
     d=os.path.join(root,'data','ev')
     if not os.path.isdir(d): return
     B=[('0–5%',0,5),('5–10%',5,10),('10–20%',10,20),('20%+',20,1e9)]
-    START='2026-12-14'   # the Top 25 rule was set on Dec 13 after seeing Dec 12-13, so those nights are shown as a backtest
+    START='2026-12-12'   # counted from the first logged night (owner's call)
+    RULE='2026-12-14'    # the Top 25 rule was set on Dec 13 after seeing Dec 12-13: those nights stay labeled
     pre={'w':0,'l':0,'p':0,'u':0.0,'risk':0.0,'pm':0.0}
     TOPN=25   # the official tracked list: each night's top 25 by +EV (all plays are still logged as a check)
     RK=[('Top 10',1,10),('11–25',11,25),('26+ (not tracked)',26,10**6)]
@@ -81,9 +82,9 @@ def summarize(root):
                 if day>=START: add(top); top['p']+=r=='P'
                 else: add(pre); pre['p']+=r=='P'
                 tw+=r=='W'; tl+=r=='L'; tu+=u
-        days.append({'date':day,'n':min(dn,TOPN),'w':dw,'l':dl,'u':round(du,2),'tw':tw,'tl':tl,'tu':round(tu,2),'pre':day<START}); today=day
+        days.append({'date':day,'n':min(dn,TOPN),'w':dw,'l':dl,'u':round(du,2),'tw':tw,'tl':tl,'tu':round(tu,2),'pre':day<RULE}); today=day
     fin=lambda o:{k:(round(v,2) if isinstance(v,float) else v) for k,v in o.items()}
-    out={'updated':dt.datetime.now(CT).isoformat(timespec='minutes'),'topn':TOPN,'top':fin(top),'pre':fin(pre),'start':START,'ranks':[dict(fin(ranks[k]),name=k) for k,a,b in RK],'total':fin(tot),'pending':pending,
+    out={'updated':dt.datetime.now(CT).isoformat(timespec='minutes'),'topn':TOPN,'top':fin(top),'pre':fin(pre),'start':START,'rule':RULE,'ranks':[dict(fin(ranks[k]),name=k) for k,a,b in RK],'total':fin(tot),'pending':pending,
          'buckets':[dict(fin(buckets[b[0]]),name=b[0]) for b in B],'stats':{k:fin(v) for k,v in stats.items()},'sides':{k:fin(v) for k,v in sides.items()},
          'days':days[-30:][::-1]}
     if today:   # the latest night, biggest +EV first, for the list on the page
