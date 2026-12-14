@@ -1054,7 +1054,7 @@ body.vhome .topbar{order:0}body.vhome #hdrProps{display:none!important}body.vhom
 </div>
 
 <section class="panel ep" id="udBoard" hidden>
-  <div class="ep-card ep-trk" id="evTrack"><div class="ep-ct">+EV TRACKER</div><p class="ep-sub">Each night's Top 25 plays by +EV: logged before tip and graded from the final box score. 1 unit = a bet to win 1 unit at the posted price.</p><div id="evTrackBody"><p class="ep-empty">Loading the tracker…</p></div></div>
+  <div class="ep-card ep-trk" id="evTrack"><div class="ep-ct">+EV TRACKER</div><p class="ep-sub">Each night's Top 25 plays by +EV: logged before tip and graded from the final box score. 1 unit = a bet to win 1 unit at the posted price. Counted from Dec 12; the Top 25 cutoff was set Dec 13.</p><div id="evTrackBody"><p class="ep-empty">Loading the tracker…</p></div></div>
   <div class="ep-top"><img src="logo-128.png" alt="" width="54" height="54"><h2>PLASMA<span>PICKS</span> +EV PANEL</h2><span class="ep-pill" id="udDay"></span><div class="ep-asof" id="udStatus"></div></div>
   <div class="ep-filters" id="udFilters"></div>
   <p class="ep-legend"><b>+EV</b> = expected value: what the bet is worth on average at <span class="bkname">DraftKings</span>' price, using our model's chance. <b>+5%</b> means a $100 bet is worth $5 more than it costs over the long run. The model is built on matchup vs position first, history vs the opponent second (with games a key teammate missed adjusted), role boosts third, and a simulated game script for the scoring environment. Estimates, not guarantees.</p>
@@ -1907,14 +1907,7 @@ function renderEvTrack(){var box=$('evTrackBody');if(!box)return;if(!EVT){evtLoa
   var h='<div class="et-h" style="font-size:15px">Top '+N+' +EV record</div><div class="et-k"><div><span>Top '+N+' record</span><b>'+T.w+'-'+T.l+(T.p?'-'+T.p:'')+'</b><small>'+pc(T)+' hit rate</small></div>'+
     '<div><span>Units</span><b class="'+cls(T.u)+'">'+sg(T.u)+'u</b><small>'+(T.u>=0?'+':'−')+'$'+Math.abs(T.u*10).toFixed(0)+' at $10 a unit</small></div>'+
     '<div><span>ROI</span><b class="'+cls(T.u)+'">'+roi(T)+'</b><small>units won per unit risked</small></div>'+
-    '<div><span>Model said</span><b>'+mp+'</b><small>average chance vs '+pc(T)+' actual</small></div>'+'</div>'+'<p class="ep-sub" style="margin:-6px 0 16px">Includes Dec 12–13, the two nights logged before the Top '+N+' rule was set on Dec 13.</p>';
-  var tb=function(head,rows){return '<div class="ep-tw et"><table><thead><tr>'+head.map(function(x){return '<th>'+x+'</th>'}).join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>'};
-  var row=function(name,o){return '<tr><td class="mk">'+esc(name)+'</td><td>'+o.w+'-'+o.l+'</td><td>'+pc(o)+'</td><td class="'+cls(o.u)+'">'+sg(o.u)+'</td><td class="'+cls(o.u)+'">'+roi(o)+'</td></tr>'};
-  h+='<div class="et-g"><div><div class="et-h">By rank on the night</div>'+tb(['Rank','Record','Hit','Units','ROI'],(EVT.ranks||[]).slice(0,2).map(function(b){return row(b.name,b)}))+'</div>'+
-    '<div><div class="et-h">Night by night</div>'+tb(['Date','Top '+N,'Units'],(EVT.days||[]).slice(0,14).map(function(d){return '<tr><td class="mk">'+esc(d.date.slice(5).replace('-','/'))+(d.pre?' <small style="color:#8f7fb3">before rule</small>':'')+'</td><td>'+((d.tw||0)+(d.tl||0)?d.tw+'-'+d.tl:'pending')+'</td><td class="'+cls(d.tu||0)+'">'+((d.tw||0)+(d.tl||0)?sg(d.tu||0):'–')+'</td></tr>'}))+'</div></div>';
-  var L=EVT.latest;
-  if(L)h+='<div style="margin-top:16px"><div class="et-h">Top '+N+' for '+esc(L.date.slice(5).replace('-','/'))+'</div>'+tb(['#','Play','Price','+EV','Result'],L.plays.map(function(x){var r=x.result||'o';return '<tr><td>'+x.rk+'</td><td class="mk" style="white-space:normal">'+esc(x.n)+' <span class="'+(x.side==='OVER'?'ep-ov':'ep-un')+'">'+(x.side==='OVER'?'O':'U')+x.line+'</span> '+esc(STATS[x.st]?STATS[x.st].short||STATS[x.st].name:x.st)+'</td><td>'+epAm(x.mult)+'</td><td class="pos">+'+(+x.ev).toFixed(1)+'%</td><td><span class="et-r '+r+'">'+(x.result?(x.result==='V'?'DNP':x.result)+(x.actual!=null?' '+x.actual:''):'Open')+'</span></td></tr>'}))+'</div>';
-  h+='<details style="margin-top:14px"><summary class="et-h" style="cursor:pointer">Top '+N+' by stat and side</summary>'+tb(['Prop','Record','Hit','Units','ROI'],Object.keys(EVT.sides||{}).concat(Object.keys(EVT.stats||{})).map(function(k){var o=(EVT.sides||{})[k]||EVT.stats[k];if(!(o.w+o.l))return '';return row(k==='OVER'?'All Overs':k==='UNDER'?'All Unders':(STATS[k]?STATS[k].name:k),o)}))+'</details>';
+    '<div><span>Model said</span><b>'+mp+'</b><small>average chance vs '+pc(T)+' actual</small></div>'+'</div>';
   box.innerHTML=h;
 }
 $('udBoard').addEventListener('click',function(e){
