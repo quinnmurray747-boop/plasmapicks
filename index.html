@@ -677,6 +677,7 @@ body.vboard .wrap>*{order:5}body.vboard .topbar{order:0}body.vboard #tabNBA{orde
 @media(max-width:700px){.topbar .viewtabs{margin-top:0}.topbar .viewtabs button{padding:8px 6px;font-size:12.5px;min-height:40px}.topbar .viewtabs .bkname{display:none}}
 /* ===== Home (landing) ===== */
 body:not(.vhome) .hm{display:none!important}
+#nbaTop5,#units,#tonight,#hdrProps,#trackedCard,#recPop{display:none!important}   /* Top Plays retired: the +EV Top 25 replaces them */
 .pitch{display:none!important}
 body.vhome .wrap>*:not(.topbar):not(.hm):not(#nbaTop5):not(#units){display:none!important}
 body.vhome .wrap{display:flex;flex-direction:column}
@@ -813,8 +814,12 @@ body.vhome .topbar{order:0}body.vhome #hdrProps{display:none!important}body.vhom
 .evtop .hm-ct{grid-column:1/-1}.evtop .hm-pl{margin:4px 0 0}.evtop .hm-hit,.evtop .hm-foot{margin-top:0}
 @media(max-width:900px){.evtop{grid-template-columns:1fr}}
 .hm-tp{display:flex;align-items:center;gap:12px;border:1px solid rgba(192,132,252,.16);border-radius:14px;padding:12px;margin-top:10px;background:rgba(255,255,255,.02)}
+.hm-t25{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;max-width:1100px}
+@media(max-width:860px){.hm-t25{grid-template-columns:1fr}}
+.hm-rkn{width:24px;text-align:center;font-family:var(--mono);color:#8f84ad;font-size:13px;flex:none}
 .hm-tp .hm-jn{width:44px;height:44px;border-radius:12px;font-size:16px}
-.hm-tp>span:nth-child(2){flex:1;min-width:0}
+.hm-tp>span:nth-child(2):not(.hm-jn),.hm-tp>span:nth-child(3){flex:1;min-width:0}
+.hm-tp .hm-jn{flex:none}
 .hm-tp b{display:block;font-size:16px}.hm-tp small{color:#b4a8d4;font-size:13px}
 .hm-tp em{font-style:normal;font-family:var(--mono);font-size:13px;font-weight:700;border-radius:8px;padding:5px 9px;background:rgba(192,132,252,.14);color:#d8b4fe;white-space:nowrap}
 .hm-tp em.W{background:#4ade8022;color:#4ade80}.hm-tp em.L{background:#fb718522;color:#fb7185}
@@ -826,7 +831,7 @@ body.vhome .topbar{order:0}body.vhome #hdrProps{display:none!important}body.vhom
 .hm h2:before,.hm h2:after,.hm h3:before{display:none!important;content:none!important}
 .topbar .viewtabs a{display:inline-flex;align-items:center;justify-content:center;flex:1;max-width:260px;min-height:42px;padding:9px 14px;border-radius:12px;color:var(--muted);text-decoration:none;font-weight:800;font-size:14px;letter-spacing:.02em}
 .topbar .viewtabs a:hover{color:var(--ink)}
-@media(max-width:700px){.topbar .viewtabs a,.topbar .viewtabs button{padding:8px 7px!important;font-size:11.5px!important;min-height:38px}.pp-logo{font-size:19px}.pp-logo img{width:30px;height:30px}.topbar .viewtabs{overflow-x:auto;justify-content:flex-start}.topbar .viewtabs button,.topbar .viewtabs a{flex:0 0 auto}}
+@media(max-width:700px){.topbar .viewtabs a,.topbar .viewtabs button{padding:8px 7px!important;font-size:11.5px!important;min-height:38px}.pp-logo{font-size:19px}.pp-logo img{width:30px;height:30px}.topbar .viewtabs button{flex:1}}
 </style>
 </head>
 <body>
@@ -839,7 +844,7 @@ body.vhome .topbar{order:0}body.vhome #hdrProps{display:none!important}body.vhom
   <div class="topright">
   <a class="discord" href="https://discord.gg/JGDGrSrNk" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg><span class="long">Join the Discord for Premium</span><span class="short">Premium Discord</span></a>
   <div class="recwrap">
-    <button type="button" class="record" id="recBtn" aria-expanded="false" aria-controls="recPop"><span>Top Plays Record</span><b id="recVal">0-0</b></button>
+    <button type="button" class="record" id="recBtn" aria-expanded="false" aria-controls="recPop"><span>+EV Top 25</span><b id="recVal">0-0</b></button>
     <div class="recpop" id="recPop" hidden></div>
   </div>
   </div>
@@ -847,22 +852,22 @@ body.vhome .topbar{order:0}body.vhome #hdrProps{display:none!important}body.vhom
     <button type="button" data-view="home" aria-pressed="false">Home</button>
     <button type="button" data-view="engine" aria-pressed="true">Prop Engine</button>
     <button type="button" data-view="board" aria-pressed="false">+EV Board</button>
-    <a href="results.html">Results</a>
   </nav>
 </nav>
 <section class="hm hmA" id="homeA" aria-labelledby="hmH1">
   <div class="hm-hero">
     <div class="hm-copy">
-      <span class="hm-status"><span><i class="hm-dot"></i>Top Plays tracked: <b id="hmWin">–</b> win rate</span><code id="hmRec">tracked record</code></span>
+      <span class="hm-status"><span><i class="hm-dot"></i>Top 25 +EV plays: <b id="hmWin">–</b> hit rate</span><code id="hmRec">tracked record</code></span>
       <h1 id="hmH1">Stop Donating Your Bankroll to Sportsbooks. Find the Hidden Edge in NBA Player Props.</h1>
       <p class="hm-lede">Our engine plays out every prop thousands of times before tip, using what each defense allows to guards, forwards and centers, his history against that team, and who is out tonight. Then it prices the result against the live DraftKings line, so you can spot the +EV bets before the numbers move.</p>
       <div class="hm-ctas"><button type="button" class="hm-btn" data-go="board">Open Tonight's +EV Board</button><a class="hm-btn ghost" href="https://discord.gg/JGDGrSrNk" target="_blank" rel="noopener noreferrer">Join Premium Discord</a></div>
-      <p class="hm-small">Free daily props and cheat sheets in our Discord. Every Top Play is tracked in public: <span id="hmRec2">–</span>.</p>
+      <p class="hm-small">Free daily props and cheat sheets in our Discord. Every night's Top 25 +EV plays are tracked in public: <span id="hmRec2">–</span>.</p>
     </div>
     <div class="hm-card" id="hmLive"><p class="hm-empty">Loading today's Top Plays…</p></div>
   </div>
 </section>
 <section class="hm hmB" id="homeB">
+  <div class="hm-sec" id="t25" style="padding-top:44px"><div class="hm-head"><h2>Tonight's Top 25 +EV Plays</h2><p>Every NBA prop on tonight's board, ranked by expected value at the DraftKings price. These 25 are logged before tip and graded from the final box score.</p></div><div class="hm-t25" id="hmT25"></div></div>
   <div class="hm-books"><p>Every prop is priced off <b>DraftKings</b> lines. Play our picks wherever you bet:</p>
     <div class="hm-chips"><span><i>D</i>DraftKings</span><span><i>F</i>FanDuel</span><span><i>U</i>Underdog Fantasy</span><span><i>P</i>PrizePicks</span><span><i>C</i>Caesars</span><span><i>E</i>ESPN Bet</span></div></div>
 
@@ -892,13 +897,13 @@ body.vhome .topbar{order:0}body.vhome #hdrProps{display:none!important}body.vhom
   </div>
 
   <div class="hm-sec hm-two">
-    <div class="hm-head"><h2>Our Verified Results Tracker</h2><p>We track every Top Play we post. The record, the units and every win and loss stay up, so you always know exactly where we stand.</p>
-      <a class="hm-btn ghost sm" href="results.html">See every graded pick</a></div>
+    <div class="hm-head"><h2>Our Verified Results Tracker</h2><p>We track every night's Top 25 +EV plays. The record, the units and every win and loss stay up, so you always know exactly where we stand.</p>
+      <button type="button" class="hm-btn ghost sm" data-go="board">Open the +EV tracker</button></div>
     <div class="hm-res" id="hmRes"></div>
   </div>
 
   <div class="hm-sec hm-two">
-    <div class="hm-head"><h2>How Every Pick Is Posted and Graded</h2><p>No deleted posts, no fake streaks. Every play goes up in our Discord before the game, with the exact line and sportsbook. After the final whistle each pick is graded against the official box score and added to the permanent tracker.</p></div>
+    <div class="hm-head"><h2>How Every Pick Is Posted and Graded</h2><p>No deleted posts, no fake streaks. Every night's Top 25 is logged on this site before tip, with the exact line and price. After the final whistle each pick is graded against the official box score and added to the permanent tracker.</p></div>
     <div class="hm-steps"><div><i>🔒</i>Posted before tip</div><div><i>📋</i>Locked in the log</div><div><i>✓</i>Graded from the final box score</div>
       <a class="hm-btn ghost sm" href="https://discord.gg/JGDGrSrNk" target="_blank" rel="noopener noreferrer">Join Premium Discord</a></div>
   </div>
@@ -918,7 +923,7 @@ body.vhome .topbar{order:0}body.vhome #hdrProps{display:none!important}body.vhom
   <div class="hm-sec">
     <div class="hm-head"><h2>Frequently Asked Questions</h2></div>
     <div class="hm-faq">
-      <details open><summary>Which sports and books does PlasmaPicks cover?</summary><p>The engine covers NBA player props: points, rebounds, assists, threes, combos, steals and blocks. Lines come from DraftKings, and our picks can be played anywhere those props are offered, including FanDuel, Caesars, ESPN Bet and pick'em apps like Underdog and PrizePicks. Staff picks occasionally include NFL.</p></details>
+      <details open><summary>Which sports and books does PlasmaPicks cover?</summary><p>The engine covers NBA player props: points, rebounds, assists, threes, combos, steals and blocks. Lines come from DraftKings, and our picks can be played anywhere those props are offered, including FanDuel, Caesars, ESPN Bet and pick'em apps like Underdog and PrizePicks.</p></details>
       <details><summary>How does the PlasmaPicks engine work?</summary><p>It builds a projection from his per-minute production and expected minutes, then adjusts it for what tonight's opponent allows to his position group, his history against that team (with injury-boosted games adjusted), and teammates who are out. It then simulates the game thousands of times, including blowouts and the scoring environment, and compares how often he clears the line to the sportsbook's price.</p></details>
       <details><summary>How should I manage my bankroll when betting props?</summary><p>Bet a small, fixed share of your bankroll on each play. Our unit tracker uses 1 unit = a bet to win $10. Never chase losses, and treat every number here as an estimate, not a guarantee.</p></details>
       <details><summary>Is the free tier really free?</summary><p>Yes. The Prop Engine (any game on the schedule), the +EV Board and the daily cheat sheet in Discord cost nothing.</p></details>
@@ -1565,7 +1570,7 @@ var FBTOP=FBTOP||null;
     var W=R.w,L=R.l,P=R.p,live=0;
     R.days.forEach(function(d){d.picks.forEach(function(x){if(x.live)live++;if(x.result&&!x._b){if(x.result==='W')W++;else if(x.result==='L')L++;else if(x.result==='P')P++}})});
     var n=W+L;
-    v.textContent=W+'-'+L+(P?'-'+P:'')+(n?' · '+Math.round(100*W/n)+'%':'');
+    if(!window.__evRec)v.textContent='–';
     b.classList.toggle('islive',live>0);b.title=live?live+' Top Plays in progress':'';
     var keep=pop.scrollTop;
     pop.innerHTML='<p class="rechead">The Top Plays are set at 11 PM CT the night before, refreshed at midnight and 8:00 AM, and get one final update at 4:00 PM CT. After that, only a player ruled out before tip changes a play. Plays are graded live from the box score as each one hits or misses. Pushes and players who sit out don\'t count.</p>'+
@@ -1579,7 +1584,7 @@ var FBTOP=FBTOP||null;
   window.__rec=R;
   draw();
   if(window.PPLive)PPLive.watch(R.days,function(){draw();if(typeof renderTonight==='function')renderTonight()});
-  b.addEventListener('click',function(){var o=pop.hidden;pop.hidden=!o;b.setAttribute('aria-expanded',String(o))});
+  b.addEventListener('click',function(){if(window.ppSetView){window.ppSetView('board',true);window.scrollTo({top:0,behavior:'smooth'})}});
   document.addEventListener('click',function(e){if(!pop.hidden&&!e.target.closest('.recwrap')){pop.hidden=true;b.setAttribute('aria-expanded','false')}});
 })();
 function otherBooks(p,st){var out=[];if(CUSTOM&&!CUSTOM.today)return out;Object.keys(OB).forEach(function(b){var u=(OB[b][norm(p.n)]||{})[st];if(u&&out.length<NB-1)out.push({name:b,line:u.line,over:m2a(u.hi),under:m2a(u.lo)})});return out}
@@ -1842,24 +1847,26 @@ function renderEpPlayer(){
 /* ---------- Home: live hero card, +EV preview, pillar charts and results, all from tonight's data ---------- */
 function renderHome(){
   if(!$('homeA'))return;
-  var R=window.__rec,w=0,l=0,u=0,seq=[];
-  if(R&&R.days){R.days.slice().sort(function(a,b){return a.date<b.date?-1:1}).forEach(function(d){d.picks.forEach(function(x){
-    if(x.result==='W'){w++;u+=1;seq.push('w')}else if(x.result==='L'){l++;u-=riskFor(x)/10;seq.push('l')}})})}
+  if(!EVT)evtLoad();
+  var T=(EVT&&EVT.top)||{w:0,l:0,u:0},w=T.w,l=T.l,u=T.u||0,seq=[];
+  ((EVT&&EVT.days)||[]).slice().reverse().forEach(function(d){var i;for(i=0;i<(d.tw||0);i++)seq.push('w');for(i=0;i<(d.tl||0);i++)seq.push('l')});
   var pct=w+l?Math.round(w/(w+l)*100):null;
   $('hmWin').textContent=pct!=null?pct+'%':'–';$('hmRec').textContent=(w+l?w+'-'+l:'0-0')+' tracked record';
   $('hmRec2').textContent=(w+l?w+'-'+l+' ('+pct+'%), '+(u>=0?'+':'−')+Math.abs(u).toFixed(2)+' units':'starting fresh');
-  $('hmRes').innerHTML='<div class="hm-ring" style="background:conic-gradient(#c084fc '+(pct||0)*3.6+'deg,rgba(255,255,255,.06) 0)"><div><span><b>'+(pct!=null?pct+'%':'–')+'</b><small>Win rate</small></span></div></div>'+
-    '<span class="hm-rk">TOP PLAYS TRACKED</span><span class="hm-rec">'+w+'-'+l+'</span>'+
+  $('hmRes').innerHTML='<div class="hm-ring" style="background:conic-gradient(#c084fc '+(pct||0)*3.6+'deg,rgba(255,255,255,.06) 0)"><div><span><b>'+(pct!=null?pct+'%':'–')+'</b><small>Hit rate</small></span></div></div>'+
+    '<span class="hm-rk">TOP 25 +EV PLAYS TRACKED</span><span class="hm-rec">'+w+'-'+l+'</span>'+
     '<span class="hm-units">UNITS WON<b>'+(u>=0?'+':'−')+Math.abs(u).toFixed(2)+'u</b></span>'+
     '<div class="hm-grid">'+seq.slice(-36).map(function(s){return '<i class="'+s+'"></i>'}).join('')+'</div>'+
     '<div class="hm-wl"><span><i></i>Wins <b>'+w+'</b></span><span><i class="l"></i>Losses <b>'+l+'</b></span></div>';
-  var tp=(FBTOP&&FBTOP.picks&&FBTOP.picks.length?FBTOP.picks:(window.__top5||[])).filter(function(x){return x.staff||!window.__modelPicks});
-  if(!tp.length)$('hmLive').innerHTML='<div class="hm-ct"><span class="hm-live"><i></i>Today\'s Top Plays</span></div><p class="hm-empty" style="margin-top:14px">Today\'s Top Plays post here once they\'re set.</p>';
-  else $('hmLive').innerHTML='<div class="hm-ct"><span class="hm-live"><i></i>Today\'s Top Plays</span><span class="hm-ev">'+tp.length+' plays</span></div>'+tp.map(function(x){
-      var c=TCOL[x.t]||['6d28d9','ffffff'],j=JERSEY[x.n],st=STATS[x.st]?STATS[x.st].name:(x.stname||x.st),r=x.result,
-        res=r==='W'?'<em class="W">Win'+(x.actual!=null?' · '+x.actual:'')+'</em>':r==='L'?'<em class="L">Loss'+(x.actual!=null?' · '+x.actual:'')+'</em>':r==='P'?'<em>Push</em>':r==='V'?'<em>Reboot</em>':x.live?'<em>Live · '+x.actual+'</em>':'<em>'+(x.mult>1?epAm(x.mult):'')+'</em>';
-      return '<div class="hm-tp"><span class="hm-jn" style="background:#'+c[0]+';color:#'+c[1]+';border-color:#'+c[1]+'">'+esc(j!=null&&j!==''?j:x.t)+'</span><span><b>'+esc(x.n)+'</b><small>'+(x.side==='OVER'?'Over ':'Under ')+x.line+' '+esc(st)+' · '+esc(x.t)+'</small></span>'+res+'</div>'}).join('')+
-    '<p class="hm-foot" style="font-family:var(--tx);color:#8f84ad;font-size:12.5px">Posted before tip, graded live from the box score.</p>';
+  /* tonight's Top 25 by +EV (same ranking the tracker logs), with results once graded */
+  var L=EVT&&EVT.latest&&slate&&EVT.latest.date===slate.date?EVT.latest.plays:[],RES={};L.forEach(function(x){RES[x.n+'|'+x.st]=x});
+  var t25=(udRows||[]).filter(function(r){return r.ev>0}).slice().sort(function(a,b){return b.ev-a.ev}).slice(0,25);
+  var item=function(x,i){var c=TCOL[x.t]||['6d28d9','ffffff'],j=JERSEY[x.n],g=RES[x.n+'|'+x.st]||{},r=g.result,
+      res=r==='W'?'<em class="W">Win'+(g.actual!=null?' · '+g.actual:'')+'</em>':r==='L'?'<em class="L">Loss'+(g.actual!=null?' · '+g.actual:'')+'</em>':r==='P'?'<em>Push</em>':r==='V'?'<em>DNP</em>':'<em>+'+x.ev.toFixed(1)+'%</em>';
+    return '<div class="hm-tp"><span class="hm-rkn">'+(i+1)+'</span><span class="hm-jn" style="background:#'+c[0]+';color:#'+c[1]+';border-color:#'+c[1]+'">'+esc(j!=null&&j!==''?j:x.t)+'</span><span><b>'+esc(x.n)+'</b><small>'+(x.side==='OVER'?'Over ':'Under ')+x.line+' '+esc(STATS[x.st]?STATS[x.st].name:x.st)+' · '+esc(x.t)+' · '+epAm(x.mult)+'</small></span>'+res+'</div>'};
+  $('hmLive').innerHTML='<div class="hm-ct"><span class="hm-live"><i></i>Tonight\'s Top 25 +EV</span><span class="hm-ev">'+t25.length+' plays</span></div>'+
+    (t25.length?t25.slice(0,6).map(item).join('')+'<button type="button" class="hm-btn ghost wide" data-go="t25">See all '+t25.length+' plays</button>':'<p class="hm-empty" style="margin-top:14px">Tonight\'s Top 25 posts once DraftKings lines are up.</p>');
+  if($('hmT25'))$('hmT25').innerHTML=t25.length?t25.map(item).join(''):'<p class="hm-empty">Tonight\'s Top 25 posts once DraftKings lines are up.</p>';
   var rows=(udRows||[]).filter(function(r){return r.ev>0&&r.st!=='stl'&&r.st!=='blk'&&r.st!=='sb'}).slice().sort(function(a,b){return b.ev-a.ev}),seen={},best=[];
   rows.forEach(function(r){if(!seen[r.n]){seen[r.n]=1;best.push(r)}});
   if(!best.length){$('hmBoard').innerHTML='<p class="hm-empty">Tonight\'s board loads once lines are posted.</p>';return}
@@ -1894,13 +1901,14 @@ function renderHome(){
     $('hmSim').innerHTML='<div class="hm-vt">'+esc(top.n)+' · '+esc(STATS[top.st].name)+' in 4,000 simulated games</div><p class="hm-vs">Bright bars clear tonight\'s '+(top.side==='OVER'?'Over ':'Under ')+top.line+': '+Math.round(top.p*100)+'% of simulated games after the market blend.</p><div class="hm-hist">'+bars+'<span class="ln" style="left:'+lp+'%"><span>'+top.line+'</span></span></div>'}}catch(e){}
 }
 $('homeB')&&$('homeB').addEventListener('click',function(e){var t=e.target.closest('[data-hsel]');if(t){udSel=t.dataset.hsel;udTab='all';if(window.ppSetView)window.ppSetView('board',true);renderBoard();window.scrollTo({top:0,behavior:'smooth'})}});
-document.addEventListener('click',function(e){var t=e.target.closest('[data-go]');if(t&&window.ppSetView){window.ppSetView(t.dataset.go,true);window.scrollTo({top:0,behavior:'smooth'})}});
+document.addEventListener('click',function(e){var t=e.target.closest('[data-go]');if(!t)return;if(t.dataset.go==='t25'){var el=$('t25');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});return}if(window.ppSetView){window.ppSetView(t.dataset.go,true);window.scrollTo({top:0,behavior:'smooth'})}});
 
 /* ---------- +EV tracker: every +EV play logged before tip, graded at the final ---------- */
 var EVT=null,evtLoading=false;
 function evtLoad(){if(EVT||evtLoading||typeof fetch!=='function')return;evtLoading=true;
   fetch('data/ev_summary.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(d){EVT=d||{};renderEvTrack()}).catch(function(){EVT={};renderEvTrack()})}
-function renderEvTrack(){var box=$('evTrackBody');if(!box)return;if(!EVT){evtLoad();return}
+function evtHeader(){var v=$('recVal'),T=EVT&&EVT.top;if(v&&T){var n=T.w+T.l;v.textContent=T.w+'-'+T.l+(n?' · '+Math.round(100*T.w/n)+'%':'')}}
+function renderEvTrack(){try{evtHeader();renderHome()}catch(e){}var box=$('evTrackBody');if(!box)return;if(!EVT){evtLoad();return}
   var T=EVT.top,N=EVT.topn||25,PR=EVT.pre;if(!T){box.innerHTML='<p class="ep-empty">Tracking starts with tonight\'s board. Plays are logged until their game tips and graded after the final buzzer.</p>';return}
   var pc=function(o){return o.w+o.l?Math.round(o.w/(o.w+o.l)*100)+'%':'–'},sg=function(v){return (v>=0?'+':'−')+Math.abs(v).toFixed(2)},roi=function(o){return o.risk?((o.u/o.risk)*100).toFixed(1)+'%':'–'},cls=function(v){return v>0?'pos':v<0?'neg':''};
   var mp=T.w+T.l?Math.round(T.pm/(T.w+T.l)*100)+'%':'–';
