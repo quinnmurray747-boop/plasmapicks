@@ -1556,7 +1556,7 @@ function loadSlate(){
 }
 
 /* ---------- Underdog lines (read from the board by Claude, stored beside the slate) ---------- */
-var UD={},udMeta=null,udRows=null,udFilter='all',UDSTATS=['pts','reb','ast','pra','ra','pr','pa','tpm','stl','blk','sb'];
+var UD={},udMeta=null,udRows=null,udFilter='all',UDSTATS=['pts','reb','ast','pra','ra','pr','pa','stl','blk','sb'];   // no threes on the +EV board (owner's rule, Dec 14)
 function m2a(m){m=+m;if(!(m>1))return '';return m>=2?Math.round((m-1)*100):-Math.round(100/(m-1))}
 function BK(){return (udMeta&&udMeta.book)||'Underdog'}
 var OB=OB||{};
