@@ -1862,7 +1862,7 @@ function renderHome(){
   var L=EVT&&EVT.latest&&slate&&EVT.latest.date===slate.date?EVT.latest.plays:[],RES={};L.forEach(function(x){RES[x.n+'|'+x.st]=x});
   var t25=(udRows||[]).filter(function(r){return r.ev>0}).slice().sort(function(a,b){return b.ev-a.ev}).slice(0,25);
   var item=function(x,i){var c=TCOL[x.t]||['6d28d9','ffffff'],j=JERSEY[x.n],g=RES[x.n+'|'+x.st]||{},r=g.result,
-      res=r==='W'?'<em class="W">Win'+(g.actual!=null?' · '+g.actual:'')+'</em>':r==='L'?'<em class="L">Loss'+(g.actual!=null?' · '+g.actual:'')+'</em>':r==='P'?'<em>Push</em>':r==='V'?'<em>DNP</em>':'<em>+'+x.ev.toFixed(1)+'%</em>';
+      res=r==='W'?'<em class="W">Win'+(g.actual!=null?' · '+g.actual:'')+'</em>':r==='L'?'<em class="L">Loss'+(g.actual!=null?' · '+g.actual:'')+'</em>':r==='P'?'<em>Push</em>':r==='V'?'<em>DNP</em>':g.live?'<em>Live · '+g.actual+'</em>':'<em>+'+x.ev.toFixed(1)+'%</em>';
     return '<div class="hm-tp"><span class="hm-rkn">'+(i+1)+'</span><span class="hm-jn" style="background:#'+c[0]+';color:#'+c[1]+';border-color:#'+c[1]+'">'+esc(j!=null&&j!==''?j:x.t)+'</span><span><b>'+esc(x.n)+'</b><small>'+(x.side==='OVER'?'Over ':'Under ')+x.line+' '+esc(STATS[x.st]?STATS[x.st].name:x.st)+' · '+esc(x.t)+' · '+epAm(x.mult)+'</small></span>'+res+'</div>'};
   $('hmLive').innerHTML='<div class="hm-ct"><span class="hm-live"><i></i>Tonight\'s Top 25 +EV</span><span class="hm-ev">'+t25.length+' plays</span></div>'+
     (t25.length?t25.slice(0,6).map(item).join('')+'<button type="button" class="hm-btn ghost wide" data-go="t25">See all '+t25.length+' plays</button>':'<p class="hm-empty" style="margin-top:14px">Tonight\'s Top 25 posts once DraftKings lines are up.</p>');
@@ -1906,7 +1906,21 @@ document.addEventListener('click',function(e){var t=e.target.closest('[data-go]'
 /* ---------- +EV tracker: every +EV play logged before tip, graded at the final ---------- */
 var EVT=null,evtLoading=false;
 function evtLoad(){if(EVT||evtLoading||typeof fetch!=='function')return;evtLoading=true;
-  fetch('data/ev_summary.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(d){EVT=d||{};renderEvTrack()}).catch(function(){EVT={};renderEvTrack()})}
+  fetch('data/ev_summary.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(d){EVT=d||{};evtLive();renderEvTrack()}).catch(function(){EVT={};renderEvTrack()})}
+/* live: grade tonight's Top 25 in the browser from ESPN box scores, so the record moves as each play is decided
+   (an Over wins the moment it clears, everything else at the final). The server grades the same plays at each final. */
+var EVLIVE=null;
+function evtLive(){
+  if(EVLIVE||!EVT||!EVT.latest||!EVT.top||!window.PPLive||typeof fetch!=='function')return;
+  var L=EVT.latest,day=(EVT.days||[]).filter(function(d){return d.date===L.date})[0]||{tw:0,tl:0,tu:0};
+  var base={w:EVT.top.w-(day.tw||0),l:EVT.top.l-(day.tl||0),u:EVT.top.u-(day.tu||0),risk:EVT.top.risk,pm:EVT.top.pm,p:EVT.top.p};
+  var picks=L.plays;if(!picks.some(function(x){return !x.result}))return;
+  EVLIVE=PPLive.watch([{date:L.date,picks:picks}],function(){
+    var w=0,l=0,u=0;picks.forEach(function(x){if(x.live)return;if(x.result==='W'){w++;u+=1}else if(x.result==='L'){l++;u-=1/(x.mult-1)}});
+    EVT.top={w:base.w+w,l:base.l+l,u:base.u+u,risk:base.risk,pm:base.pm,p:base.p};
+    try{renderEvTrack()}catch(e){}
+  });
+}
 function evtHeader(){var v=$('recVal'),T=EVT&&EVT.top;if(v&&T){var n=T.w+T.l;v.textContent=T.w+'-'+T.l+(n?' · '+Math.round(100*T.w/n)+'%':'')}}
 function renderEvTrack(){try{evtHeader();renderHome()}catch(e){}var box=$('evTrackBody');if(!box)return;if(!EVT){evtLoad();return}
   var T=EVT.top,N=EVT.topn||25,PR=EVT.pre;if(!T){box.innerHTML='<p class="ep-empty">Tracking starts with tonight\'s board. Plays are logged until their game tips and graded after the final buzzer.</p>';return}
