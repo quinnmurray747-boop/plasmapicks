@@ -62,7 +62,13 @@ def summarize(root):
         if not f.endswith('.json'): continue
         day=f[:-5]; P=sorted(json.load(open(os.path.join(d,f)))['plays'].values(),key=lambda x:-x['ev'])
         dw=dl=0; du=0.0; dn=0; tw=tl=0; tu=0.0
-        for i,x in enumerate(P,1): x['rk']=i
+        CAP='2026-12-15'   # from Dec 15: at most 2 plays per player count toward the ranking (owner's rule)
+        per={}; i=0
+        for x in P:
+            if day>=CAP:
+                per[x['n']]=per.get(x['n'],0)+1
+                if per[x['n']]>2: x['rk']=10**6; continue
+            i+=1; x['rk']=i
         for x in P:
             dn+=1; r=x.get('result')
             if r not in ('W','L','P'):
@@ -89,6 +95,10 @@ def summarize(root):
          'days':days[-30:][::-1]}
     if today:   # the latest night, biggest +EV first, for the list on the page
         P=sorted(json.load(open(os.path.join(d,today+'.json')))['plays'].values(),key=lambda x:-x['ev'])
-        out['latest']={'date':today,'plays':[dict({k:x.get(k) for k in ('n','t','st','side','line','mult','p','ev','proj','result','actual')},rk=i) for i,x in enumerate(P[:TOPN],1)]}
+        per={}; T=[]
+        for x in P:
+            per[x['n']]=per.get(x['n'],0)+1
+            if per[x['n']]<=2 or today<'2026-12-15': T.append(x)
+        out['latest']={'date':today,'plays':[dict({k:x.get(k) for k in ('n','t','st','side','line','mult','p','ev','proj','result','actual')},rk=i) for i,x in enumerate(T[:TOPN],1)]}
     json.dump(out,open(os.path.join(root,'data','ev_summary.json'),'w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
     print('+EV tracker summary: top',TOPN,top['w'],'-',top['l'],round(top['u'],2),'u | all',tot['w'],'-',tot['l'],round(tot['u'],2),'u | pending',pending)

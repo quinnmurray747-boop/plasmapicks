@@ -867,7 +867,7 @@ body.vhome .topbar{order:0}body.vhome #hdrProps{display:none!important}body.vhom
   </div>
 </section>
 <section class="hm hmB" id="homeB">
-  <div class="hm-sec" id="t25" style="padding-top:44px"><div class="hm-head"><h2>Tonight's Top 25 +EV Plays</h2><p>Every NBA prop on tonight's board, ranked by expected value at the DraftKings price. These 25 are logged before tip and graded from the final box score.</p></div><div class="hm-t25" id="hmT25"></div></div>
+  <div class="hm-sec" id="t25" style="padding-top:44px"><div class="hm-head"><h2>Tonight's Top 25 +EV Plays</h2><p>Every NBA prop on tonight's board, ranked by expected value at the DraftKings price, with at most 2 plays per player. These 25 are logged before tip and graded from the final box score.</p></div><div class="hm-t25" id="hmT25"></div></div>
   <div class="hm-books"><p>Every prop is priced off <b>DraftKings</b> lines. Play our picks wherever you bet:</p>
     <div class="hm-chips"><span><i>D</i>DraftKings</span><span><i>F</i>FanDuel</span><span><i>U</i>Underdog Fantasy</span><span><i>P</i>PrizePicks</span><span><i>C</i>Caesars</span><span><i>E</i>ESPN Bet</span></div></div>
 
@@ -1860,7 +1860,7 @@ function renderHome(){
     '<div class="hm-wl"><span><i></i>Wins <b>'+w+'</b></span><span><i class="l"></i>Losses <b>'+l+'</b></span></div>';
   /* tonight's Top 25 by +EV (same ranking the tracker logs), with results once graded */
   var L=EVT&&EVT.latest&&slate&&EVT.latest.date===slate.date?EVT.latest.plays:[],RES={};L.forEach(function(x){RES[x.n+'|'+x.st]=x});
-  var t25=(udRows||[]).filter(function(r){return r.ev>0}).slice().sort(function(a,b){return b.ev-a.ev}).slice(0,25);
+  var per={},t25=(udRows||[]).filter(function(r){return r.ev>0}).slice().sort(function(a,b){return b.ev-a.ev}).filter(function(r){per[r.n]=(per[r.n]||0)+1;return per[r.n]<=2}).slice(0,25);   // at most 2 plays per player
   var item=function(x,i){var c=TCOL[x.t]||['6d28d9','ffffff'],j=JERSEY[x.n],g=RES[x.n+'|'+x.st]||{},r=g.result,
       res=r==='W'?'<em class="W">Win'+(g.actual!=null?' · '+g.actual:'')+'</em>':r==='L'?'<em class="L">Loss'+(g.actual!=null?' · '+g.actual:'')+'</em>':r==='P'?'<em>Push</em>':r==='V'?'<em>DNP</em>':g.live?'<em>Live · '+g.actual+'</em>':'<em>+'+x.ev.toFixed(1)+'%</em>';
     return '<div class="hm-tp"><span class="hm-rkn">'+(i+1)+'</span><span class="hm-jn" style="background:#'+c[0]+';color:#'+c[1]+';border-color:#'+c[1]+'">'+esc(j!=null&&j!==''?j:x.t)+'</span><span><b>'+esc(x.n)+'</b><small>'+(x.side==='OVER'?'Over ':'Under ')+x.line+' '+esc(STATS[x.st]?STATS[x.st].name:x.st)+' · '+esc(x.t)+' · '+epAm(x.mult)+'</small></span>'+res+'</div>'};
