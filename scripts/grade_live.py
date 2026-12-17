@@ -126,7 +126,7 @@ def grade_ev():
                 if g['state']=='post': x['result']='V'; n+=1
                 continue
             a=round(sum(float(str(ath['stats'][keys.index(k)]).split('-')[0] or 0) for k in KEYS[x['st']] if k in keys),1)
-            if g['state']!='post' and not a>x['line']: continue   # mid-game: only a line already passed is decided
+            if g['state']!='post' and not (x['side']=='OVER' and a>x['line']): continue   # mid-game: only an Over that got there is decided; Unders wait for the final
             x['actual']=int(a) if a==int(a) else a
             x['result']='P' if a==x['line'] else ('W' if (a>x['line'])==(x['side']=='OVER') else 'L'); n+=1
         if n:

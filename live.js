@@ -1,6 +1,6 @@
 /* PlasmaPicks live grading: checks ESPN box scores in the visitor's browser and grades each Top 5 leg
-   as soon as it is decided. An Over wins the moment the stat passes the line; an Under loses the moment
-   it does. Everything else is settled when the game goes final. Players who don't play are voided. */
+   as soon as it is decided. An Over wins the moment the stat passes the line. Unders, and everything
+   else, settle when the game goes final. Players who don't play are voided. */
 (function(){
   var API='https://site.api.espn.com/apis/site/v2/sports/basketball/nba/';
   var TEAM={NO:'NOP',SA:'SAS',UTAH:'UTA',GS:'GSW',NY:'NYK',WSH:'WAS'};
@@ -27,7 +27,7 @@
     x.actual=v;
     var over=x.side==='OVER';
     if(g.state==='post'){x.result=v===x.line?'P':((v>x.line)===over?'W':'L');delete x.live;delete x.clock;return}
-    if(v>x.line&&x.st!=='fs'){x.result=over?'W':'L';delete x.live;delete x.clock;return}   // already decided mid-game
+    if(over&&v>x.line&&x.st!=='fs'){x.result='W';delete x.live;delete x.clock;return}   // an Over wins the moment it gets there; Unders settle at the final
     x.live=true;x.result='';x.clock=g.clock;
   }
 
