@@ -48,10 +48,10 @@
     })).then(function(){return days.some(function(d){return d.picks&&d.picks.some(open)})});
   }
 
-  /* Re-checks every minute until every leg is settled. */
+  /* Re-checks every 30 seconds until every leg is settled. */
   function watch(days,onUpdate){
     var stop=false;
-    (function tick(){grade(days).then(function(more){onUpdate();if(more&&!stop)setTimeout(tick,60000)})})();
+    (function tick(){grade(days).then(function(more){onUpdate();if(more&&!stop)setTimeout(tick,30000)})})();
     return function(){stop=true};
   }
   window.PPLive={grade:grade,watch:watch};
