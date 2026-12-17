@@ -622,6 +622,24 @@ body.vboard .wrap>*{order:5}body.vboard .topbar{order:0}body.vboard #tabNBA{orde
 .ep .et td.pos{color:#4ade80;font-weight:800}.ep .et td.neg{color:#fb7185;font-weight:800}
 .ep .et table{min-width:0}
 .et-r{display:inline-block;min-width:22px;text-align:center;border-radius:6px;padding:2px 6px;font-size:12px;font-weight:800}
+.eh{padding:0!important}
+.eh>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:20px}
+.eh>summary::-webkit-details-marker{display:none}
+.eh-sub{color:#a995cc;font-size:14px;flex:1;min-width:200px}
+.eh-chev{color:#c084fc;font-size:20px;transition:transform .2s}
+.eh[open] .eh-chev{transform:rotate(180deg)}
+#evHistBody{padding:0 20px 20px;display:flex;flex-direction:column;gap:10px}
+.eh-day{border:1px solid #2c2148;border-radius:14px;background:#0f0820}
+.eh-day>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 16px;font-weight:800}
+.eh-day>summary::-webkit-details-marker{display:none}
+.eh-day>summary .d{flex:1}
+.eh-day>summary .rec{font-variant-numeric:tabular-nums}
+.eh-day>summary .u{font-variant-numeric:tabular-nums;min-width:72px;text-align:right}
+.eh-day>summary .u.pos{color:#4ade80}.eh-day>summary .u.neg{color:#fb7185}
+.eh-day>summary .sq{display:flex;gap:3px;flex-wrap:wrap;max-width:260px}
+.eh-day>summary .sq i{width:9px;height:9px;border-radius:2px;background:#3a2c5e}.eh-day>summary .sq i.W{background:#4ade80}.eh-day>summary .sq i.L{background:#fb7185}
+@media(max-width:700px){.eh-day>summary .sq{display:none}}
+.eh-day .ep-tw{padding:0 10px 10px}
 .et-r.W{background:#4ade8022;color:#4ade80}.et-r.L{background:#fb718522;color:#fb7185}.et-r.P,.et-r.V{background:#ffffff14;color:#a995cc}.et-r.o{background:#a855f722;color:#c084fc}
 @media(max-width:700px){.viewtabs{width:100%}.viewtabs button{flex:1;padding:10px 8px;font-size:13px}}
 
@@ -1060,6 +1078,7 @@ body.vhome .topbar{order:0}body.vhome #hdrProps{display:none!important}body.vhom
 
 <section class="panel ep" id="udBoard" hidden>
   <div class="ep-card ep-trk" id="evTrack"><div class="ep-ct">+EV TRACKER</div><p class="ep-sub">Each night's Top 25 plays by +EV: logged before tip and graded from the final box score. 1 unit = a bet to win 1 unit at the posted price. Counted from Dec 12; the Top 25 cutoff was set Dec 13.</p><div id="evTrackBody"><p class="ep-empty">Loading the tracker…</p></div></div>
+  <details class="ep-card eh" id="evHist"><summary><span class="ep-ct">PLAY HISTORY</span><span class="eh-sub" id="evHistSub">Every night's Top 25 and what hit. Tap to open.</span><span class="eh-chev" aria-hidden="true">▾</span></summary><div id="evHistBody"></div></details>
   <div class="ep-top"><img src="logo-128.png" alt="" width="54" height="54"><h2>PLASMA<span>PICKS</span> +EV PANEL</h2><span class="ep-pill" id="udDay"></span><div class="ep-asof" id="udStatus"></div></div>
   <div class="ep-filters" id="udFilters"></div>
   <p class="ep-legend"><b>+EV</b> = expected value: what the bet is worth on average at <span class="bkname">DraftKings</span>' price, using our model's chance. <b>+5%</b> means a $100 bet is worth $5 more than it costs over the long run. The model is built on matchup vs position first, history vs the opponent second (with games a key teammate missed adjusted), role boosts third, and a simulated game script for the scoring environment. Estimates, not guarantees.</p>
@@ -1937,6 +1956,19 @@ function renderEvTrack(){try{evtHeader();renderHome()}catch(e){}var box=$('evTra
     '<div><span>ROI</span><b class="'+cls(T.u)+'">'+roi(T)+'</b><small>units won per unit risked</small></div>'+
     '<div><span>Model said</span><b>'+mp+'</b><small>average chance vs '+pc(T)+' actual</small></div>'+'</div>';
   box.innerHTML=h;
+  renderEvHist();
+}
+function renderEvHist(){var box=$('evHistBody');if(!box||!EVT||!EVT.history)return;
+  var H=EVT.history,sg=function(v){return (v>=0?'+':'−')+Math.abs(v).toFixed(2)};
+  $('evHistSub').textContent=H.length+' night'+(H.length>1?'s':'')+' of Top 25 plays and what hit. Tap to open.';
+  var open={};box.querySelectorAll('details[open]').forEach(function(d){open[d.dataset.d]=1});
+  box.innerHTML=H.map(function(h,ix){
+    var plays=EVT.latest&&EVT.latest.date===h.date?EVT.latest.plays:h.plays,w=0,l=0,u=0,pend=0;
+    plays.forEach(function(x){if(x.result==='W'){w++;u+=1}else if(x.result==='L'){l++;u-=1/(x.mult-1)}else if(!x.result)pend++});
+    var lab=new Date(h.date+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+    return '<details class="eh-day" data-d="'+h.date+'"'+(open[h.date]?' open':'')+'><summary><span class="d">'+esc(lab)+(pend?' <small style="color:#a995cc;font-weight:600">· '+pend+' open</small>':'')+'</span><span class="sq">'+plays.map(function(x){return '<i class="'+(x.result||'')+'"></i>'}).join('')+'</span><span class="rec">'+w+'-'+l+'</span><span class="u '+(u>0?'pos':u<0?'neg':'')+'">'+(w+l?sg(u)+'u':'–')+'</span></summary>'+
+      '<div class="ep-tw et"><table><thead><tr><th>#</th><th>Play</th><th>Price</th><th>+EV</th><th>Result</th></tr></thead><tbody>'+plays.map(function(x){var r=x.result||'o';
+        return '<tr><td>'+x.rk+'</td><td class="mk" style="white-space:normal">'+esc(x.n)+' <small style="color:#8f7fb3">'+esc(x.t)+'</small> <span class="'+(x.side==='OVER'?'ep-ov':'ep-un')+'">'+(x.side==='OVER'?'O':'U')+x.line+'</span> '+esc(STATS[x.st]?STATS[x.st].short||STATS[x.st].name:x.st)+'</td><td>'+epAm(x.mult)+'</td><td class="pos">+'+(+x.ev).toFixed(1)+'%</td><td><span class="et-r '+r+'">'+(x.result==='W'?'✓ Hit':x.result==='L'?'✗ Miss':x.result==='P'?'Push':x.result==='V'?'DNP':x.live?'● Live':'Open')+(x.actual!=null?' · '+x.actual:'')+'</span></td></tr>'}).join('')+'</tbody></table></div></details>'}).join('');
 }
 $('udBoard').addEventListener('click',function(e){
   var t=e.target.closest('button');if(!t)return;

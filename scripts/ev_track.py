@@ -57,6 +57,7 @@ def summarize(root):
     ranks={r[0]:{'w':0,'l':0,'u':0.0,'risk':0.0,'pm':0.0} for r in RK}
     top={'w':0,'l':0,'p':0,'u':0.0,'risk':0.0,'pm':0.0}; tdays=[]
     tot={'w':0,'l':0,'p':0,'u':0.0,'risk':0.0,'pm':0.0}; buckets={b[0]:{'w':0,'l':0,'u':0.0,'risk':0.0,'pm':0.0} for b in B}
+    hist=[]
     stats={}; sides={'OVER':{'w':0,'l':0,'u':0.0,'risk':0.0},'UNDER':{'w':0,'l':0,'u':0.0,'risk':0.0}}; days=[]; pending=0; today=None
     for f in sorted(os.listdir(d)):
         if not f.endswith('.json'): continue
@@ -88,11 +89,12 @@ def summarize(root):
                 if day>=START: add(top); top['p']+=r=='P'
                 else: add(pre); pre['p']+=r=='P'
                 tw+=r=='W'; tl+=r=='L'; tu+=u
+        hist.append({'date':day,'plays':[{k:x.get(k) for k in ('n','t','st','side','line','mult','ev','result','actual','rk')} for x in sorted([y for y in P if y['rk']<=TOPN],key=lambda y:y['rk'])]})
         days.append({'date':day,'n':min(dn,TOPN),'w':dw,'l':dl,'u':round(du,2),'tw':tw,'tl':tl,'tu':round(tu,2),'pre':day<RULE}); today=day
     fin=lambda o:{k:(round(v,2) if isinstance(v,float) else v) for k,v in o.items()}
     out={'updated':dt.datetime.now(CT).isoformat(timespec='minutes'),'topn':TOPN,'top':fin(top),'pre':fin(pre),'start':START,'rule':RULE,'ranks':[dict(fin(ranks[k]),name=k) for k,a,b in RK],'total':fin(tot),'pending':pending,
          'buckets':[dict(fin(buckets[b[0]]),name=b[0]) for b in B],'stats':{k:fin(v) for k,v in stats.items()},'sides':{k:fin(v) for k,v in sides.items()},
-         'days':days[-30:][::-1]}
+         'days':days[-30:][::-1],'history':hist[-60:][::-1]}
     if today:   # the latest night, biggest +EV first, for the list on the page
         P=sorted(json.load(open(os.path.join(d,today+'.json')))['plays'].values(),key=lambda x:-x['ev'])
         per={}; T=[]
