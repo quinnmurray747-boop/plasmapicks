@@ -1861,6 +1861,7 @@ function renderHome(){
   /* tonight's Top 25 by +EV (same ranking the tracker logs), with results once graded */
   var L=EVT&&EVT.latest&&slate&&EVT.latest.date===slate.date?EVT.latest.plays:[],RES={};L.forEach(function(x){RES[x.n+'|'+x.st]=x});
   var per={},t25=(udRows||[]).filter(function(r){return r.ev>0}).slice().sort(function(a,b){return b.ev-a.ev}).filter(function(r){per[r.n]=(per[r.n]||0)+1;return per[r.n]<=2}).slice(0,25);   // at most 2 plays per player
+  if(L.length)t25=L;   // once tonight's list is logged, show exactly the tracked 25 (graded live below), not a re-sort of later lines
   var item=function(x,i){var c=TCOL[x.t]||['6d28d9','ffffff'],j=JERSEY[x.n],g=RES[x.n+'|'+x.st]||{},r=g.result,
       res=r==='W'?'<em class="W">Win'+(g.actual!=null?' · '+g.actual:'')+'</em>':r==='L'?'<em class="L">Loss'+(g.actual!=null?' · '+g.actual:'')+'</em>':r==='P'?'<em>Push</em>':r==='V'?'<em>DNP</em>':g.live?'<em>Live · '+g.actual+'</em>':'<em>+'+x.ev.toFixed(1)+'%</em>';
     return '<div class="hm-tp"><span class="hm-rkn">'+(i+1)+'</span><span class="hm-jn" style="background:#'+c[0]+';color:#'+c[1]+';border-color:#'+c[1]+'">'+esc(j!=null&&j!==''?j:x.t)+'</span><span><b>'+esc(x.n)+'</b><small>'+(x.side==='OVER'?'Over ':'Under ')+x.line+' '+esc(STATS[x.st]?STATS[x.st].name:x.st)+' · '+esc(x.t)+' · '+epAm(x.mult)+'</small></span>'+res+'</div>'};

@@ -113,7 +113,7 @@ def grade_ev():
         for x in P.values():
             if x.get('result') or x['st'] not in KEYS: continue
             g=next((g for g in games if x['t'] in g['teams']),None)
-            if not g or g['state']!='post': continue
+            if not g or g['state']=='pre': continue
             if g['id'] not in box:
                 try: box[g['id']]=get(API+'summary?event='+g['id']).get('boxscore',{}).get('players',[])
                 except Exception: continue
@@ -122,8 +122,11 @@ def grade_ev():
                 if tm(t['team']['abbreviation'])!=x['t'] or not t.get('statistics'): continue
                 keys=t['statistics'][0]['keys']
                 ath=next((a for a in t['statistics'][0]['athletes'] if nm(a['athlete']['displayName'])==nm(x['n'])),None)
-            if not ath or ath.get('didNotPlay') or not ath.get('stats'): x['result']='V'; n+=1; continue
+            if not ath or ath.get('didNotPlay') or not ath.get('stats'):
+                if g['state']=='post': x['result']='V'; n+=1
+                continue
             a=round(sum(float(str(ath['stats'][keys.index(k)]).split('-')[0] or 0) for k in KEYS[x['st']] if k in keys),1)
+            if g['state']!='post' and not a>x['line']: continue   # mid-game: only a line already passed is decided
             x['actual']=int(a) if a==int(a) else a
             x['result']='P' if a==x['line'] else ('W' if (a>x['line'])==(x['side']=='OVER') else 'L'); n+=1
         if n:
