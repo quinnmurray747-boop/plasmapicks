@@ -1654,14 +1654,25 @@ function slateInput(p,st){
     total:g&&g.total!=null?g.total:'',spread:g&&g.spread!=null?(g.home===p.t?g.spread:-g.spread):'',teamPPG:me.ppg!=null?me.ppg:'',b2b:!!me.b2b,games:p.g,calK:ck===null?'':ck,boost:boostFor(p,st,autoSet(p))||'',h2hAvg:(function(){var hh=h2hFor(p,st);return hh&&hh.g&&hh.v!=null?hh.v:''})(),h2hGames:(function(){var hh=h2hFor(p,st);return hh&&hh.g&&hh.v!=null?hh.g:''})(),h2hAdj:(function(){var hh=h2hFor(p,st);return hh&&hh.adj?hh.adj:0})(),
     books:(u?[{name:BK(),line:u.line,over:m2a(u.hi),under:m2a(u.lo)}]:[]).concat(otherBooks(p,st))};
 }
+/* Owner's rule (Dec 23): no Unders on a player whose team is missing a major player tonight. A major player is
+   14+ points or 28+ minutes a game this season (2+ games); missing = on tonight's injury report as Out/Doubtful,
+   or he sat the team's last 2 games. Overs on those players are still fine. */
+var MAJOR_OUT={};
+function majorOutFor(t){
+  if(MAJOR_OUT[t]!==undefined)return MAJOR_OUT[t];var out=[];
+  slate.players.forEach(function(q){if(q.t!==t||!(q.g>=2)||!((q.pts||0)>=14||(q.m||0)>=28))return;
+    var sat=false,lg=SPLIT&&logFor(q);if(lg){var last=lg.me.slice(-2);sat=last.length===2&&last.every(function(x){return !x||!(x[0]>0)})}
+    if(isOut(q)||sat)out.push(q.n)});
+  return MAJOR_OUT[t]=out}
 function computeBoard(){
-  udRows=[];window.__udRows=function(){return udRows};
+  udRows=[];window.__udRows=function(){return udRows};MAJOR_OUT={};
   slate.players.forEach(function(p){
     if(!(p.m>=24&&p.g>=5)||isOut(p))return;
     UDSTATS.forEach(function(st){
       var u=udFor(p,st);if(!u)return;
       var r=evaluate(slateInput(p,st),2000);if(r.error||!r.best)return;
       var b=r.best,mult=b.side==='OVER'?u.hi:u.lo;if(!(mult>1))return;
+      if(b.side==='UNDER'&&majorOutFor(p.t).filter(function(n){return n!==p.n}).length)return;   // no Unders with a major teammate out
       var fo=(u.hi>1&&u.lo>1)?(1/u.hi)/(1/u.hi+1/u.lo):1/mult,fair=b.side==='OVER'?fo:1-fo,hit=hitsFor(p,st,b.side,u.line);
       udRows.push({h:h2hText(p,st),n:p.n,t:p.t,st:st,side:b.side,line:u.line,mult:mult,hi:u.hi,lo:u.lo,p:b.pModel,need:1/mult,fair:fair,fe:(b.pModel-fair)*100,ev:(b.pModel*mult-1)*100,edge:(b.pModel-1/mult)*100,proj:r.proj,hits:hit,pos:p.pos||''});
     });
