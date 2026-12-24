@@ -120,7 +120,8 @@ def h2h(hist, games):
         if t not in opp: continue
         m=P[(P.name==n)&(P.op==opp[t])].tail(10)
         if m.empty: out.append(f'{n}|0'); continue
-        out.append(f"{n}|{_h2hrow(m)}")
+        raw='/'.join(f"{int(r.points)},{int(r.rebounds)},{int(r.assists)},{int(r.steals)},{int(r.blocks)}" for r in m.itertuples())   # each meeting, for hit rates vs tonight's line
+        out.append(f"{n}|{_h2hrow(m)}|{raw}")
     return ';'.join(out)
 
 def h2h_all(hist):

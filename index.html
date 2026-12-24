@@ -622,6 +622,7 @@ body.vboard .wrap>*{order:5}body.vboard .topbar{order:0}body.vboard #tabNBA{orde
 .ep .et td.pos{color:#4ade80;font-weight:800}.ep .et td.neg{color:#fb7185;font-weight:800}
 .ep .et table{min-width:0}
 .et-r{display:inline-block;min-width:22px;text-align:center;border-radius:6px;padding:2px 6px;font-size:12px;font-weight:800}
+.ep-lnk{background:none;border:0;padding:0;color:inherit;font:inherit;font-weight:800;cursor:pointer;text-decoration:underline;text-decoration-color:#4b3a73;text-underline-offset:3px}
 .eh{padding:0!important}
 .eh>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:20px}
 .eh>summary::-webkit-details-marker{display:none}
@@ -1078,6 +1079,7 @@ body.vhome .topbar{order:0}body.vhome #hdrProps{display:none!important}body.vhom
 
 <section class="panel ep" id="udBoard" hidden>
   <div class="ep-card ep-trk" id="evTrack"><div class="ep-ct">+EV TRACKER</div><p class="ep-sub">Each night's Top 25 plays by +EV: logged before tip and graded from the final box score. 1 unit = a bet to win 1 unit at the posted price. Counted from Dec 12; the Top 25 cutoff was set Dec 13.</p><div id="evTrackBody"><p class="ep-empty">Loading the tracker…</p></div></div>
+  <div class="ep-card" id="evVs"><div class="ep-ct">+EV &amp; 7/10 VS THIS OPPONENT</div><p class="ep-sub">Tonight's +EV plays that also cleared tonight's line in at least 70% of his games against this opponent (at least 5 games, his last 10 meetings). Tap a play for every market.</p><div id="evVsBody"></div></div>
   <details class="ep-card eh" id="evHist"><summary><span class="ep-ct">PLAY HISTORY</span><span class="eh-sub" id="evHistSub">Every night's Top 25 and what hit. Tap to open.</span><span class="eh-chev" aria-hidden="true">▾</span></summary><div id="evHistBody"></div></details>
   <div class="ep-top"><img src="logo-128.png" alt="" width="54" height="54"><h2>PLASMA<span>PICKS</span> +EV PANEL</h2><span class="ep-pill" id="udDay"></span><div class="ep-asof" id="udStatus"></div></div>
   <div class="ep-filters" id="udFilters"></div>
@@ -1624,7 +1626,7 @@ var H2H={},h2hMeta=null;
 function parseH2H(d){
   H2H={};h2hMeta=null;if(!d||!slate||d.date!==slate.date)return;h2hMeta=d;
   String(d.h2h||'').split(';').forEach(function(row){var f=row.split('|');if(f.length<2)return;var g=+f[1]||0;
-    H2H[norm(f[0])]={g:g,pts:g&&f[2]!==''&&f[2]!=null?+f[2]:null,reb:g&&f[3]!==''&&f[3]!=null?+f[3]:null,ast:g&&f[4]!==''&&f[4]!=null?+f[4]:null,stl:g&&f[5]!=null&&f[5]!==''?+f[5]:null,blk:g&&f[6]!=null&&f[6]!==''?+f[6]:null,tpm:g&&f[7]!=null&&f[7]!==''?+f[7]:null,adj:+f[8]||0}});
+    H2H[norm(f[0])]={g:g,pts:g&&f[2]!==''&&f[2]!=null?+f[2]:null,reb:g&&f[3]!==''&&f[3]!=null?+f[3]:null,ast:g&&f[4]!==''&&f[4]!=null?+f[4]:null,stl:g&&f[5]!=null&&f[5]!==''?+f[5]:null,blk:g&&f[6]!=null&&f[6]!==''?+f[6]:null,tpm:g&&f[7]!=null&&f[7]!==''?+f[7]:null,adj:+f[8]||0,games:f[9]?String(f[9]).split('/').map(function(x){return x.split(',').map(Number)}):[]}});
 }
 function h2hFor(p,st){
   var h=CUSTOM&&!CUSTOM.today?anyH2H(p):H2H[norm(p.n)];if(!h)return null;if(!h.g)return {g:0,v:null};
@@ -1855,6 +1857,7 @@ function renderBoard(){
   renderEpPlayer();
   try{renderHome()}catch(e){}
   try{renderEvTrack()}catch(e){}
+  try{renderEvVs()}catch(e){}
 }
 function renderEpPlayer(){
   var box=$('udPlayer');if(!udSel){box.innerHTML='<p class="ep-empty">Pick a player.</p>';return}
@@ -1957,6 +1960,15 @@ function evRes(r){var L=EVT&&EVT.latest&&slate&&EVT.latest.date===slate.date?EVT
   var x=null;L.forEach(function(y){if(y.n===r.n&&y.st===r.st)x=y});if(!x)return '';
   var t=x.result==='W'?'W">✓ Hit'+(x.actual!=null?' · '+x.actual:''):x.result==='L'?'L">✗ Miss'+(x.actual!=null?' · '+x.actual:''):x.result==='P'?'P">Push':x.result==='V'?'V">DNP':x.live?'o">● Live · '+x.actual:'o">Top 25 #'+x.rk;
   return ' <span class="et-r '+t+'</span>'}
+/* hit rate at tonight's line in his last 10 games vs tonight's opponent */
+var H2HIX={pts:[0],reb:[1],ast:[2],stl:[3],blk:[4],pra:[0,1,2],pr:[0,1],pa:[0,2],ra:[1,2],sb:[3,4]};
+function vsHits(r){var h=H2H[norm(r.n)],ix=H2HIX[r.st];if(!h||!h.games||!h.games.length||!ix)return null;
+  var w=0;h.games.forEach(function(g){var v=0;ix.forEach(function(i){v+=g[i]||0});if(r.side==='OVER'?v>r.line:v<r.line)w++});return {h:w,n:h.games.length}}
+function renderEvVs(){var box=$('evVsBody');if(!box)return;
+  var rows=(udRows||[]).filter(function(r){if(!(r.ev>0))return false;var v=vsHits(r);r.vs=v;return v&&v.n>=5&&v.h/v.n>=.7}).sort(function(a,b){return b.ev-a.ev});
+  box.innerHTML=rows.length?'<div class="ep-tw et"><table><thead><tr><th>Play</th><th>Price</th><th>+EV</th><th>Vs opp</th><th>Last 10</th></tr></thead><tbody>'+rows.map(function(r){var g=gameFor(r.t),o=g?(g.home===r.t?g.away:g.home):'';
+      return '<tr><td class="mk" style="white-space:normal"><button type="button" class="ep-lnk" data-usel="'+esc(r.n)+'">'+esc(r.n)+'</button> <small style="color:#8f7fb3">'+esc(r.t)+'</small> <span class="'+(r.side==='OVER'?'ep-ov':'ep-un')+'">'+(r.side==='OVER'?'O':'U')+r.line+'</span> '+esc(STATS[r.st].short||STATS[r.st].name)+evRes(r)+'</td><td>'+epAm(r.mult)+'</td><td class="pos">+'+r.ev.toFixed(1)+'%</td><td class="pos">'+r.vs.h+'/'+r.vs.n+' vs '+esc(o)+'</td><td>'+(r.hits&&r.hits.n?r.hits.h+'/'+r.hits.n:'–')+'</td></tr>'}).join('')+'</tbody></table></div>'
+    :'<p class="ep-empty">No +EV play tonight has cleared its line in 7 of 10 (70%+) against this opponent.</p>'}
 function evtHeader(){var v=$('recVal'),T=EVT&&EVT.top;if(v&&T){var n=T.w+T.l;v.textContent=T.w+'-'+T.l+(n?' · '+Math.round(100*T.w/n)+'%':'')}}
 function renderEvTrack(){try{evtHeader();renderHome()}catch(e){}var box=$('evTrackBody');if(!box)return;if(!EVT){evtLoad();return}
   var T=EVT.top,N=EVT.topn||25,PR=EVT.pre;if(!T){box.innerHTML='<p class="ep-empty">Tracking starts with tonight\'s board. Plays are logged until their game tips and graded after the final buzzer.</p>';return}
@@ -1985,7 +1997,7 @@ $('udBoard').addEventListener('click',function(e){
   var t=e.target.closest('button');if(!t)return;
   if(t.dataset.udf){udFilter=t.dataset.udf;renderBoard();return}
   if(t.dataset.uside){udSide=t.dataset.uside;renderBoard();return}
-  if(t.dataset.usel){udSel=t.dataset.usel;udTab='all';renderBoard();return}
+  if(t.dataset.usel){udSel=t.dataset.usel;udTab='all';renderBoard();if(t.classList.contains('ep-lnk')){var pp=$('udPlayer');if(pp)pp.scrollIntoView({behavior:'smooth',block:'start'})}return}
   if(t.dataset.utab){udTab=t.dataset.utab;renderEpPlayer();return}
   if(t.dataset.udp){var p=findPlayer(t.dataset.udp);if(!p)return;CUSTOM=null;$('p_stat').value=t.dataset.uds;applyPlayer(p);$('f').scrollIntoView({block:'start'})}
 });
