@@ -3341,5 +3341,214 @@
   "final": true,
   "final_at": "2026-12-12T15:46-06:00",
   "graded": true
+ },
+ "2026-12-29": {
+  "label": "Tuesday, Dec. 29",
+  "picks": [
+   {
+    "n": "Caleb Martin",
+    "t": "DAL",
+    "st": "pts",
+    "side": "OVER",
+    "line": 9.5,
+    "mult": 1.952,
+    "p": 0.4833,
+    "edge": -2.9,
+    "proj": 11.87,
+    "h": "3.5 (3)",
+    "note": "MIA gives up the 1st most points to guards (61.4 a game, +22% vs league avg). Kyrie Irving, P.J. Washington out: +30% role boost. Projects 11.9.",
+    "boost": 30,
+    "outs": [
+     "Kyrie Irving",
+     "P.J. Washington"
+    ],
+    "m": 0.22,
+    "pm": 0.5767
+   },
+   {
+    "n": "Luguentz Dort",
+    "t": "ATL",
+    "st": "pa",
+    "side": "OVER",
+    "line": 13.5,
+    "mult": 1.885,
+    "p": 0.496,
+    "edge": -3.45,
+    "proj": 13.97,
+    "h": "7.9 (5)",
+    "note": "CHI gives up the 2nd most pts + ast to forwards (58.5 a game, +15% vs league avg). Jalen Johnson out: +19% role boost. Projects 14.0.",
+    "boost": 19,
+    "outs": [
+     "Jalen Johnson"
+    ],
+    "m": 0.148,
+    "pm": 0.5025
+   },
+   {
+    "n": "Jared McCain",
+    "t": "OKC",
+    "st": "pra",
+    "side": "OVER",
+    "line": 22.5,
+    "mult": 1.787,
+    "p": 0.5233,
+    "edge": -3.63,
+    "proj": 23.85,
+    "h": "13.0 (6)",
+    "note": "MIL gives up the 5th most pts + reb + ast to guards (83.2 a game, +8% vs league avg). Ajay Mitchell, Jalen Williams, Chet Holmgren out: +22% role boost. Projects 23.8.",
+    "boost": 22,
+    "outs": [
+     "Ajay Mitchell",
+     "Jalen Williams",
+     "Chet Holmgren"
+    ],
+    "m": 0.079,
+    "pm": 0.5247
+   },
+   {
+    "n": "Dyson Daniels",
+    "t": "ATL",
+    "st": "reb",
+    "side": "OVER",
+    "line": 7.5,
+    "mult": 1.709,
+    "p": 0.5478,
+    "edge": -3.74,
+    "proj": 9.08,
+    "h": "7.2 (7)",
+    "note": "CHI gives up the 5th most rebounds to forwards (19.5 a game, +13% vs league avg). Jalen Johnson out: +17% role boost. Projects 9.1.",
+    "boost": 17,
+    "outs": [
+     "Jalen Johnson"
+    ],
+    "m": 0.126,
+    "pm": 0.4801
+   },
+   {
+    "n": "Cooper Flagg",
+    "t": "DAL",
+    "st": "ra",
+    "side": "OVER",
+    "line": 16.5,
+    "mult": 1.833,
+    "p": 0.5102,
+    "edge": -3.54,
+    "proj": 16.65,
+    "h": "11.1 (3)",
+    "note": "MIA gives up the 8th most reb + ast to forwards (26.9 a game, +5% vs league avg). Kyrie Irving, P.J. Washington out: +20% role boost. Projects 16.6.",
+    "boost": 20,
+    "outs": [
+     "Kyrie Irving",
+     "P.J. Washington"
+    ],
+    "m": 0.052,
+    "pm": 0.5006
+   }
+  ],
+  "locked": true,
+  "first_tip": "2026-12-30T00:00+00:00",
+  "lock_at": "2026-12-29T05:00:00+00:00",
+  "first_set": [
+   {
+    "n": "Caleb Martin",
+    "t": "DAL",
+    "st": "pts",
+    "side": "OVER",
+    "line": 9.5,
+    "mult": 1.952,
+    "p": 0.4833,
+    "edge": -2.9,
+    "proj": 11.87,
+    "h": "3.5 (3)",
+    "note": "MIA gives up the 1st most points to guards (61.4 a game, +22% vs league avg). Kyrie Irving, P.J. Washington out: +30% role boost. Projects 11.9.",
+    "boost": 30,
+    "outs": [
+     "Kyrie Irving",
+     "P.J. Washington"
+    ],
+    "m": 0.22,
+    "pm": 0.5767
+   },
+   {
+    "n": "Luguentz Dort",
+    "t": "ATL",
+    "st": "pa",
+    "side": "OVER",
+    "line": 13.5,
+    "mult": 1.885,
+    "p": 0.496,
+    "edge": -3.45,
+    "proj": 13.97,
+    "h": "7.9 (5)",
+    "note": "CHI gives up the 2nd most pts + ast to forwards (58.5 a game, +15% vs league avg). Jalen Johnson out: +19% role boost. Projects 14.0.",
+    "boost": 19,
+    "outs": [
+     "Jalen Johnson"
+    ],
+    "m": 0.148,
+    "pm": 0.5025
+   },
+   {
+    "n": "Jared McCain",
+    "t": "OKC",
+    "st": "pra",
+    "side": "OVER",
+    "line": 22.5,
+    "mult": 1.787,
+    "p": 0.5233,
+    "edge": -3.63,
+    "proj": 23.85,
+    "h": "13.0 (6)",
+    "note": "MIL gives up the 5th most pts + reb + ast to guards (83.2 a game, +8% vs league avg). Ajay Mitchell, Jalen Williams, Chet Holmgren out: +22% role boost. Projects 23.8.",
+    "boost": 22,
+    "outs": [
+     "Ajay Mitchell",
+     "Jalen Williams",
+     "Chet Holmgren"
+    ],
+    "m": 0.079,
+    "pm": 0.5247
+   },
+   {
+    "n": "Dyson Daniels",
+    "t": "ATL",
+    "st": "reb",
+    "side": "OVER",
+    "line": 7.5,
+    "mult": 1.709,
+    "p": 0.5478,
+    "edge": -3.74,
+    "proj": 9.08,
+    "h": "7.2 (7)",
+    "note": "CHI gives up the 5th most rebounds to forwards (19.5 a game, +13% vs league avg). Jalen Johnson out: +17% role boost. Projects 9.1.",
+    "boost": 17,
+    "outs": [
+     "Jalen Johnson"
+    ],
+    "m": 0.126,
+    "pm": 0.4801
+   },
+   {
+    "n": "Cooper Flagg",
+    "t": "DAL",
+    "st": "ra",
+    "side": "OVER",
+    "line": 16.5,
+    "mult": 1.833,
+    "p": 0.5102,
+    "edge": -3.54,
+    "proj": 16.65,
+    "h": "11.1 (3)",
+    "note": "MIA gives up the 8th most reb + ast to forwards (26.9 a game, +5% vs league avg). Kyrie Irving, P.J. Washington out: +20% role boost. Projects 16.6.",
+    "boost": 20,
+    "outs": [
+     "Kyrie Irving",
+     "P.J. Washington"
+    ],
+    "m": 0.052,
+    "pm": 0.5006
+   }
+  ],
+  "midnight": "2026-12-29T02:43-06:00"
  }
 }
