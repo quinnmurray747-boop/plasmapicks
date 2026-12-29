@@ -3368,21 +3368,44 @@
    {
     "n": "Luguentz Dort",
     "t": "ATL",
-    "st": "pa",
+    "st": "pts",
     "side": "OVER",
-    "line": 13.5,
-    "mult": 1.885,
-    "p": 0.496,
-    "edge": -3.45,
-    "proj": 13.97,
-    "h": "7.9 (5)",
-    "note": "CHI gives up the 2nd most pts + ast to forwards (58.5 a game, +15% vs league avg). Jalen Johnson out: +19% role boost. Projects 14.0.",
-    "boost": 19,
+    "line": 11.5,
+    "mult": 1.87,
+    "p": 0.5041,
+    "edge": -3.06,
+    "proj": 12.36,
+    "h": "6.8 (5)",
+    "note": "CHI gives up the 2nd most points to forwards (48.6 a game, +14% vs league avg). Jalen Johnson, CJ McCollum, Aaron Wiggins out: +24% role boost. Projects 12.4.",
+    "boost": 24,
     "outs": [
-     "Jalen Johnson"
+     "Jalen Johnson",
+     "CJ McCollum",
+     "Aaron Wiggins"
     ],
-    "m": 0.148,
-    "pm": 0.5025
+    "m": 0.14,
+    "pm": 0.527
+   },
+   {
+    "n": "Onyeka Okongwu",
+    "t": "ATL",
+    "st": "pts",
+    "side": "OVER",
+    "line": 15.5,
+    "mult": 1.806,
+    "p": 0.5218,
+    "edge": -3.19,
+    "proj": 17.87,
+    "h": "12.8 (7)",
+    "note": "CHI gives up the 4th most points to centers (21.9 a game, +12% vs league avg). Jalen Johnson, CJ McCollum, Aaron Wiggins out: +23% role boost. Projects 17.9.",
+    "boost": 23,
+    "outs": [
+     "Jalen Johnson",
+     "CJ McCollum",
+     "Aaron Wiggins"
+    ],
+    "m": 0.123,
+    "pm": 0.5759
    },
    {
     "n": "Jared McCain",
@@ -3395,8 +3418,8 @@
     "edge": -3.63,
     "proj": 23.85,
     "h": "13.0 (6)",
-    "note": "MIL gives up the 5th most pts + reb + ast to guards (83.2 a game, +8% vs league avg). Ajay Mitchell, Jalen Williams, Chet Holmgren out: +22% role boost. Projects 23.8.",
-    "boost": 22,
+    "note": "MIL gives up the 5th most pts + reb + ast to guards (83.2 a game, +8% vs league avg). Ajay Mitchell, Jalen Williams, Chet Holmgren out: +23% role boost. Projects 23.8.",
+    "boost": 23,
     "outs": [
      "Ajay Mitchell",
      "Jalen Williams",
@@ -3404,25 +3427,6 @@
     ],
     "m": 0.079,
     "pm": 0.5247
-   },
-   {
-    "n": "Dyson Daniels",
-    "t": "ATL",
-    "st": "reb",
-    "side": "OVER",
-    "line": 7.5,
-    "mult": 1.709,
-    "p": 0.5478,
-    "edge": -3.74,
-    "proj": 9.08,
-    "h": "7.2 (7)",
-    "note": "CHI gives up the 5th most rebounds to forwards (19.5 a game, +13% vs league avg). Jalen Johnson out: +17% role boost. Projects 9.1.",
-    "boost": 17,
-    "outs": [
-     "Jalen Johnson"
-    ],
-    "m": 0.126,
-    "pm": 0.4801
    },
    {
     "n": "Cooper Flagg",
@@ -3549,6 +3553,18 @@
     "pm": 0.5006
    }
   ],
-  "midnight": "2026-12-29T02:43-06:00"
+  "midnight": "2026-12-29T02:43-06:00",
+  "rebuilds": [
+   {
+    "at": "2026-12-29T02:48-06:00",
+    "from": [
+     "Caleb Martin",
+     "Luguentz Dort",
+     "Jared McCain",
+     "Dyson Daniels",
+     "Cooper Flagg"
+    ]
+   }
+  ]
  }
 }
