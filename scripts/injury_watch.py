@@ -31,6 +31,31 @@ def main():
             if nm(k)==nm(n): return any(x and x[0]>0 for x in v[-5:])
         return True
     grp=lambda x:'B' if re.search('C|PF',str(x)) else ('G' if re.search('PG|SG',str(x)) else 'W')
+    # rest days: a Questionable player who usually sits the second night of a back-to-back is treated as Out.
+    # Owner's list plus anyone who sat at least half of this season's back-to-back second nights (2+ of them).
+    REST={'lebron james','joel embiid'}
+    tday=dt.date.fromisoformat(today)
+    def mdd(x):   # 'MM-DD' in the season that contains today
+        m,d_=map(int,str(x).split('-')[:2]); y=tday.year if m<=tday.month or tday.month>=8 else tday.year-1
+        if tday.month>=8 and m<8: y=tday.year+1
+        return dt.date(y,m,d_)
+    def b2b_tonight(t):
+        g=(logs.get(t) or {}).get('g',[])
+        try: return bool(g) and mdd(g[-1][0] if isinstance(g[-1],list) else g[-1])==tday-dt.timedelta(days=1)
+        except Exception: return False
+    def sits_b2b(n,t):
+        if nm(n) in REST: return True
+        L=logs.get(t) or {}; g=L.get('g',[]); me=None
+        for k,v in (L.get('p') or {}).items():
+            if nm(k)==nm(n): me=v
+        if not me: return False
+        try: D=[mdd(x[0] if isinstance(x,list) else x) for x in g]
+        except Exception: return False
+        sat=tot=0
+        for i in range(1,len(D)):
+            if (D[i]-D[i-1]).days==1 and me[i-1] and me[i-1][0]>0:   # he played night one
+                tot+=1; sat+=not (me[i] and me[i][0]>0)
+        return tot>=2 and sat/tot>=.5
     # game states today
     sb=requests.get(API+'scoreboard?dates='+today.replace('-',''),timeout=20).json()
     state={}
@@ -50,6 +75,8 @@ def main():
             p=players.get(nm(name))
             if not t and p: t=p['t']
             if st in ('out','doubtful') and t in state: out.append((p['n'] if p else name,t))   # doubtful players almost never play
+            elif st in ('questionable','day-to-day') and t in state and b2b_tonight(t) and sits_b2b(name,t):
+                out.append((p['n'] if p else name,t)); print('questionable on a back-to-back, treated as out:',name,t)
     print('out on today\'s slate:',', '.join(f'{n} ({t})' for n,t in out) or 'none')
     op=os.path.join(ROOT,'data','out.json'); O=json.load(open(op)) if os.path.exists(op) else {}
     known={nm(n) for n in O.get(today,[])}
