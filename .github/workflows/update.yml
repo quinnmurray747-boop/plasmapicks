@@ -19,6 +19,7 @@ on:
   workflow_dispatch:
     inputs:
       repick_drop: {description: 'Locked plays to replace (names, ;-separated)', required: false, default: ''}
+      rebuild: {description: 'Rebuild the Best 5 after injury news (1)', required: false, default: ''}
       repick_skip: {description: 'Teams whose games have started', required: false, default: ''}
       fetch: {description: 'Pull fresh odds now (1) instead of the saved lines', required: false, default: '0'}
 permissions:
@@ -44,6 +45,7 @@ jobs:
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           REPICK_DROP: ${{ inputs.repick_drop }}
+          REBUILD: ${{ inputs.rebuild }}
           REPICK_SKIP: ${{ inputs.repick_skip }}
           ODDS_FETCH: ${{ inputs.fetch }}
         run: python scripts/update.py /tmp/hoopr/nba/player_box/parquet/player_box_2027.parquet /tmp/hoopr/nba/player_box/parquet/player_box_2026.parquet /tmp/hoopr/nba/player_box/parquet/player_box_2025.parquet

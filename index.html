@@ -696,7 +696,7 @@ body.vboard .wrap>*{order:5}body.vboard .topbar{order:0}body.vboard #tabNBA{orde
 @media(max-width:700px){.topbar .viewtabs{margin-top:0}.topbar .viewtabs button{padding:8px 6px;font-size:12.5px;min-height:40px}.topbar .viewtabs .bkname{display:none}}
 /* ===== Home (landing) ===== */
 body:not(.vhome) .hm{display:none!important}
-#nbaTop5,#units,#tonight,#hdrProps,#trackedCard,#recPop{display:none!important}   /* Top Plays retired: the +EV Top 25 replaces them */
+#tonight,#hdrProps,#trackedCard,#recPop{display:none!important}
 .pitch{display:none!important}
 body.vhome .wrap>*:not(.topbar):not(.hm):not(#nbaTop5):not(#units){display:none!important}
 body.vhome .wrap{display:flex;flex-direction:column}
@@ -863,7 +863,7 @@ body.vhome .topbar{order:0}body.vhome #hdrProps{display:none!important}body.vhom
   <div class="topright">
   <a class="discord" href="https://discord.gg/JGDGrSrNk" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg><span class="long">Join the Discord for Premium</span><span class="short">Premium Discord</span></a>
   <div class="recwrap">
-    <button type="button" class="record" id="recBtn" aria-expanded="false" aria-controls="recPop"><span>+EV Top 25</span><b id="recVal">0-0</b></button>
+    <button type="button" class="record" id="recBtn" aria-expanded="false" aria-controls="recPop"><span>Best 5</span><b id="recVal">0-0</b></button>
     <div class="recpop" id="recPop" hidden></div>
   </div>
   </div>
@@ -871,22 +871,22 @@ body.vhome .topbar{order:0}body.vhome #hdrProps{display:none!important}body.vhom
     <button type="button" data-view="home" aria-pressed="false">Home</button>
     <button type="button" data-view="engine" aria-pressed="true">Prop Engine</button>
     <button type="button" data-view="board" aria-pressed="false">+EV Board</button>
+    <a href="results.html">Results</a>
   </nav>
 </nav>
 <section class="hm hmA" id="homeA" aria-labelledby="hmH1">
   <div class="hm-hero">
     <div class="hm-copy">
-      <span class="hm-status"><span><i class="hm-dot"></i>Top 25 +EV plays: <b id="hmWin">–</b> hit rate</span><code id="hmRec">tracked record</code></span>
+      <span class="hm-status"><span><i class="hm-dot"></i>Best 5 plays: <b id="hmWin">–</b> hit rate</span><code id="hmRec">tracked record</code></span>
       <h1 id="hmH1">Stop Donating Your Bankroll to Sportsbooks. Find the Hidden Edge in NBA Player Props.</h1>
       <p class="hm-lede">Our engine plays out every prop thousands of times before tip, using what each defense allows to guards, forwards and centers, his history against that team, and who is out tonight. Then it prices the result against the live DraftKings line, so you can spot the +EV bets before the numbers move.</p>
       <div class="hm-ctas"><button type="button" class="hm-btn" data-go="board">Open Tonight's +EV Board</button><a class="hm-btn ghost" href="https://discord.gg/JGDGrSrNk" target="_blank" rel="noopener noreferrer">Join Premium Discord</a></div>
-      <p class="hm-small">Free daily props and cheat sheets in our Discord. Every night's Top 25 +EV plays are tracked in public: <span id="hmRec2">–</span>.</p>
+      <p class="hm-small">Free daily props and cheat sheets in our Discord. Every Best 5 play is tracked in public: <span id="hmRec2">–</span>.</p>
     </div>
     <div class="hm-card" id="hmLive"><p class="hm-empty">Loading today's Top Plays…</p></div>
   </div>
 </section>
 <section class="hm hmB" id="homeB">
-  <div class="hm-sec" id="t25" style="padding-top:44px"><div class="hm-head"><h2>Tonight's Top 25 +EV Plays</h2><p>Every NBA prop on tonight's board, ranked by expected value at the DraftKings price, with at most 2 plays per player. These 25 are logged before tip and graded from the final box score.</p></div><div class="hm-t25" id="hmT25"></div></div>
   <div class="hm-books"><p>Every prop is priced off <b>DraftKings</b> lines. Play our picks wherever you bet:</p>
     <div class="hm-chips"><span><i>D</i>DraftKings</span><span><i>F</i>FanDuel</span><span><i>U</i>Underdog Fantasy</span><span><i>P</i>PrizePicks</span><span><i>C</i>Caesars</span><span><i>E</i>ESPN Bet</span></div></div>
 
@@ -916,13 +916,13 @@ body.vhome .topbar{order:0}body.vhome #hdrProps{display:none!important}body.vhom
   </div>
 
   <div class="hm-sec hm-two">
-    <div class="hm-head"><h2>Our Verified Results Tracker</h2><p>We track every night's Top 25 +EV plays. The record, the units and every win and loss stay up, so you always know exactly where we stand.</p>
-      <button type="button" class="hm-btn ghost sm" data-go="board">Open the +EV tracker</button></div>
+    <div class="hm-head"><h2>Our Verified Results Tracker</h2><p>We track every Best 5 play. The record, the units and every win and loss stay up, so you always know exactly where we stand.</p>
+      <a class="hm-btn ghost sm" href="results.html">See every graded pick</a></div>
     <div class="hm-res" id="hmRes"></div>
   </div>
 
   <div class="hm-sec hm-two">
-    <div class="hm-head"><h2>How Every Pick Is Posted and Graded</h2><p>No deleted posts, no fake streaks. Every night's Top 25 is logged on this site before tip, with the exact line and price. After the final whistle each pick is graded against the official box score and added to the permanent tracker.</p></div>
+    <div class="hm-head"><h2>How Every Pick Is Posted and Graded</h2><p>No deleted posts, no fake streaks. Every night's Best 5 is posted on this site before tip, with the exact line and price. After the final whistle each pick is graded against the official box score and added to the permanent tracker.</p></div>
     <div class="hm-steps"><div><i>🔒</i>Posted before tip</div><div><i>📋</i>Locked in the log</div><div><i>✓</i>Graded from the final box score</div>
       <a class="hm-btn ghost sm" href="https://discord.gg/JGDGrSrNk" target="_blank" rel="noopener noreferrer">Join Premium Discord</a></div>
   </div>
@@ -989,7 +989,7 @@ body.vhome .topbar{order:0}body.vhome #hdrProps{display:none!important}body.vhom
 <div class="tabpane" id="tabNBA">
 <section class="panel top5" id="nbaTop5" hidden>
   <div class="slatehead tp-head">
-    <div class="tp-title"><img class="tp-logo" src="logo-128.png" alt="PlasmaPicks" width="44" height="44"><div><h2>Top Plays</h2><p id="nbaTopSub"></p></div></div>
+    <div class="tp-title"><img class="tp-logo" src="logo-128.png" alt="PlasmaPicks" width="44" height="44"><div><h2>Best 5</h2><p id="nbaTopSub"></p></div></div>
     <span id="lockCd"></span>
   </div>
   <div class="picks" id="nbaTopCards"></div>
@@ -1132,7 +1132,7 @@ body.vhome .topbar{order:0}body.vhome #hdrProps{display:none!important}body.vhom
 </section>
 </div>
 <footer>
-  <a href="results.html">Top Plays results</a> · <a href="https://discord.gg/JGDGrSrNk" target="_blank" rel="noopener noreferrer">Discord</a><br>
+  <a href="results.html">Best 5 results</a> · <a href="https://discord.gg/JGDGrSrNk" target="_blank" rel="noopener noreferrer">Discord</a><br>
   Estimates, not guarantees. The simulation's spreads, matchup swing, blowout effects and scoring sensitivity are default assumptions, and a projection is only as good as the minutes and injury information entered. 21+. Gambling problem? Call 1-800-GAMBLER.
 </footer>
 </div>
@@ -1591,7 +1591,7 @@ var FBTOP=FBTOP||null;
     var W=R.w,L=R.l,P=R.p,live=0;
     R.days.forEach(function(d){d.picks.forEach(function(x){if(x.live)live++;if(x.result&&!x._b){if(x.result==='W')W++;else if(x.result==='L')L++;else if(x.result==='P')P++}})});
     var n=W+L;
-    if(!window.__evRec)v.textContent='–';
+    v.textContent=W+'-'+L+(P?'-'+P:'')+(n?' · '+Math.round(100*W/n)+'%':'');
     b.classList.toggle('islive',live>0);b.title=live?live+' Top Plays in progress':'';
     var keep=pop.scrollTop;
     pop.innerHTML='<p class="rechead">The Top Plays are set at 11 PM CT the night before, refreshed at midnight and 8:00 AM, and get one final update at 4:00 PM CT. After that, only a player ruled out before tip changes a play. Plays are graded live from the box score as each one hits or misses. Pushes and players who sit out don\'t count.</p>'+
@@ -1605,7 +1605,7 @@ var FBTOP=FBTOP||null;
   window.__rec=R;
   draw();
   if(window.PPLive)PPLive.watch(R.days,function(){draw();if(typeof renderTonight==='function')renderTonight()});
-  b.addEventListener('click',function(){if(window.ppSetView){window.ppSetView('board',true);window.scrollTo({top:0,behavior:'smooth'})}});
+  b.addEventListener('click',function(){location.href='results.html'});
   document.addEventListener('click',function(e){if(!pop.hidden&&!e.target.closest('.recwrap')){pop.hidden=true;b.setAttribute('aria-expanded','false')}});
 })();
 function otherBooks(p,st){var out=[];if(CUSTOM&&!CUSTOM.today)return out;Object.keys(OB).forEach(function(b){var u=(OB[b][norm(p.n)]||{})[st];if(u&&out.length<NB-1)out.push({name:b,line:u.line,over:m2a(u.hi),under:m2a(u.lo)})});return out}
@@ -1800,10 +1800,29 @@ function renderNbaTop(){
       var u=udFor(p,r.st),mult=u?(side==='OVER'?u.hi:u.lo):r.mult;
       cand.push({r:Object.assign({},r,{side:side,p:pb,pModel:pModel,mult:mult,need:1/mult,edge:(pb-1/mult)*100,mEff:me,books:f.n}),p:p,g:g,gi:gi,score:pb*100+me*20});
     });
-    cand.sort(function(a,b){return b.score-a.score});
-    cand.forEach(function(c){if(out.length>=5||seen[c.r.n]||(pg[c.gi]||0)>=3)return;seen[c.r.n]=1;pg[c.gi]=(pg[c.gi]||0)+1;out.push(c)});
+    /* BEST 5 (Dec 29): matchup first, injuries second. For every Over with a DraftKings line: what tonight's opponent
+       allows in that stat to his position group vs the league average, plus his role boost from teammates out tonight.
+       Needs a matchup at least 3% better than average, a projection at or above the line and a price from -220 to +100.
+       One play per player, at most 2 per game. */
+    if(!window.__modelPicks&&!out.length){
+      slate.players.forEach(function(p){
+        if(isOut(p)||!(p.m>=22&&p.g>=5))return;var gi=-1;slate.games.forEach(function(g,i){if(g.home===p.t||g.away===p.t)gi=i});var g=slate.games[gi];if(!g)return;
+        var opp=g.home===p.t?g.away:g.home,set=autoSet(p),outs=Object.keys(set).filter(function(n){var q=findPlayer(n);return q&&((q.pts||0)>=10||(q.m||0)>=24)});
+        ['pts','reb','ast','pra','pr','pa','ra'].forEach(function(st){
+          var u=udFor(p,st);if(!u||!(u.hi>=1.4545&&u.hi<=2.0)||u.line<3.5)return;
+          var dv=dvpFor(p,st,opp);if(!dv||!(dv.avg>0))return;var mp=(dv.v/dv.avg-1)*100;if(mp<3)return;
+          var bo=+boostFor(p,st,set)||0;
+          var ev=evaluate(slateInput(p,st),2000);if(ev.error||!(ev.proj>=u.line))return;
+          var po=ev.best&&ev.best.side==='OVER'?ev.best.pModel:(ev.best?1-ev.best.pModel:null),fo=(1/u.hi)/((1/u.hi)+(1/u.lo));
+          var why=opp+' gives up the '+dv.rk+' most '+STATS[st].name.toLowerCase()+' to '+String(dv.pos).toLowerCase()+' ('+dv.v.toFixed(1)+' a game, +'+mp.toFixed(0)+'% vs league avg)'+(outs.length&&bo>0?'. '+outs.slice(0,3).join(', ')+' out: +'+Math.round(bo)+'% role boost':'')+'. Projects '+ev.proj.toFixed(1)+'.';
+          cand.push({r:{n:p.n,t:p.t,st:st,side:'OVER',line:+u.line,mult:u.hi,p:fo,pModel:po,need:1/u.hi,edge:(fo-1/u.hi)*100,proj:ev.proj,mEff:mp/100,boost:bo,outs:outs,note:why,h:h2hText(p,st)},p:p,g:g,gi:gi,score:Math.min(mp,35)+1.5*Math.max(0,bo)});
+        });
+      });
+      cand.sort(function(a,b){return b.score-a.score});
+      cand.forEach(function(c){if(out.length>=5||seen[c.r.n]||(pg[c.gi]||0)>=2)return;seen[c.r.n]=1;pg[c.gi]=(pg[c.gi]||0)+1;out.push(c)});
+    }
   }
-  window.__top5=out.map(function(x){var r=x.r,f=function(v,d){return v!=null&&isFinite(v)?+(+v).toFixed(d):null};return {n:r.n,t:r.t,st:r.st,side:r.side,line:r.line,mult:f(r.mult,3),p:f(r.p,4),edge:f(r.edge,2),proj:f(r.proj,2),h:r.h||'',m:r.mEff!=null?+r.mEff.toFixed(3):undefined,pm:r.pModel!=null?+r.pModel.toFixed(4):undefined,staff:r.staff||undefined,league:r.league,opp:r.opp,home:r.home,stname:r.stname,time:r.time,tcol:r.tcol,jersey:r.jersey}});
+  window.__top5=out.map(function(x){var r=x.r,f=function(v,d){return v!=null&&isFinite(v)?+(+v).toFixed(d):null};return {n:r.n,t:r.t,st:r.st,side:r.side,line:r.line,mult:f(r.mult,3),p:f(r.p,4),edge:f(r.edge,2),proj:f(r.proj,2),h:r.h||'',note:r.note||undefined,boost:r.boost!=null?f(r.boost,1):undefined,outs:r.outs&&r.outs.length?r.outs:undefined,m:r.mEff!=null?+r.mEff.toFixed(3):undefined,pm:r.pModel!=null?+r.pModel.toFixed(4):undefined,staff:r.staff||undefined,league:r.league,opp:r.opp,home:r.home,stname:r.stname,time:r.time,tcol:r.tcol,jersey:r.jersey}});
   if(!out.length){box.hidden=true;return}box.hidden=false;
   $('nbaTopSub').textContent=(slate.label||'')+' · '+BK()+' lines, read '+String(udMeta.updated||'').replace(/^.*?,\s*(?=\d+:)/,'')+'';tickLock();if(!lockTimer)lockTimer=setInterval(tickLock,30000);
   $('nbaTopCards').innerHTML=out.map(function(x,i){if(x.r.league==='nfl'){var q=x.r,ov=q.side==='OVER',bq=nflBadge(q),dash='–';
@@ -1881,26 +1900,24 @@ function renderEpPlayer(){
 function renderHome(){
   if(!$('homeA'))return;
   if(!EVT)evtLoad();
-  var T=(EVT&&EVT.top)||{w:0,l:0,u:0},w=T.w,l=T.l,u=T.u||0,seq=[];
-  ((EVT&&EVT.days)||[]).slice().reverse().forEach(function(d){var i;for(i=0;i<(d.tw||0);i++)seq.push('w');for(i=0;i<(d.tl||0);i++)seq.push('l')});
+  var R=window.__rec,w=0,l=0,u=0,seq=[];
+  if(R&&R.days){R.days.slice().sort(function(a,b){return a.date<b.date?-1:1}).forEach(function(d){d.picks.forEach(function(x){
+    if(x.result==='W'){w++;u+=1;seq.push('w')}else if(x.result==='L'){l++;u-=riskFor(x)/10;seq.push('l')}})})}
   var pct=w+l?Math.round(w/(w+l)*100):null;
   $('hmWin').textContent=pct!=null?pct+'%':'–';$('hmRec').textContent=(w+l?w+'-'+l:'0-0')+' tracked record';
   $('hmRec2').textContent=(w+l?w+'-'+l+' ('+pct+'%), '+(u>=0?'+':'−')+Math.abs(u).toFixed(2)+' units':'starting fresh');
   $('hmRes').innerHTML='<div class="hm-ring" style="background:conic-gradient(#c084fc '+(pct||0)*3.6+'deg,rgba(255,255,255,.06) 0)"><div><span><b>'+(pct!=null?pct+'%':'–')+'</b><small>Hit rate</small></span></div></div>'+
-    '<span class="hm-rk">TOP 25 +EV PLAYS TRACKED</span><span class="hm-rec">'+w+'-'+l+'</span>'+
+    '<span class="hm-rk">BEST 5 PLAYS TRACKED</span><span class="hm-rec">'+w+'-'+l+'</span>'+
     '<span class="hm-units">UNITS WON<b>'+(u>=0?'+':'−')+Math.abs(u).toFixed(2)+'u</b></span>'+
     '<div class="hm-grid">'+seq.slice(-36).map(function(s){return '<i class="'+s+'"></i>'}).join('')+'</div>'+
     '<div class="hm-wl"><span><i></i>Wins <b>'+w+'</b></span><span><i class="l"></i>Losses <b>'+l+'</b></span></div>';
   /* tonight's Top 25 by +EV (same ranking the tracker logs), with results once graded */
-  var L=EVT&&EVT.latest&&slate&&EVT.latest.date===slate.date?EVT.latest.plays:[],RES={};L.forEach(function(x){RES[x.n+'|'+x.st]=x});
-  var per={},t25=(udRows||[]).filter(function(r){return r.ev>0}).slice().sort(function(a,b){return b.ev-a.ev}).filter(function(r){per[r.n]=(per[r.n]||0)+1;return per[r.n]<=2}).slice(0,25);   // at most 2 plays per player
-  if(L.length)t25=L;   // once tonight's list is logged, show exactly the tracked 25 (graded live below), not a re-sort of later lines
-  var item=function(x,i){var c=TCOL[x.t]||['6d28d9','ffffff'],j=JERSEY[x.n],g=RES[x.n+'|'+x.st]||{},r=g.result,
-      res=r==='W'?'<em class="W">Win'+(g.actual!=null?' · '+g.actual:'')+'</em>':r==='L'?'<em class="L">Loss'+(g.actual!=null?' · '+g.actual:'')+'</em>':r==='P'?'<em>Push</em>':r==='V'?'<em>DNP</em>':g.live?'<em>Live · '+g.actual+'</em>':'<em>+'+x.ev.toFixed(1)+'%</em>';
-    return '<div class="hm-tp"><span class="hm-rkn">'+(i+1)+'</span><span class="hm-jn" style="background:#'+c[0]+';color:#'+c[1]+';border-color:#'+c[1]+'">'+esc(j!=null&&j!==''?j:x.t)+'</span><span><b>'+esc(x.n)+'</b><small>'+(x.side==='OVER'?'Over ':'Under ')+x.line+' '+esc(STATS[x.st]?STATS[x.st].name:x.st)+' · '+esc(x.t)+' · '+epAm(x.mult)+'</small></span>'+res+'</div>'};
-  $('hmLive').innerHTML='<div class="hm-ct"><span class="hm-live"><i></i>Tonight\'s Top 25 +EV</span><span class="hm-ev">'+t25.length+' plays</span></div>'+
-    (t25.length?t25.slice(0,6).map(item).join('')+'<button type="button" class="hm-btn ghost wide" data-go="t25">See all '+t25.length+' plays</button>':'<p class="hm-empty" style="margin-top:14px">Tonight\'s Top 25 posts once DraftKings lines are up.</p>');
-  if($('hmT25'))$('hmT25').innerHTML=t25.length?t25.map(item).join(''):'<p class="hm-empty">Tonight\'s Top 25 posts once DraftKings lines are up.</p>';
+  var b5=(FBTOP&&slate&&FBTOP.date===slate.date&&FBTOP.picks&&FBTOP.picks.length?FBTOP.picks:(window.__top5||[]));
+  var item=function(x,i){var c=TCOL[x.t]||['6d28d9','ffffff'],j=JERSEY[x.n],r=x.result,
+      res=r==='W'?'<em class="W">✓ Hit'+(x.actual!=null?' · '+x.actual:'')+'</em>':r==='L'?'<em class="L">✗ Miss'+(x.actual!=null?' · '+x.actual:'')+'</em>':r==='P'?'<em>Push</em>':r==='V'?'<em>Reboot</em>':x.live?'<em>● Live · '+x.actual+'</em>':'<em>'+epAm(x.mult)+'</em>';
+    return '<div class="hm-tp"><span class="hm-rkn">'+(i+1)+'</span><span class="hm-jn" style="background:#'+c[0]+';color:#'+c[1]+';border-color:#'+c[1]+'">'+esc(j!=null&&j!==''?j:x.t)+'</span><span><b>'+esc(x.n)+'</b><small>'+(x.side==='OVER'?'Over ':'Under ')+x.line+' '+esc(STATS[x.st]?STATS[x.st].name:(x.stname||x.st))+' · '+esc(x.t)+'</small></span>'+res+'</div>'};
+  $('hmLive').innerHTML='<div class="hm-ct"><span class="hm-live"><i></i>Tonight\'s Best 5</span><span class="hm-ev">Matchup + injuries</span></div>'+
+    (b5.length?b5.map(item).join('')+'<p class="hm-foot" style="font-family:var(--tx);color:#8f84ad;font-size:12.5px">Picked on what tonight\'s defense allows and who\'s out. Posted before tip, graded live.</p>':'<p class="hm-empty" style="margin-top:14px">Tonight\'s Best 5 posts once lines are up.</p>');
   var rows=(udRows||[]).filter(function(r){return r.ev>0&&r.st!=='stl'&&r.st!=='blk'&&r.st!=='sb'}).slice().sort(function(a,b){return b.ev-a.ev}),seen={},best=[];
   rows.forEach(function(r){if(!seen[r.n]){seen[r.n]=1;best.push(r)}});
   if(!best.length){$('hmBoard').innerHTML='<p class="hm-empty">Tonight\'s board loads once lines are posted.</p>';return}
@@ -1969,7 +1986,7 @@ function renderEvVs(){var box=$('evVsBody');if(!box)return;
   box.innerHTML=rows.length?'<div class="ep-tw et"><table><thead><tr><th>Play</th><th>Price</th><th>+EV</th><th>Vs opp</th><th>Last 10</th></tr></thead><tbody>'+rows.map(function(r){var g=gameFor(r.t),o=g?(g.home===r.t?g.away:g.home):'';
       return '<tr><td class="mk" style="white-space:normal"><button type="button" class="ep-lnk" data-usel="'+esc(r.n)+'">'+esc(r.n)+'</button> <small style="color:#8f7fb3">'+esc(r.t)+'</small> <span class="'+(r.side==='OVER'?'ep-ov':'ep-un')+'">'+(r.side==='OVER'?'O':'U')+r.line+'</span> '+esc(STATS[r.st].short||STATS[r.st].name)+evRes(r)+'</td><td>'+epAm(r.mult)+'</td><td class="pos">+'+r.ev.toFixed(1)+'%</td><td class="pos">'+r.vs.h+'/'+r.vs.n+' vs '+esc(o)+'</td><td>'+(r.hits&&r.hits.n?r.hits.h+'/'+r.hits.n:'–')+'</td></tr>'}).join('')+'</tbody></table></div>'
     :'<p class="ep-empty">No +EV play tonight has cleared its line in 7 of 10 (70%+) against this opponent.</p>'}
-function evtHeader(){var v=$('recVal'),T=EVT&&EVT.top;if(v&&T){var n=T.w+T.l;v.textContent=T.w+'-'+T.l+(n?' · '+Math.round(100*T.w/n)+'%':'')}}
+function evtHeader(){}
 function renderEvTrack(){try{evtHeader();renderHome()}catch(e){}var box=$('evTrackBody');if(!box)return;if(!EVT){evtLoad();return}
   var T=EVT.top,N=EVT.topn||25,PR=EVT.pre;if(!T){box.innerHTML='<p class="ep-empty">Tracking starts with tonight\'s board. Plays are logged until their game tips and graded after the final buzzer.</p>';return}
   var pc=function(o){return o.w+o.l?Math.round(o.w/(o.w+o.l)*100)+'%':'–'},sg=function(v){return (v>=0?'+':'−')+Math.abs(v).toFixed(2)},roi=function(o){return o.risk?((o.u/o.risk)*100).toFixed(1)+'%':'–'},cls=function(v){return v>0?'pos':v<0?'neg':''};

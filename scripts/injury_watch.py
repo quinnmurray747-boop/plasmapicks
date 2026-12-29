@@ -59,6 +59,9 @@ def main():
     for k in [k for k in O if k<(dt.date.fromisoformat(today)-dt.timedelta(days=14)).isoformat()]: del O[k]
     json.dump(O,open(op,'w'),indent=1)
     print('newly out:',', '.join(n for n,_ in new))
+    gh=os.environ.get('GITHUB_OUTPUT')
+    if gh and any(state.get(t)=='pre' for _,t in new):
+        with open(gh,'a') as f: f.write('rebuild=1\n')
     if not day or not day.get('locked') or day.get('hold'): return   # owner locked the list: an Out becomes a Reboot, no replacement
     drop=[]
     for x in day['picks']:

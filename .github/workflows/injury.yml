@@ -37,4 +37,4 @@ jobs:
         if: steps.when.outputs.go == '1'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run update.yml --ref main -f repick_drop="${{ steps.inj.outputs.drop }}" -f repick_skip="${{ steps.inj.outputs.skip }}"
+        run: gh workflow run update.yml --ref main -f repick_drop="${{ steps.inj.outputs.drop }}" -f repick_skip="${{ steps.inj.outputs.skip }}" -f rebuild="${{ steps.inj.outputs.rebuild }}"

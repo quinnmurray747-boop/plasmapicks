@@ -158,12 +158,33 @@ def main(box_path):
             for x in keep: per[gi.get(x['t'])]=per.get(gi.get(x['t']),0)+1
             for x in top:
                 if len(keep)>=5: break
-                if x['t'] in started or any(y['n']==x['n'] for y in keep) or per.get(gi.get(x['t']),0)>=3: continue
+                if x['t'] in started or any(y['n']==x['n'] for y in keep) or per.get(gi.get(x['t']),0)>=2: continue
                 keep.append(x); per[gi.get(x['t'])]=per.get(gi.get(x['t']),0)+1
             day['overnight']=day.get('overnight') or day['picks']; day['picks']=keep
             day['final']=True; day['final_at']=now.isoformat(timespec='minutes')
             print('FINAL 4 PM Top 5:',[x['n'] for x in keep])
         except Exception as e: print('final update failed, will retry:',e)
+    # injury rebuild: a new Out on today's slate re-runs the Best 5 for games that haven't tipped (role boosts change)
+    if os.environ.get('REBUILD')=='1' and day and day.get('locked') and not day.get('hold') and today==now.date() and top:
+        try:
+            import requests
+            sb=requests.get('https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates='+today.strftime('%Y%m%d'),timeout=20).json()
+            T={'NO':'NOP','SA':'SAS','UTAH':'UTA','GS':'GSW','NY':'NYK','WSH':'WAS'}; gone=set()
+            for e in sb.get('events',[]):
+                tip_=dt.datetime.fromisoformat(e['date'].replace('Z','+00:00'))
+                if e['status']['type']['state']!='pre' or tip_<=now+dt.timedelta(minutes=5): gone|={T.get(c['team']['abbreviation'],c['team']['abbreviation']) for c in e['competitions'][0]['competitors']}
+            gi={}
+            for i,g in enumerate(odds['games']): gi[g[0]]=i; gi[g[1]]=i
+            keep=[x for x in day['picks'] if x['t'] in gone or x.get('result')]; per={}
+            for x in keep: per[gi.get(x['t'])]=per.get(gi.get(x['t']),0)+1
+            for x in top:
+                if len(keep)>=5: break
+                if x['t'] in gone or any(y['n']==x['n'] for y in keep) or per.get(gi.get(x['t']),0)>=2: continue
+                keep.append(x); per[gi.get(x['t'])]=per.get(gi.get(x['t']),0)+1
+            if [x['n']+x['st'] for x in keep]!=[x['n']+x['st'] for x in day['picks']]:
+                day.setdefault('rebuilds',[]).append({'at':now.isoformat(timespec='minutes'),'from':[x['n'] for x in day['picks']]})
+                day['picks']=keep; print('INJURY REBUILD Best 5:',[x['n'] for x in keep])
+        except Exception as e: print('injury rebuild failed:',e)
     # injury re-pick: replace locked plays hurt by a late Out, using fresh numbers, only from games that haven't tipped
     drop={x for x in os.environ.get('REPICK_DROP','').split(';') if x}; skip={x for x in os.environ.get('REPICK_SKIP','').split(';') if x}
     if drop and day and day.get('locked') and not day.get('hold'):
