@@ -3700,22 +3700,22 @@
    {
     "n": "Collin Murray-Boyles",
     "t": "TOR",
-    "st": "pts",
+    "st": "pra",
     "side": "OVER",
-    "line": 14.5,
-    "mult": 1.806,
-    "p": 0.5218,
-    "edge": -3.19,
-    "proj": 15.05,
-    "h": "10.3 (3)",
-    "note": "WAS gives up the 5th most points to forwards (46.5 a game, +9% vs league avg). Scottie Barnes, Kawhi Leonard out: +23% role boost. Projects 15.1.",
-    "boost": 23,
+    "line": 25.5,
+    "mult": 1.847,
+    "p": 0.5061,
+    "edge": -3.53,
+    "proj": 25.72,
+    "h": "17.1 (3)",
+    "note": "WAS gives up the 6th most pts + reb + ast to forwards (73.3 a game, +7% vs league avg). Scottie Barnes, Kawhi Leonard out: +24% role boost. Projects 25.7.",
+    "boost": 24,
     "outs": [
      "Scottie Barnes",
      "Kawhi Leonard"
     ],
-    "m": 0.09,
-    "pm": 0.4747
+    "m": 0.074,
+    "pm": 0.5054
    },
    {
     "n": "Tari Eason",
@@ -3723,18 +3723,38 @@
     "st": "pts",
     "side": "OVER",
     "line": 10.5,
-    "mult": 1.99,
-    "p": 0.4741,
-    "edge": -2.84,
-    "proj": 11.36,
+    "mult": 1.962,
+    "p": 0.4812,
+    "edge": -2.85,
+    "proj": 11.27,
     "h": "9.5 (6)",
-    "note": "GSW gives up the 10th most points to forwards (45.1 a game, +6% vs league avg). Fred VanVleet out: +25% role boost. Projects 11.4.",
+    "note": "GSW gives up the 10th most points to forwards (45.1 a game, +6% vs league avg). Fred VanVleet out: +25% role boost. Projects 11.3.",
     "boost": 25,
     "outs": [
      "Fred VanVleet"
     ],
-    "m": 0.056,
-    "pm": 0.511
+    "m": 0.057,
+    "pm": 0.5053
+   },
+   {
+    "n": "Brandin Podziemski",
+    "t": "GSW",
+    "st": "pts",
+    "side": "OVER",
+    "line": 16.5,
+    "mult": 1.901,
+    "p": 0.4968,
+    "edge": -2.92,
+    "proj": 17.52,
+    "h": "15.0 (9)",
+    "note": "HOU gives up the 10th most points to guards (52.3 a game, +4% vs league avg). Stephen Curry, De'Anthony Melton out: +21% role boost. Projects 17.5.",
+    "boost": 21,
+    "outs": [
+     "Stephen Curry",
+     "De'Anthony Melton"
+    ],
+    "m": 0.039,
+    "pm": 0.5026
    },
    {
     "n": "Alex Sarr",
@@ -3742,60 +3762,39 @@
     "st": "reb",
     "side": "OVER",
     "line": 6.5,
-    "mult": 1.667,
-    "p": 0.561,
-    "edge": -3.89,
-    "proj": 6.8,
+    "mult": 1.685,
+    "p": 0.556,
+    "edge": -3.75,
+    "proj": 6.78,
     "h": "6.3 (7)",
-    "note": "TOR gives up the 8th most rebounds to centers (14.3 a game, +6% vs league avg). Anthony Davis out: +18% role boost. Projects 6.8.",
+    "note": "TOR gives up the 10th most rebounds to centers (14.3 a game, +6% vs league avg). Anthony Davis out: +18% role boost. Projects 6.8.",
     "boost": 18,
     "outs": [
      "Anthony Davis"
     ],
-    "m": 0.064,
-    "pm": 0.5325
+    "m": 0.061,
+    "pm": 0.5285
    },
    {
     "n": "Daniss Jenkins",
     "t": "DET",
     "st": "pts",
     "side": "OVER",
-    "line": 15.5,
-    "mult": 1.962,
-    "p": 0.4812,
-    "edge": -2.85,
-    "proj": 17.09,
+    "line": 14.5,
+    "mult": 1.893,
+    "p": 0.4979,
+    "edge": -3.04,
+    "proj": 16.99,
     "h": "15.1 (3)",
-    "note": "NOP gives up the 3rd most points to guards (56.3 a game, +12% vs league avg). Cade Cunningham, Jalen Duren, John Collins out: +12% role boost. Projects 17.1.",
+    "note": "NOP gives up the 3rd most points to guards (56.3 a game, +12% vs league avg). Cade Cunningham, Jalen Duren, John Collins out: +12% role boost. Projects 17.0.",
     "boost": 12,
     "outs": [
      "Cade Cunningham",
      "Jalen Duren",
      "John Collins"
     ],
-    "m": 0.117,
-    "pm": 0.5354
-   },
-   {
-    "n": "Kevin Huerter",
-    "t": "DET",
-    "st": "pts",
-    "side": "OVER",
-    "line": 10.5,
-    "mult": 1.917,
-    "p": 0.4918,
-    "edge": -2.99,
-    "proj": 12.99,
-    "h": "12.1 (5)",
-    "note": "NOP gives up the 3rd most points to guards (56.3 a game, +12% vs league avg). Cade Cunningham, Jalen Duren, John Collins out: +12% role boost. Projects 13.0.",
-    "boost": 12,
-    "outs": [
-     "Cade Cunningham",
-     "Jalen Duren",
-     "John Collins"
-    ],
-    "m": 0.117,
-    "pm": 0.5766
+    "m": 0.118,
+    "pm": 0.5628
    }
   ],
   "locked": true,
@@ -3846,6 +3845,7 @@
      "Jalen Brunson"
     ]
    }
-  ]
+  ],
+  "refresh_8am": "2026-12-30T08:09-06:00"
  }
 }
