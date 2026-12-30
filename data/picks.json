@@ -3363,7 +3363,9 @@
      "P.J. Washington"
     ],
     "m": 0.219,
-    "pm": 0.5811
+    "pm": 0.5811,
+    "result": "L",
+    "actual": 3
    },
    {
     "n": "Luguentz Dort",
@@ -3384,7 +3386,9 @@
      "Aaron Wiggins"
     ],
     "m": 0.139,
-    "pm": 0.5292
+    "pm": 0.5292,
+    "result": "L",
+    "actual": 8
    },
    {
     "n": "Onyeka Okongwu",
@@ -3405,7 +3409,9 @@
      "Aaron Wiggins"
     ],
     "m": 0.125,
-    "pm": 0.5178
+    "pm": 0.5178,
+    "result": "L",
+    "actual": 15
    },
    {
     "n": "Jared McCain",
@@ -3426,7 +3432,9 @@
      "Chet Holmgren"
     ],
     "m": 0.079,
-    "pm": 0.5035
+    "pm": 0.5035,
+    "result": "L",
+    "actual": 19
    },
    {
     "n": "Toumani Camara",
