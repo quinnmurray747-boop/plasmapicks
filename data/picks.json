@@ -3698,24 +3698,82 @@
   "label": "Wednesday, Dec. 30",
   "picks": [
    {
+    "n": "Trae Young",
+    "t": "WAS",
+    "st": "pa",
+    "side": "OVER",
+    "line": 28.5,
+    "mult": 1.926,
+    "p": 0.4867,
+    "edge": -3.25,
+    "proj": 29.19,
+    "h": "27.7 (7)",
+    "note": "TOR gives up the 8th most pts + ast to guards (68.0 a game, +6% vs league avg). Anthony Davis, Kyshawn George out: +27% role boost. Projects 29.2.",
+    "boost": 27,
+    "outs": [
+     "Anthony Davis",
+     "Kyshawn George"
+    ],
+    "m": 0.056,
+    "pm": 0.5199
+   },
+   {
+    "n": "Matas Buzelis",
+    "t": "CHI",
+    "st": "reb",
+    "side": "OVER",
+    "line": 4.5,
+    "mult": 1.752,
+    "p": 0.5343,
+    "edge": -3.65,
+    "proj": 5.25,
+    "h": "3.7 (9)",
+    "note": "BOS gives up the 4th most rebounds to forwards (19.9 a game, +15% vs league avg). Jalen Smith out: +20% role boost. Projects 5.3.",
+    "boost": 20,
+    "outs": [
+     "Jalen Smith"
+    ],
+    "m": 0.15,
+    "pm": 0.5554
+   },
+   {
     "n": "Collin Murray-Boyles",
     "t": "TOR",
     "st": "pra",
     "side": "OVER",
     "line": 25.5,
-    "mult": 1.847,
-    "p": 0.5061,
+    "mult": 1.8,
+    "p": 0.5203,
     "edge": -3.53,
-    "proj": 25.72,
+    "proj": 25.57,
     "h": "17.1 (3)",
-    "note": "WAS gives up the 6th most pts + reb + ast to forwards (73.3 a game, +7% vs league avg). Scottie Barnes, Kawhi Leonard out: +24% role boost. Projects 25.7.",
+    "note": "WAS gives up the 6th most pts + reb + ast to forwards (73.3 a game, +7% vs league avg). Scottie Barnes, Kawhi Leonard out: +24% role boost. Projects 25.6.",
     "boost": 24,
     "outs": [
      "Scottie Barnes",
      "Kawhi Leonard"
     ],
     "m": 0.074,
-    "pm": 0.5054
+    "pm": 0.5002
+   },
+   {
+    "n": "Devin Booker",
+    "t": "PHX",
+    "st": "reb",
+    "side": "OVER",
+    "line": 3.5,
+    "mult": 1.971,
+    "p": 0.4755,
+    "edge": -3.18,
+    "proj": 3.74,
+    "h": "3.0 (4)",
+    "note": "PHI gives up the 2nd most rebounds to guards (14.3 a game, +13% vs league avg). Dillon Brooks out: +20% role boost. Projects 3.7.",
+    "boost": 20,
+    "outs": [
+     "Dillon Brooks"
+    ],
+    "m": 0.132,
+    "pm": 0.4883
    },
    {
     "n": "Tari Eason",
@@ -3723,10 +3781,10 @@
     "st": "pts",
     "side": "OVER",
     "line": 10.5,
-    "mult": 1.962,
-    "p": 0.4812,
-    "edge": -2.85,
-    "proj": 11.27,
+    "mult": 1.943,
+    "p": 0.4845,
+    "edge": -3.02,
+    "proj": 11.31,
     "h": "9.5 (6)",
     "note": "GSW gives up the 10th most points to forwards (45.1 a game, +6% vs league avg). Fred VanVleet out: +25% role boost. Projects 11.3.",
     "boost": 25,
@@ -3734,67 +3792,7 @@
      "Fred VanVleet"
     ],
     "m": 0.057,
-    "pm": 0.5053
-   },
-   {
-    "n": "Brandin Podziemski",
-    "t": "GSW",
-    "st": "pts",
-    "side": "OVER",
-    "line": 16.5,
-    "mult": 1.901,
-    "p": 0.4968,
-    "edge": -2.92,
-    "proj": 17.52,
-    "h": "15.0 (9)",
-    "note": "HOU gives up the 10th most points to guards (52.3 a game, +4% vs league avg). Stephen Curry, De'Anthony Melton out: +21% role boost. Projects 17.5.",
-    "boost": 21,
-    "outs": [
-     "Stephen Curry",
-     "De'Anthony Melton"
-    ],
-    "m": 0.039,
-    "pm": 0.5026
-   },
-   {
-    "n": "Alex Sarr",
-    "t": "WAS",
-    "st": "reb",
-    "side": "OVER",
-    "line": 6.5,
-    "mult": 1.685,
-    "p": 0.556,
-    "edge": -3.75,
-    "proj": 6.78,
-    "h": "6.3 (7)",
-    "note": "TOR gives up the 10th most rebounds to centers (14.3 a game, +6% vs league avg). Anthony Davis out: +18% role boost. Projects 6.8.",
-    "boost": 18,
-    "outs": [
-     "Anthony Davis"
-    ],
-    "m": 0.061,
-    "pm": 0.5285
-   },
-   {
-    "n": "Daniss Jenkins",
-    "t": "DET",
-    "st": "pts",
-    "side": "OVER",
-    "line": 14.5,
-    "mult": 1.893,
-    "p": 0.4979,
-    "edge": -3.04,
-    "proj": 16.99,
-    "h": "15.1 (3)",
-    "note": "NOP gives up the 3rd most points to guards (56.3 a game, +12% vs league avg). Cade Cunningham, Jalen Duren, John Collins out: +12% role boost. Projects 17.0.",
-    "boost": 12,
-    "outs": [
-     "Cade Cunningham",
-     "Jalen Duren",
-     "John Collins"
-    ],
-    "m": 0.118,
-    "pm": 0.5628
+    "pm": 0.5038
    }
   ],
   "locked": true,
@@ -3844,8 +3842,26 @@
      "Karl-Anthony Towns",
      "Jalen Brunson"
     ]
+   },
+   {
+    "at": "2026-12-30T15:00-06:00",
+    "from": [
+     "Collin Murray-Boyles",
+     "Tari Eason",
+     "Brandin Podziemski",
+     "Alex Sarr",
+     "Daniss Jenkins"
+    ]
    }
   ],
-  "refresh_8am": "2026-12-30T08:09-06:00"
+  "refresh_8am": "2026-12-30T08:09-06:00",
+  "repicks": [
+   {
+    "at": "2026-12-30T15:00-06:00",
+    "dropped": [
+     "Alex Sarr"
+    ]
+   }
+  ]
  }
 }
