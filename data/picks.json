@@ -3700,22 +3700,22 @@
    {
     "n": "Trae Young",
     "t": "WAS",
-    "st": "pa",
+    "st": "pts",
     "side": "OVER",
-    "line": 28.5,
-    "mult": 1.926,
-    "p": 0.4859,
-    "edge": -3.34,
-    "proj": 29.19,
-    "h": "27.7 (7)",
-    "note": "TOR gives up the 8th most pts + ast to guards (68.0 a game, +6% vs league avg). Anthony Davis, Kyshawn George out: +27% role boost. Projects 29.2.",
-    "boost": 27,
+    "line": 18.5,
+    "mult": 1.8,
+    "p": 0.5238,
+    "edge": -3.17,
+    "proj": 19.33,
+    "h": "18.8 (7)",
+    "note": "TOR gives up the 6th most points to guards (53.9 a game, +7% vs league avg). Anthony Davis, Kyshawn George out: +29% role boost. Projects 19.3.",
+    "boost": 29,
     "outs": [
      "Anthony Davis",
      "Kyshawn George"
     ],
-    "m": 0.056,
-    "pm": 0.4902
+    "m": 0.071,
+    "pm": 0.4783
    },
    {
     "n": "Matas Buzelis",
@@ -3756,45 +3756,45 @@
     "pm": 0.4817
    },
    {
-    "n": "Zion Williamson",
-    "t": "NOP",
-    "st": "reb",
+    "n": "Alex Sarr",
+    "t": "WAS",
+    "st": "ra",
     "side": "OVER",
-    "line": 5.5,
-    "mult": 1.781,
-    "p": 0.5265,
-    "edge": -3.5,
-    "proj": 5.64,
-    "h": "5.5 (4)",
-    "note": "DET gives up the 2nd most rebounds to forwards (19.9 a game, +15% vs league avg). Michael Porter Jr., Saddiq Bey out: +12% role boost. Projects 5.6.",
-    "boost": 12,
+    "line": 8.5,
+    "mult": 1.752,
+    "p": 0.5343,
+    "edge": -3.65,
+    "proj": 8.82,
+    "h": "8.9 (7)",
+    "note": "TOR gives up the 9th most reb + ast to centers (18.4 a game, +5% vs league avg). Anthony Davis, Kyshawn George out: +22% role boost. Projects 8.8.",
+    "boost": 22,
     "outs": [
-     "Michael Porter Jr.",
-     "Saddiq Bey"
+     "Anthony Davis",
+     "Kyshawn George"
     ],
-    "m": 0.152,
-    "pm": 0.5032
+    "m": 0.054,
+    "pm": 0.5144
    },
    {
-    "n": "Brandin Podziemski",
-    "t": "GSW",
+    "n": "Paul Reed",
+    "t": "DET",
     "st": "pts",
     "side": "OVER",
-    "line": 16.5,
-    "mult": 1.847,
-    "p": 0.5105,
-    "edge": -3.09,
-    "proj": 17.78,
-    "h": "15.0 (9)",
-    "note": "HOU gives up the 10th most points to guards (52.3 a game, +4% vs league avg). Stephen Curry, De'Anthony Melton, Draymond Green out: +19% role boost. Projects 17.8.",
-    "boost": 19,
+    "line": 10.5,
+    "mult": 1.87,
+    "p": 0.5041,
+    "edge": -3.06,
+    "proj": 11.54,
+    "h": "7.8 (3)",
+    "note": "NOP gives up the 2nd most points to centers (23.4 a game, +20% vs league avg). Cade Cunningham, Jalen Duren, John Collins out: +12% role boost. Projects 11.5.",
+    "boost": 12,
     "outs": [
-     "Stephen Curry",
-     "De'Anthony Melton",
-     "Draymond Green"
+     "Cade Cunningham",
+     "Jalen Duren",
+     "John Collins"
     ],
-    "m": 0.039,
-    "pm": 0.5367
+    "m": 0.197,
+    "pm": 0.5331
    }
   ],
   "locked": true,
@@ -3854,6 +3854,16 @@
      "Alex Sarr",
      "Daniss Jenkins"
     ]
+   },
+   {
+    "at": "2026-12-30T16:44-06:00",
+    "from": [
+     "Trae Young",
+     "Matas Buzelis",
+     "Devin Booker",
+     "Zion Williamson",
+     "Brandin Podziemski"
+    ]
    }
   ],
   "refresh_8am": "2026-12-30T08:09-06:00",
@@ -3862,6 +3872,12 @@
     "at": "2026-12-30T15:00-06:00",
     "dropped": [
      "Alex Sarr"
+    ]
+   },
+   {
+    "at": "2026-12-30T16:44-06:00",
+    "dropped": [
+     "Zion Williamson"
     ]
    }
   ],
