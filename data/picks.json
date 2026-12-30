@@ -3690,5 +3690,45 @@
   ],
   "final": true,
   "final_at": "2026-12-29T16:01-06:00"
+ },
+ "2026-12-30": {
+  "label": "Wednesday, Dec. 30",
+  "picks": [
+   {
+    "n": "Karl-Anthony Towns",
+    "t": "NYK",
+    "st": "ast",
+    "side": "OVER",
+    "line": 3.5,
+    "mult": 1.704,
+    "p": 0.5497,
+    "edge": -3.72,
+    "proj": 4.39,
+    "h": "4.3 (5)",
+    "note": "UTA gives up the 4th most assists to centers (4.5 a game, +14% vs league avg). Projects 4.4.",
+    "boost": 0,
+    "m": 0.143,
+    "pm": 0.5608
+   },
+   {
+    "n": "Jalen Brunson",
+    "t": "NYK",
+    "st": "pts",
+    "side": "OVER",
+    "line": 28.5,
+    "mult": 1.909,
+    "p": 0.4938,
+    "edge": -3.01,
+    "proj": 29.05,
+    "h": "27.5 (4)",
+    "note": "UTA gives up the 2nd most points to guards (57.1 a game, +13% vs league avg). Projects 29.1.",
+    "boost": 0,
+    "m": 0.133,
+    "pm": 0.4887
+   }
+  ],
+  "locked": true,
+  "first_tip": "2026-12-31T00:00+00:00",
+  "lock_at": "2026-12-30T05:00:00+00:00"
  }
 }
