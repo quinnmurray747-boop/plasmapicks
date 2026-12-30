@@ -3704,6 +3704,175 @@
     "side": "OVER",
     "line": 28.5,
     "mult": 1.926,
+    "p": 0.4859,
+    "edge": -3.34,
+    "proj": 29.19,
+    "h": "27.7 (7)",
+    "note": "TOR gives up the 8th most pts + ast to guards (68.0 a game, +6% vs league avg). Anthony Davis, Kyshawn George out: +27% role boost. Projects 29.2.",
+    "boost": 27,
+    "outs": [
+     "Anthony Davis",
+     "Kyshawn George"
+    ],
+    "m": 0.056,
+    "pm": 0.4902
+   },
+   {
+    "n": "Matas Buzelis",
+    "t": "CHI",
+    "st": "reb",
+    "side": "OVER",
+    "line": 4.5,
+    "mult": 1.725,
+    "p": 0.543,
+    "edge": -3.67,
+    "proj": 5.25,
+    "h": "3.7 (9)",
+    "note": "BOS gives up the 4th most rebounds to forwards (19.9 a game, +15% vs league avg). Jalen Smith out: +20% role boost. Projects 5.3.",
+    "boost": 20,
+    "outs": [
+     "Jalen Smith"
+    ],
+    "m": 0.15,
+    "pm": 0.5598
+   },
+   {
+    "n": "Devin Booker",
+    "t": "PHX",
+    "st": "reb",
+    "side": "OVER",
+    "line": 3.5,
+    "mult": 1.971,
+    "p": 0.4755,
+    "edge": -3.18,
+    "proj": 3.74,
+    "h": "3.0 (4)",
+    "note": "PHI gives up the 2nd most rebounds to guards (14.3 a game, +13% vs league avg). Dillon Brooks out: +20% role boost. Projects 3.7.",
+    "boost": 20,
+    "outs": [
+     "Dillon Brooks"
+    ],
+    "m": 0.132,
+    "pm": 0.4817
+   },
+   {
+    "n": "Zion Williamson",
+    "t": "NOP",
+    "st": "reb",
+    "side": "OVER",
+    "line": 5.5,
+    "mult": 1.781,
+    "p": 0.5265,
+    "edge": -3.5,
+    "proj": 5.64,
+    "h": "5.5 (4)",
+    "note": "DET gives up the 2nd most rebounds to forwards (19.9 a game, +15% vs league avg). Michael Porter Jr., Saddiq Bey out: +12% role boost. Projects 5.6.",
+    "boost": 12,
+    "outs": [
+     "Michael Porter Jr.",
+     "Saddiq Bey"
+    ],
+    "m": 0.152,
+    "pm": 0.5032
+   },
+   {
+    "n": "Brandin Podziemski",
+    "t": "GSW",
+    "st": "pts",
+    "side": "OVER",
+    "line": 16.5,
+    "mult": 1.847,
+    "p": 0.5105,
+    "edge": -3.09,
+    "proj": 17.78,
+    "h": "15.0 (9)",
+    "note": "HOU gives up the 10th most points to guards (52.3 a game, +4% vs league avg). Stephen Curry, De'Anthony Melton, Draymond Green out: +19% role boost. Projects 17.8.",
+    "boost": 19,
+    "outs": [
+     "Stephen Curry",
+     "De'Anthony Melton",
+     "Draymond Green"
+    ],
+    "m": 0.039,
+    "pm": 0.5367
+   }
+  ],
+  "locked": true,
+  "first_tip": "2026-12-31T00:00+00:00",
+  "lock_at": "2026-12-30T05:00:00+00:00",
+  "first_set": [
+   {
+    "n": "Karl-Anthony Towns",
+    "t": "NYK",
+    "st": "ast",
+    "side": "OVER",
+    "line": 3.5,
+    "mult": 1.704,
+    "p": 0.5497,
+    "edge": -3.72,
+    "proj": 4.39,
+    "h": "4.3 (5)",
+    "note": "UTA gives up the 4th most assists to centers (4.5 a game, +14% vs league avg). Projects 4.4.",
+    "boost": 0,
+    "m": 0.143,
+    "pm": 0.5608
+   },
+   {
+    "n": "Jalen Brunson",
+    "t": "NYK",
+    "st": "pts",
+    "side": "OVER",
+    "line": 28.5,
+    "mult": 1.909,
+    "p": 0.4938,
+    "edge": -3.01,
+    "proj": 29.05,
+    "h": "27.5 (4)",
+    "note": "UTA gives up the 2nd most points to guards (57.1 a game, +13% vs league avg). Projects 29.1.",
+    "boost": 0,
+    "m": 0.133,
+    "pm": 0.4887
+   }
+  ],
+  "midnight": "2026-12-30T00:09-06:00",
+  "rebuilds": [
+   {
+    "at": "2026-12-30T05:46-06:00",
+    "from": [
+     "Daniss Jenkins",
+     "Kevin Huerter",
+     "Karl-Anthony Towns",
+     "Jalen Brunson"
+    ]
+   },
+   {
+    "at": "2026-12-30T15:00-06:00",
+    "from": [
+     "Collin Murray-Boyles",
+     "Tari Eason",
+     "Brandin Podziemski",
+     "Alex Sarr",
+     "Daniss Jenkins"
+    ]
+   }
+  ],
+  "refresh_8am": "2026-12-30T08:09-06:00",
+  "repicks": [
+   {
+    "at": "2026-12-30T15:00-06:00",
+    "dropped": [
+     "Alex Sarr"
+    ]
+   }
+  ],
+  "overnight": [
+   {
+    "n": "Trae Young",
+    "t": "WAS",
+    "st": "pa",
+    "side": "OVER",
+    "line": 28.5,
+    "mult": 1.926,
     "p": 0.4867,
     "edge": -3.25,
     "proj": 29.19,
@@ -3795,73 +3964,7 @@
     "pm": 0.5038
    }
   ],
-  "locked": true,
-  "first_tip": "2026-12-31T00:00+00:00",
-  "lock_at": "2026-12-30T05:00:00+00:00",
-  "first_set": [
-   {
-    "n": "Karl-Anthony Towns",
-    "t": "NYK",
-    "st": "ast",
-    "side": "OVER",
-    "line": 3.5,
-    "mult": 1.704,
-    "p": 0.5497,
-    "edge": -3.72,
-    "proj": 4.39,
-    "h": "4.3 (5)",
-    "note": "UTA gives up the 4th most assists to centers (4.5 a game, +14% vs league avg). Projects 4.4.",
-    "boost": 0,
-    "m": 0.143,
-    "pm": 0.5608
-   },
-   {
-    "n": "Jalen Brunson",
-    "t": "NYK",
-    "st": "pts",
-    "side": "OVER",
-    "line": 28.5,
-    "mult": 1.909,
-    "p": 0.4938,
-    "edge": -3.01,
-    "proj": 29.05,
-    "h": "27.5 (4)",
-    "note": "UTA gives up the 2nd most points to guards (57.1 a game, +13% vs league avg). Projects 29.1.",
-    "boost": 0,
-    "m": 0.133,
-    "pm": 0.4887
-   }
-  ],
-  "midnight": "2026-12-30T00:09-06:00",
-  "rebuilds": [
-   {
-    "at": "2026-12-30T05:46-06:00",
-    "from": [
-     "Daniss Jenkins",
-     "Kevin Huerter",
-     "Karl-Anthony Towns",
-     "Jalen Brunson"
-    ]
-   },
-   {
-    "at": "2026-12-30T15:00-06:00",
-    "from": [
-     "Collin Murray-Boyles",
-     "Tari Eason",
-     "Brandin Podziemski",
-     "Alex Sarr",
-     "Daniss Jenkins"
-    ]
-   }
-  ],
-  "refresh_8am": "2026-12-30T08:09-06:00",
-  "repicks": [
-   {
-    "at": "2026-12-30T15:00-06:00",
-    "dropped": [
-     "Alex Sarr"
-    ]
-   }
-  ]
+  "final": true,
+  "final_at": "2026-12-30T16:07-06:00"
  }
 }
