@@ -3453,7 +3453,9 @@
      "Damian Lillard"
     ],
     "m": 0.087,
-    "pm": 0.687
+    "pm": 0.687,
+    "result": "L",
+    "actual": 8
    }
   ],
   "locked": true,
@@ -3689,7 +3691,8 @@
    }
   ],
   "final": true,
-  "final_at": "2026-12-29T16:01-06:00"
+  "final_at": "2026-12-29T16:01-06:00",
+  "graded": true
  },
  "2026-12-30": {
   "label": "Wednesday, Dec. 30",
