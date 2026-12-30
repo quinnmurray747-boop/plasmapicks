@@ -3695,6 +3695,81 @@
   "label": "Wednesday, Dec. 30",
   "picks": [
    {
+    "n": "Daniss Jenkins",
+    "t": "DET",
+    "st": "pts",
+    "side": "OVER",
+    "line": 15.5,
+    "mult": 1.962,
+    "p": 0.4812,
+    "edge": -2.85,
+    "proj": 16.45,
+    "h": "15.1 (3)",
+    "note": "NOP gives up the 3rd most points to guards (56.3 a game, +12% vs league avg). Cade Cunningham out: +6% role boost. Projects 16.4.",
+    "boost": 6,
+    "outs": [
+     "Cade Cunningham"
+    ],
+    "m": 0.117,
+    "pm": 0.5062
+   },
+   {
+    "n": "Kevin Huerter",
+    "t": "DET",
+    "st": "pts",
+    "side": "OVER",
+    "line": 10.5,
+    "mult": 1.926,
+    "p": 0.4895,
+    "edge": -2.97,
+    "proj": 12.31,
+    "h": "12.1 (5)",
+    "note": "NOP gives up the 3rd most points to guards (56.3 a game, +12% vs league avg). Cade Cunningham out: +4% role boost. Projects 12.3.",
+    "boost": 4,
+    "outs": [
+     "Cade Cunningham"
+    ],
+    "m": 0.117,
+    "pm": 0.5509
+   },
+   {
+    "n": "Karl-Anthony Towns",
+    "t": "NYK",
+    "st": "ast",
+    "side": "OVER",
+    "line": 3.5,
+    "mult": 1.704,
+    "p": 0.5497,
+    "edge": -3.72,
+    "proj": 4.4,
+    "h": "4.3 (5)",
+    "note": "UTA gives up the 4th most assists to centers (4.5 a game, +14% vs league avg). Projects 4.4.",
+    "boost": 0,
+    "m": 0.143,
+    "pm": 0.5631
+   },
+   {
+    "n": "Jalen Brunson",
+    "t": "NYK",
+    "st": "pts",
+    "side": "OVER",
+    "line": 28.5,
+    "mult": 1.943,
+    "p": 0.4854,
+    "edge": -2.92,
+    "proj": 29,
+    "h": "27.5 (4)",
+    "note": "UTA gives up the 2nd most points to guards (57.1 a game, +13% vs league avg). Projects 29.0.",
+    "boost": 0,
+    "m": 0.133,
+    "pm": 0.491
+   }
+  ],
+  "locked": true,
+  "first_tip": "2026-12-31T00:00+00:00",
+  "lock_at": "2026-12-30T05:00:00+00:00",
+  "first_set": [
+   {
     "n": "Karl-Anthony Towns",
     "t": "NYK",
     "st": "ast",
@@ -3727,8 +3802,6 @@
     "pm": 0.4887
    }
   ],
-  "locked": true,
-  "first_tip": "2026-12-31T00:00+00:00",
-  "lock_at": "2026-12-30T05:00:00+00:00"
+  "midnight": "2026-12-30T00:09-06:00"
  }
 }
