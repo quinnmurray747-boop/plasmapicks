@@ -3715,7 +3715,9 @@
      "Kyshawn George"
     ],
     "m": 0.071,
-    "pm": 0.4783
+    "pm": 0.4783,
+    "result": "L",
+    "actual": 17
    },
    {
     "n": "Matas Buzelis",
@@ -3734,7 +3736,9 @@
      "Jalen Smith"
     ],
     "m": 0.15,
-    "pm": 0.5598
+    "pm": 0.5598,
+    "result": "W",
+    "actual": 7
    },
    {
     "n": "Alex Sarr",
@@ -3754,7 +3758,9 @@
      "Kyshawn George"
     ],
     "m": 0.054,
-    "pm": 0.5144
+    "pm": 0.5144,
+    "result": "L",
+    "actual": 5
    },
    {
     "n": "Paul Reed",
@@ -3775,7 +3781,9 @@
      "John Collins"
     ],
     "m": 0.197,
-    "pm": 0.5331
+    "pm": 0.5331,
+    "result": "L",
+    "actual": 2
    },
    {
     "n": "Devin Booker",
