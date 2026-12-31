@@ -1800,26 +1800,15 @@ function renderNbaTop(){
       var u=udFor(p,r.st),mult=u?(side==='OVER'?u.hi:u.lo):r.mult;
       cand.push({r:Object.assign({},r,{side:side,p:pb,pModel:pModel,mult:mult,need:1/mult,edge:(pb-1/mult)*100,mEff:me,books:f.n}),p:p,g:g,gi:gi,score:pb*100+me*20});
     });
-    /* BEST 5 (Dec 29): matchup first, injuries second. For every Over with a DraftKings line: what tonight's opponent
-       allows in that stat to his position group vs the league average, plus his role boost from teammates out tonight.
-       Needs a matchup at least 3% better than average, a projection at or above the line and a price from -220 to +100.
-       One play per player, at most 2 per game. */
+    /* BEST 5 (Dec 30): the +EV ranking, top 5, one play per player. Same board as the +EV tab (no threes, no Unders
+       with a major teammate out), ranked by expected value at the DraftKings price; prices -220 to +100 only. */
     if(!window.__modelPicks&&!out.length){
-      slate.players.forEach(function(p){
-        if(isOut(p)||!(p.m>=22&&p.g>=5))return;var gi=-1;slate.games.forEach(function(g,i){if(g.home===p.t||g.away===p.t)gi=i});var g=slate.games[gi];if(!g)return;
-        var opp=g.home===p.t?g.away:g.home,set=autoSet(p),outs=Object.keys(set).filter(function(n){var q=findPlayer(n);return q&&((q.pts||0)>=10||(q.m||0)>=24)});
-        ['pts','reb','ast','pra','pr','pa','ra'].forEach(function(st){
-          var u=udFor(p,st);if(!u||!(u.hi>=1.4545&&u.hi<=2.0)||u.line<3.5)return;
-          var dv=dvpFor(p,st,opp);if(!dv||!(dv.avg>0))return;var mp=(dv.v/dv.avg-1)*100;if(mp<3)return;
-          var bo=+boostFor(p,st,set)||0;
-          var ev=evaluate(slateInput(p,st),2000);if(ev.error||!(ev.proj>=u.line))return;
-          var po=ev.best&&ev.best.side==='OVER'?ev.best.pModel:(ev.best?1-ev.best.pModel:null),fo=(1/u.hi)/((1/u.hi)+(1/u.lo));
-          var why=opp+' gives up the '+dv.rk+' most '+STATS[st].name.toLowerCase()+' to '+String(dv.pos).toLowerCase()+' ('+dv.v.toFixed(1)+' a game, +'+mp.toFixed(0)+'% vs league avg)'+(outs.length&&bo>0?'. '+outs.slice(0,3).join(', ')+' out: +'+Math.round(bo)+'% role boost':'')+'. Projects '+ev.proj.toFixed(1)+'.';
-          cand.push({r:{n:p.n,t:p.t,st:st,side:'OVER',line:+u.line,mult:u.hi,p:fo,pModel:po,need:1/u.hi,edge:(fo-1/u.hi)*100,proj:ev.proj,mEff:mp/100,boost:bo,outs:outs,note:why,h:h2hText(p,st)},p:p,g:g,gi:gi,score:Math.min(mp,35)+1.5*Math.max(0,bo)});
-        });
+      (udRows||[]).filter(function(r){return r.ev>0&&r.mult>=1.4545&&r.mult<=2.0}).slice().sort(function(a,b){return b.ev-a.ev}).forEach(function(r){
+        if(out.length>=5||seen[r.n])return;var p=findPlayer(r.n);if(!p||isOut(p))return;
+        var gi=-1;slate.games.forEach(function(g,i){if(g.home===p.t||g.away===p.t)gi=i});var g=slate.games[gi];if(!g)return;
+        var opp=g.home===p.t?g.away:g.home,me=matchupEff(dvpFor(p,r.st,opp),r.st)*(r.side==='OVER'?1:-1);
+        seen[r.n]=1;out.push({r:Object.assign({},r,{p:r.fair,pModel:r.p,edge:r.ev,mEff:me,note:'+'+r.ev.toFixed(1)+'% EV at '+epAm(r.mult)+': model '+Math.round(r.p*100)+'% vs '+Math.round(r.fair*100)+'% fair. Projects '+r.proj.toFixed(1)+'.'}),p:p,g:g,gi:gi});
       });
-      cand.sort(function(a,b){return b.score-a.score});
-      cand.forEach(function(c){if(out.length>=5||seen[c.r.n]||(pg[c.gi]||0)>=2)return;seen[c.r.n]=1;pg[c.gi]=(pg[c.gi]||0)+1;out.push(c)});
     }
   }
   window.__top5=out.map(function(x){var r=x.r,f=function(v,d){return v!=null&&isFinite(v)?+(+v).toFixed(d):null};return {n:r.n,t:r.t,st:r.st,side:r.side,line:r.line,mult:f(r.mult,3),p:f(r.p,4),edge:f(r.edge,2),proj:f(r.proj,2),h:r.h||'',note:r.note||undefined,boost:r.boost!=null?f(r.boost,1):undefined,outs:r.outs&&r.outs.length?r.outs:undefined,m:r.mEff!=null?+r.mEff.toFixed(3):undefined,pm:r.pModel!=null?+r.pModel.toFixed(4):undefined,staff:r.staff||undefined,league:r.league,opp:r.opp,home:r.home,stname:r.stname,time:r.time,tcol:r.tcol,jersey:r.jersey}});
@@ -1916,8 +1905,8 @@ function renderHome(){
   var item=function(x,i){var c=TCOL[x.t]||['6d28d9','ffffff'],j=JERSEY[x.n],r=x.result,
       res=r==='W'?'<em class="W">✓ Hit'+(x.actual!=null?' · '+x.actual:'')+'</em>':r==='L'?'<em class="L">✗ Miss'+(x.actual!=null?' · '+x.actual:'')+'</em>':r==='P'?'<em>Push</em>':r==='V'?'<em>Reboot</em>':x.live?'<em>● Live · '+x.actual+'</em>':'<em>'+epAm(x.mult)+'</em>';
     return '<div class="hm-tp"><span class="hm-rkn">'+(i+1)+'</span><span class="hm-jn" style="background:#'+c[0]+';color:#'+c[1]+';border-color:#'+c[1]+'">'+esc(j!=null&&j!==''?j:x.t)+'</span><span><b>'+esc(x.n)+'</b><small>'+(x.side==='OVER'?'Over ':'Under ')+x.line+' '+esc(STATS[x.st]?STATS[x.st].name:(x.stname||x.st))+' · '+esc(x.t)+'</small></span>'+res+'</div>'};
-  $('hmLive').innerHTML='<div class="hm-ct"><span class="hm-live"><i></i>Tonight\'s Best 5</span><span class="hm-ev">Matchup + injuries</span></div>'+
-    (b5.length?b5.map(item).join('')+'<p class="hm-foot" style="font-family:var(--tx);color:#8f84ad;font-size:12.5px">Picked on what tonight\'s defense allows and who\'s out. Posted before tip, graded live.</p>':'<p class="hm-empty" style="margin-top:14px">Tonight\'s Best 5 posts once lines are up.</p>');
+  $('hmLive').innerHTML='<div class="hm-ct"><span class="hm-live"><i></i>Tonight\'s Best 5</span><span class="hm-ev">Top 5 by +EV</span></div>'+
+    (b5.length?b5.map(item).join('')+'<p class="hm-foot" style="font-family:var(--tx);color:#8f84ad;font-size:12.5px">The 5 best +EV plays on tonight\'s board, one per player. Posted before tip, graded live.</p>':'<p class="hm-empty" style="margin-top:14px">Tonight\'s Best 5 posts once lines are up.</p>');
   var rows=(udRows||[]).filter(function(r){return r.ev>0&&r.st!=='stl'&&r.st!=='blk'&&r.st!=='sb'}).slice().sort(function(a,b){return b.ev-a.ev}),seen={},best=[];
   rows.forEach(function(r){if(!seen[r.n]){seen[r.n]=1;best.push(r)}});
   if(!best.length){$('hmBoard').innerHTML='<p class="hm-empty">Tonight\'s board loads once lines are posted.</p>';return}
