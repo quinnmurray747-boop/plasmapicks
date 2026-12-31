@@ -4010,47 +4010,47 @@
    {
     "n": "CJ McCollum",
     "t": "ATL",
-    "st": "pr",
+    "st": "pra",
     "side": "OVER",
-    "line": 13.5,
+    "line": 16.5,
     "mult": 1.893,
     "p": 0.4949,
-    "edge": 33.21,
-    "proj": 22.08,
-    "h": "23.1 (7)",
-    "note": "+33.2% EV at -112: model 70% vs 49% fair. Projects 22.1.",
-    "m": 0.063,
-    "pm": 0.7037
+    "edge": 33.35,
+    "proj": 26.19,
+    "h": "26.9 (7)",
+    "note": "+33.4% EV at -112: model 70% vs 49% fair. Projects 26.2.",
+    "m": 0.073,
+    "pm": 0.7045
    },
    {
-    "n": "Evan Mobley",
-    "t": "CLE",
-    "st": "ra",
-    "side": "UNDER",
-    "line": 11.5,
-    "mult": 2,
-    "p": 0.4678,
-    "edge": 20.93,
-    "proj": 10.75,
-    "h": "8.6 (3)",
-    "note": "+20.9% EV at +100: model 60% vs 47% fair. Projects 10.8.",
-    "m": -0.013,
-    "pm": 0.6047
-   },
-   {
-    "n": "Davion Mitchell",
+    "n": "Klay Thompson",
     "t": "MIA",
-    "st": "pr",
+    "st": "pts",
     "side": "UNDER",
-    "line": 14.5,
-    "mult": 1.962,
-    "p": 0.4767,
-    "edge": 15.48,
-    "proj": 13.87,
-    "h": "11.9 (4)",
-    "note": "+15.5% EV at -104: model 59% vs 48% fair. Projects 13.9.",
-    "m": 0.029,
-    "pm": 0.5886
+    "line": 12.5,
+    "mult": 1.98,
+    "p": 0.477,
+    "edge": 21.19,
+    "proj": 11.39,
+    "h": "7.4 (7)",
+    "note": "+21.2% EV at -102: model 61% vs 48% fair. Projects 11.4.",
+    "m": 0.013,
+    "pm": 0.6121
+   },
+   {
+    "n": "Shai Gilgeous-Alexander",
+    "t": "OKC",
+    "st": "pts",
+    "side": "OVER",
+    "line": 31.5,
+    "mult": 1.885,
+    "p": 0.5011,
+    "edge": 21.13,
+    "proj": 36.86,
+    "h": "31.2 (4)",
+    "note": "+21.1% EV at -113: model 64% vs 50% fair. Projects 36.9.",
+    "m": 0.147,
+    "pm": 0.6426
    },
    {
     "n": "Giannis Antetokounmpo",
@@ -4058,14 +4058,29 @@
     "st": "pts",
     "side": "UNDER",
     "line": 26.5,
-    "mult": 1.935,
-    "p": 0.4874,
-    "edge": 13.97,
-    "proj": 23.4,
+    "mult": 1.971,
+    "p": 0.4791,
+    "edge": 16.06,
+    "proj": 23.27,
     "h": "21.5 (3)",
-    "note": "+14.0% EV at -107: model 59% vs 49% fair. Projects 23.4.",
-    "m": 0.012,
-    "pm": 0.589
+    "note": "+16.1% EV at -103: model 59% vs 48% fair. Projects 23.3.",
+    "m": 0.013,
+    "pm": 0.5888
+   },
+   {
+    "n": "Davion Mitchell",
+    "t": "MIA",
+    "st": "pa",
+    "side": "UNDER",
+    "line": 20.5,
+    "mult": 1.855,
+    "p": 0.504,
+    "edge": 13.11,
+    "proj": 17.62,
+    "h": "14.1 (4)",
+    "note": "+13.1% EV at -117: model 61% vs 50% fair. Projects 17.6.",
+    "m": 0.031,
+    "pm": 0.6098
    }
   ],
   "locked": true,
@@ -4144,6 +4159,7 @@
      "Kingston Flemings"
     ]
    }
-  ]
+  ],
+  "refresh_8am": "2026-12-31T08:09-06:00"
  }
 }
