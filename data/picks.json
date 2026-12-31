@@ -3737,25 +3737,6 @@
     "pm": 0.5598
    },
    {
-    "n": "Devin Booker",
-    "t": "PHX",
-    "st": "reb",
-    "side": "OVER",
-    "line": 3.5,
-    "mult": 1.971,
-    "p": 0.4755,
-    "edge": -3.18,
-    "proj": 3.74,
-    "h": "3.0 (4)",
-    "note": "PHI gives up the 2nd most rebounds to guards (14.3 a game, +13% vs league avg). Dillon Brooks out: +20% role boost. Projects 3.7.",
-    "boost": 20,
-    "outs": [
-     "Dillon Brooks"
-    ],
-    "m": 0.132,
-    "pm": 0.4817
-   },
-   {
     "n": "Alex Sarr",
     "t": "WAS",
     "st": "ra",
@@ -3795,6 +3776,25 @@
     ],
     "m": 0.197,
     "pm": 0.5331
+   },
+   {
+    "n": "Devin Booker",
+    "t": "PHX",
+    "st": "reb",
+    "side": "OVER",
+    "line": 3.5,
+    "mult": 1.971,
+    "p": 0.4755,
+    "edge": -3.18,
+    "proj": 3.73,
+    "h": "3.0 (4)",
+    "note": "PHI gives up the 2nd most rebounds to guards (14.3 a game, +13% vs league avg). Dillon Brooks out: +20% role boost. Projects 3.7.",
+    "boost": 20,
+    "outs": [
+     "Dillon Brooks"
+    ],
+    "m": 0.132,
+    "pm": 0.4831
    }
   ],
   "locked": true,
@@ -3863,6 +3863,16 @@
      "Devin Booker",
      "Zion Williamson",
      "Brandin Podziemski"
+    ]
+   },
+   {
+    "at": "2026-12-30T19:33-06:00",
+    "from": [
+     "Trae Young",
+     "Matas Buzelis",
+     "Devin Booker",
+     "Alex Sarr",
+     "Paul Reed"
     ]
    }
   ],
