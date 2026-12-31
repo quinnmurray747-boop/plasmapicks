@@ -3802,7 +3802,9 @@
      "Dillon Brooks"
     ],
     "m": 0.132,
-    "pm": 0.4831
+    "pm": 0.4831,
+    "result": "L",
+    "actual": 1
    }
   ],
   "locked": true,
@@ -3999,7 +4001,8 @@
    }
   ],
   "final": true,
-  "final_at": "2026-12-30T16:07-06:00"
+  "final_at": "2026-12-30T16:07-06:00",
+  "graded": true
  },
  "2026-12-31": {
   "label": "Thursday, Dec. 31",
