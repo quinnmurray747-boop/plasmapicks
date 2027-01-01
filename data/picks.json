@@ -4188,6 +4188,86 @@
   "label": "Friday, Jan. 1",
   "picks": [
    {
+    "n": "Paul George",
+    "t": "BOS",
+    "st": "ra",
+    "side": "UNDER",
+    "line": 9.5,
+    "mult": 1.952,
+    "p": 0.4797,
+    "edge": 26.21,
+    "proj": 6.73,
+    "h": "3.5 (2)",
+    "note": "+26.2% EV at -105: model 65% vs 48% fair. Projects 6.7.",
+    "m": 0.067,
+    "pm": 0.6465
+   },
+   {
+    "n": "Payton Pritchard",
+    "t": "BOS",
+    "st": "pra",
+    "side": "UNDER",
+    "line": 26.5,
+    "mult": 1.926,
+    "p": 0.4867,
+    "edge": 22.54,
+    "proj": 22.92,
+    "h": "21.8 (5)",
+    "note": "+22.5% EV at -108: model 64% vs 49% fair. Projects 22.9.",
+    "m": -0.074,
+    "pm": 0.6362
+   },
+   {
+    "n": "Derrick White",
+    "t": "BOS",
+    "st": "pa",
+    "side": "UNDER",
+    "line": 22.5,
+    "mult": 1.943,
+    "p": 0.4809,
+    "edge": 21.53,
+    "proj": 19.72,
+    "h": "20.1 (5)",
+    "note": "+21.5% EV at -106: model 63% vs 48% fair. Projects 19.7.",
+    "m": -0.068,
+    "pm": 0.6255
+   },
+   {
+    "n": "Alperen Şengün",
+    "t": "HOU",
+    "st": "pra",
+    "side": "UNDER",
+    "line": 38.5,
+    "mult": 1.901,
+    "p": 0.4918,
+    "edge": 13.72,
+    "proj": 34.24,
+    "h": "30.7 (8)",
+    "note": "+13.7% EV at -111: model 60% vs 49% fair. Projects 34.2.",
+    "m": 0.024,
+    "pm": 0.5982
+   },
+   {
+    "n": "Fred VanVleet",
+    "t": "HOU",
+    "st": "pts",
+    "side": "UNDER",
+    "line": 10.5,
+    "mult": 1.909,
+    "p": 0.4938,
+    "edge": 9.94,
+    "proj": 9.24,
+    "h": "7.3 (5)",
+    "note": "+9.9% EV at -110: model 58% vs 49% fair. Projects 9.2.",
+    "m": 0.014,
+    "pm": 0.5759
+   }
+  ],
+  "locked": true,
+  "first_tip": "2027-01-01T22:00+00:00",
+  "lock_at": "2027-01-01T05:00:00+00:00",
+  "first_set": [
+   {
     "n": "Tari Eason",
     "t": "HOU",
     "st": "pts",
@@ -4263,8 +4343,6 @@
     "pm": 0.5384
    }
   ],
-  "locked": true,
-  "first_tip": "2027-01-01T22:00+00:00",
-  "lock_at": "2027-01-01T05:00:00+00:00"
+  "midnight": "2027-01-01T00:09-06:00"
  }
 }
