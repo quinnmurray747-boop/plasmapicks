@@ -4183,5 +4183,88 @@
   "final": true,
   "final_at": "2026-12-31T14:28-06:00",
   "graded": true
+ },
+ "2027-01-01": {
+  "label": "Friday, Jan. 1",
+  "picks": [
+   {
+    "n": "Tari Eason",
+    "t": "HOU",
+    "st": "pts",
+    "side": "OVER",
+    "line": 8.5,
+    "mult": 1.926,
+    "p": 0.4895,
+    "edge": 20.19,
+    "proj": 11.79,
+    "h": "14.0 (8)",
+    "note": "+20.2% EV at -108: model 62% vs 49% fair. Projects 11.8.",
+    "m": 0.002,
+    "pm": 0.6241
+   },
+   {
+    "n": "Alperen Şengün",
+    "t": "HOU",
+    "st": "pra",
+    "side": "UNDER",
+    "line": 38.5,
+    "mult": 1.901,
+    "p": 0.4918,
+    "edge": 14.19,
+    "proj": 34.16,
+    "h": "30.7 (8)",
+    "note": "+14.2% EV at -111: model 60% vs 49% fair. Projects 34.2.",
+    "m": 0.024,
+    "pm": 0.6007
+   },
+   {
+    "n": "Fred VanVleet",
+    "t": "HOU",
+    "st": "pts",
+    "side": "UNDER",
+    "line": 10.5,
+    "mult": 1.909,
+    "p": 0.4938,
+    "edge": 9.55,
+    "proj": 9.31,
+    "h": "7.3 (5)",
+    "note": "+9.6% EV at -110: model 57% vs 49% fair. Projects 9.3.",
+    "m": 0.014,
+    "pm": 0.5739
+   },
+   {
+    "n": "Amen Thompson",
+    "t": "HOU",
+    "st": "pr",
+    "side": "UNDER",
+    "line": 23.5,
+    "mult": 1.806,
+    "p": 0.5183,
+    "edge": 8.34,
+    "proj": 20.97,
+    "h": "22.7 (8)",
+    "note": "+8.3% EV at -124: model 60% vs 52% fair. Projects 21.0.",
+    "m": 0.016,
+    "pm": 0.5999
+   },
+   {
+    "n": "Kevin Durant",
+    "t": "HOU",
+    "st": "reb",
+    "side": "UNDER",
+    "line": 4.5,
+    "mult": 1.943,
+    "p": 0.4817,
+    "edge": 4.61,
+    "proj": 4.16,
+    "h": "5.2 (10)",
+    "note": "+4.6% EV at -106: model 54% vs 48% fair. Projects 4.2.",
+    "m": 0.049,
+    "pm": 0.5384
+   }
+  ],
+  "locked": true,
+  "first_tip": "2027-01-01T22:00+00:00",
+  "lock_at": "2027-01-01T05:00:00+00:00"
  }
 }
