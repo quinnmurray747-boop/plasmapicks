@@ -4188,64 +4188,79 @@
   "label": "Friday, Jan. 1",
   "picks": [
    {
-    "n": "Payton Pritchard",
-    "t": "BOS",
-    "st": "pa",
-    "side": "UNDER",
-    "line": 23.5,
-    "mult": 1.935,
-    "p": 0.4837,
-    "edge": 25.79,
-    "proj": 19.98,
-    "h": "19.1 (5)",
-    "note": "+25.8% EV at -107: model 65% vs 48% fair. Projects 20.0.",
-    "m": -0.066,
-    "pm": 0.6501
-   },
-   {
-    "n": "Paul George",
-    "t": "BOS",
-    "st": "pts",
-    "side": "UNDER",
-    "line": 21.5,
-    "mult": 1.971,
-    "p": 0.4782,
-    "edge": 25.45,
-    "proj": 18.37,
-    "h": "18.0 (2)",
-    "note": "+25.5% EV at -103: model 64% vs 48% fair. Projects 18.4.",
-    "m": 0.028,
-    "pm": 0.6365
-   },
-   {
-    "n": "Kevin Huerter",
-    "t": "DET",
-    "st": "pts",
-    "side": "OVER",
-    "line": 9.5,
-    "mult": 1.99,
-    "p": 0.4741,
-    "edge": 24.29,
-    "proj": 11.13,
-    "h": "11.1 (7)",
-    "note": "+24.3% EV at -101: model 62% vs 47% fair. Projects 11.1.",
-    "m": -0.063,
-    "pm": 0.6246
-   },
-   {
     "n": "Tari Eason",
     "t": "HOU",
     "st": "pts",
     "side": "OVER",
     "line": 8.5,
-    "mult": 1.826,
-    "p": 0.5155,
-    "edge": 14.95,
+    "mult": 1.82,
+    "p": 0.5188,
+    "edge": 15.73,
     "proj": 11.72,
     "h": "14.0 (8)",
-    "note": "+15.0% EV at -121: model 63% vs 52% fair. Projects 11.7.",
+    "note": "+15.7% EV at -122: model 64% vs 52% fair. Projects 11.7.",
     "m": 0.005,
-    "pm": 0.6295
+    "pm": 0.6359
+   },
+   {
+    "n": "LeBron James",
+    "t": "PHI",
+    "st": "pts",
+    "side": "OVER",
+    "line": 16.5,
+    "mult": 1.926,
+    "p": 0.4895,
+    "edge": 13.3,
+    "proj": 20.12,
+    "h": "20.2 (2)",
+    "note": "+13.3% EV at -108: model 59% vs 49% fair. Projects 20.1.",
+    "m": 0.078,
+    "pm": 0.5883
+   },
+   {
+    "n": "Trae Young",
+    "t": "WAS",
+    "st": "ra",
+    "side": "OVER",
+    "line": 10.5,
+    "mult": 1.926,
+    "p": 0.4867,
+    "edge": 13.13,
+    "proj": 13.1,
+    "h": "15.0 (2)",
+    "note": "+13.1% EV at -108: model 59% vs 49% fair. Projects 13.1.",
+    "m": 0.009,
+    "pm": 0.5874
+   },
+   {
+    "n": "Lauri Markkanen",
+    "t": "UTA",
+    "st": "pr",
+    "side": "OVER",
+    "line": 26.5,
+    "mult": 1.943,
+    "p": 0.4817,
+    "edge": 12.81,
+    "proj": 30.5,
+    "h": "25.1 (3)",
+    "note": "+12.8% EV at -106: model 58% vs 48% fair. Projects 30.5.",
+    "m": 0.064,
+    "pm": 0.5806
+   },
+   {
+    "n": "Jaylen Brown",
+    "t": "PHI",
+    "st": "pa",
+    "side": "OVER",
+    "line": 24.5,
+    "mult": 1.926,
+    "p": 0.4859,
+    "edge": 12.01,
+    "proj": 26.83,
+    "h": "28.7 (7)",
+    "note": "+12.0% EV at -108: model 58% vs 49% fair. Projects 26.8.",
+    "m": 0.069,
+    "pm": 0.5816
    }
   ],
   "locked": true,
@@ -4351,6 +4366,79 @@
     ]
    }
   ],
-  "refresh_8am": "2027-01-01T08:09-06:00"
+  "refresh_8am": "2027-01-01T08:09-06:00",
+  "overnight": [
+   {
+    "n": "Payton Pritchard",
+    "t": "BOS",
+    "st": "pa",
+    "side": "UNDER",
+    "line": 23.5,
+    "mult": 1.935,
+    "p": 0.4837,
+    "edge": 25.79,
+    "proj": 19.98,
+    "h": "19.1 (5)",
+    "note": "+25.8% EV at -107: model 65% vs 48% fair. Projects 20.0.",
+    "m": -0.066,
+    "pm": 0.6501
+   },
+   {
+    "n": "Paul George",
+    "t": "BOS",
+    "st": "pts",
+    "side": "UNDER",
+    "line": 21.5,
+    "mult": 1.971,
+    "p": 0.4782,
+    "edge": 25.45,
+    "proj": 18.37,
+    "h": "18.0 (2)",
+    "note": "+25.5% EV at -103: model 64% vs 48% fair. Projects 18.4.",
+    "m": 0.028,
+    "pm": 0.6365
+   },
+   {
+    "n": "Kevin Huerter",
+    "t": "DET",
+    "st": "pts",
+    "side": "OVER",
+    "line": 9.5,
+    "mult": 1.99,
+    "p": 0.4741,
+    "edge": 24.29,
+    "proj": 11.13,
+    "h": "11.1 (7)",
+    "note": "+24.3% EV at -101: model 62% vs 47% fair. Projects 11.1.",
+    "m": -0.063,
+    "pm": 0.6246
+   },
+   {
+    "n": "Tari Eason",
+    "t": "HOU",
+    "st": "pts",
+    "side": "OVER",
+    "line": 8.5,
+    "mult": 1.826,
+    "p": 0.5155,
+    "edge": 14.95,
+    "proj": 11.72,
+    "h": "14.0 (8)",
+    "note": "+15.0% EV at -121: model 63% vs 52% fair. Projects 11.7.",
+    "m": 0.005,
+    "pm": 0.6295
+   }
+  ],
+  "final": true,
+  "final_at": "2027-01-01T15:32-06:00",
+  "repicks": [
+   {
+    "at": "2027-01-01T15:32-06:00",
+    "dropped": [
+     "Paul George",
+     "Payton Pritchard"
+    ]
+   }
+  ]
  }
 }
