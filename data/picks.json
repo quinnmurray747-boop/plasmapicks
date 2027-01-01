@@ -4020,7 +4020,9 @@
     "h": "26.9 (7)",
     "note": "+33.4% EV at -112: model 70% vs 49% fair. Projects 26.2.",
     "m": 0.073,
-    "pm": 0.7045
+    "pm": 0.7045,
+    "result": "W",
+    "actual": 18
    }
   ],
   "locked": true,
@@ -4179,6 +4181,7 @@
    }
   ],
   "final": true,
-  "final_at": "2026-12-31T14:28-06:00"
+  "final_at": "2026-12-31T14:28-06:00",
+  "graded": true
  }
 }
