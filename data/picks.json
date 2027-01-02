@@ -4453,6 +4453,86 @@
   "label": "Saturday, Jan. 2",
   "picks": [
    {
+    "n": "Mikel Brown Jr.",
+    "t": "BKN",
+    "st": "pr",
+    "side": "UNDER",
+    "line": 18.5,
+    "mult": 1.935,
+    "p": 0.4837,
+    "edge": 21.03,
+    "proj": 16.43,
+    "h": "N/A",
+    "note": "+21.0% EV at -107: model 63% vs 48% fair. Projects 16.4.",
+    "m": 0.016,
+    "pm": 0.6255
+   },
+   {
+    "n": "Yaxel Lendeborg",
+    "t": "GSW",
+    "st": "pr",
+    "side": "OVER",
+    "line": 22.5,
+    "mult": 1.952,
+    "p": 0.4789,
+    "edge": 19.59,
+    "proj": 27.43,
+    "h": "N/A",
+    "note": "+19.6% EV at -105: model 61% vs 48% fair. Projects 27.4.",
+    "m": 0.027,
+    "pm": 0.6127
+   },
+   {
+    "n": "Caleb Wilson",
+    "t": "CHI",
+    "st": "reb",
+    "side": "OVER",
+    "line": 4.5,
+    "mult": 1.926,
+    "p": 0.4859,
+    "edge": 19.26,
+    "proj": 4.67,
+    "h": "N/A",
+    "note": "+19.3% EV at -108: model 62% vs 49% fair. Projects 4.7.",
+    "m": -0.05,
+    "pm": 0.6192
+   },
+   {
+    "n": "CJ McCollum",
+    "t": "ATL",
+    "st": "ra",
+    "side": "OVER",
+    "line": 5.5,
+    "mult": 1.98,
+    "p": 0.4727,
+    "edge": 18.42,
+    "proj": 7.77,
+    "h": "8.4 (7)",
+    "note": "+18.4% EV at -102: model 60% vs 47% fair. Projects 7.8.",
+    "m": 0.02,
+    "pm": 0.5981
+   },
+   {
+    "n": "Giannis Antetokounmpo",
+    "t": "MIA",
+    "st": "pts",
+    "side": "UNDER",
+    "line": 27.5,
+    "mult": 1.952,
+    "p": 0.4825,
+    "edge": 18.04,
+    "proj": 23.49,
+    "h": "28.0 (1)",
+    "note": "+18.0% EV at -105: model 60% vs 48% fair. Projects 23.5.",
+    "m": 0.081,
+    "pm": 0.6047
+   }
+  ],
+  "locked": true,
+  "first_tip": "2027-01-02T18:00+00:00",
+  "lock_at": "2027-01-02T05:00:00+00:00",
+  "first_set": [
+   {
     "n": "Day'Ron Sharpe",
     "t": "BKN",
     "st": "reb",
@@ -4528,8 +4608,6 @@
     "pm": 0.592
    }
   ],
-  "locked": true,
-  "first_tip": "2027-01-02T18:00+00:00",
-  "lock_at": "2027-01-02T05:00:00+00:00"
+  "midnight": "2027-01-02T00:09-06:00"
  }
 }
