@@ -4456,79 +4456,80 @@
   "label": "Saturday, Jan. 2",
   "picks": [
    {
-    "n": "Mikel Brown Jr.",
-    "t": "BKN",
+    "n": "CJ McCollum",
+    "t": "ATL",
+    "st": "pa",
+    "side": "OVER",
+    "line": 15.5,
+    "mult": 1.909,
+    "p": 0.4908,
+    "edge": 22.49,
+    "proj": 20.94,
+    "h": "21.4 (7)",
+    "note": "+22.5% EV at -110: model 64% vs 49% fair. Projects 20.9.",
+    "m": -0.01,
+    "pm": 0.6417
+   },
+   {
+    "n": "OG Anunoby",
+    "t": "NYK",
     "st": "pr",
-    "side": "UNDER",
-    "line": 18.5,
+    "side": "OVER",
+    "line": 21.5,
     "mult": 1.935,
     "p": 0.4837,
-    "edge": 21.03,
-    "proj": 16.43,
-    "h": "N/A",
-    "note": "+21.0% EV at -107: model 63% vs 48% fair. Projects 16.4.",
-    "m": 0.016,
-    "pm": 0.6255
+    "edge": 19.88,
+    "proj": 24.89,
+    "h": "34.8 (4)",
+    "note": "+19.9% EV at -107: model 62% vs 48% fair. Projects 24.9.",
+    "m": 0.083,
+    "pm": 0.6195
+   },
+   {
+    "n": "Dejounte Murray",
+    "t": "PHX",
+    "st": "pts",
+    "side": "OVER",
+    "line": 12.5,
+    "mult": 1.935,
+    "p": 0.4865,
+    "edge": 19.82,
+    "proj": 14.29,
+    "h": "17.5 (1)",
+    "note": "+19.8% EV at -107: model 62% vs 49% fair. Projects 14.3.",
+    "m": 0.034,
+    "pm": 0.6192
+   },
+   {
+    "n": "Ja Morant",
+    "t": "POR",
+    "st": "pts",
+    "side": "OVER",
+    "line": 14.5,
+    "mult": 1.926,
+    "p": 0.4895,
+    "edge": 19.52,
+    "proj": 18.74,
+    "h": "29.0 (2)",
+    "note": "+19.5% EV at -108: model 62% vs 49% fair. Projects 18.7.",
+    "m": -0.124,
+    "pm": 0.6206
    },
    {
     "n": "Yaxel Lendeborg",
     "t": "GSW",
-    "st": "pr",
-    "side": "OVER",
-    "line": 22.5,
-    "mult": 1.952,
-    "p": 0.4789,
-    "edge": 19.59,
-    "proj": 27.43,
-    "h": "N/A",
-    "note": "+19.6% EV at -105: model 61% vs 48% fair. Projects 27.4.",
-    "m": 0.027,
-    "pm": 0.6127
-   },
-   {
-    "n": "Caleb Wilson",
-    "t": "CHI",
-    "st": "reb",
-    "side": "OVER",
-    "line": 4.5,
-    "mult": 1.926,
-    "p": 0.4859,
-    "edge": 19.26,
-    "proj": 4.67,
-    "h": "N/A",
-    "note": "+19.3% EV at -108: model 62% vs 49% fair. Projects 4.7.",
-    "m": -0.05,
-    "pm": 0.6192
-   },
-   {
-    "n": "CJ McCollum",
-    "t": "ATL",
-    "st": "ra",
-    "side": "OVER",
-    "line": 5.5,
-    "mult": 1.98,
-    "p": 0.4727,
-    "edge": 18.42,
-    "proj": 7.77,
-    "h": "8.4 (7)",
-    "note": "+18.4% EV at -102: model 60% vs 47% fair. Projects 7.8.",
-    "m": 0.02,
-    "pm": 0.5981
-   },
-   {
-    "n": "Giannis Antetokounmpo",
-    "t": "MIA",
     "st": "pts",
-    "side": "UNDER",
-    "line": 27.5,
-    "mult": 1.952,
-    "p": 0.4825,
-    "edge": 18.04,
-    "proj": 23.49,
-    "h": "28.0 (1)",
-    "note": "+18.0% EV at -105: model 60% vs 48% fair. Projects 23.5.",
-    "m": 0.081,
-    "pm": 0.6047
+    "side": "OVER",
+    "line": 15.5,
+    "mult": 1.901,
+    "p": 0.4959,
+    "edge": 23.41,
+    "proj": 20.82,
+    "h": "N/A",
+    "note": "+23.4% EV at -111: model 65% vs 50% fair. Projects 20.8.",
+    "m": 0.056,
+    "pm": 0.6492,
+    "repick": "Replaced after injury news"
    }
   ],
   "locked": true,
@@ -4611,6 +4612,26 @@
     "pm": 0.592
    }
   ],
-  "midnight": "2027-01-02T00:09-06:00"
+  "midnight": "2027-01-02T00:09-06:00",
+  "rebuilds": [
+   {
+    "at": "2027-01-02T05:10-06:00",
+    "from": [
+     "Mikel Brown Jr.",
+     "Yaxel Lendeborg",
+     "Caleb Wilson",
+     "CJ McCollum",
+     "Giannis Antetokounmpo"
+    ]
+   }
+  ],
+  "repicks": [
+   {
+    "at": "2027-01-02T05:10-06:00",
+    "dropped": [
+     "Yaxel Lendeborg"
+    ]
+   }
+  ]
  }
 }
