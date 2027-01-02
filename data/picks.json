@@ -4230,7 +4230,9 @@
     "h": "15.0 (2)",
     "note": "+13.1% EV at -108: model 59% vs 49% fair. Projects 13.1.",
     "m": 0.009,
-    "pm": 0.5874
+    "pm": 0.5874,
+    "result": "W",
+    "actual": 11
    },
    {
     "n": "Lauri Markkanen",
