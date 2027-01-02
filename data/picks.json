@@ -4200,7 +4200,9 @@
     "h": "14.0 (8)",
     "note": "+15.7% EV at -122: model 64% vs 52% fair. Projects 11.7.",
     "m": 0.005,
-    "pm": 0.6359
+    "pm": 0.6359,
+    "result": "W",
+    "actual": 15
    },
    {
     "n": "LeBron James",
@@ -4215,7 +4217,9 @@
     "h": "20.2 (2)",
     "note": "+13.3% EV at -108: model 59% vs 49% fair. Projects 20.1.",
     "m": 0.078,
-    "pm": 0.5883
+    "pm": 0.5883,
+    "result": "W",
+    "actual": 17
    },
    {
     "n": "Trae Young",
@@ -4262,7 +4266,9 @@
     "h": "28.7 (7)",
     "note": "+12.0% EV at -108: model 58% vs 49% fair. Projects 26.8.",
     "m": 0.069,
-    "pm": 0.5816
+    "pm": 0.5816,
+    "result": "W",
+    "actual": 33
    }
   ],
   "locked": true,
