@@ -4448,5 +4448,88 @@
     ]
    }
   ]
+ },
+ "2027-01-02": {
+  "label": "Saturday, Jan. 2",
+  "picks": [
+   {
+    "n": "Day'Ron Sharpe",
+    "t": "BKN",
+    "st": "reb",
+    "side": "UNDER",
+    "line": 7.5,
+    "mult": 1.98,
+    "p": 0.4727,
+    "edge": 24.33,
+    "proj": 7.11,
+    "h": "5.0 (2)",
+    "note": "+24.3% EV at -102: model 63% vs 47% fair. Projects 7.1.",
+    "m": 0.009,
+    "pm": 0.6279
+   },
+   {
+    "n": "Mikel Brown Jr.",
+    "t": "BKN",
+    "st": "pr",
+    "side": "UNDER",
+    "line": 18.5,
+    "mult": 1.935,
+    "p": 0.4837,
+    "edge": 21.45,
+    "proj": 16.43,
+    "h": "N/A",
+    "note": "+21.5% EV at -107: model 63% vs 48% fair. Projects 16.4.",
+    "m": 0.016,
+    "pm": 0.6277
+   },
+   {
+    "n": "OG Anunoby",
+    "t": "NYK",
+    "st": "pr",
+    "side": "OVER",
+    "line": 21.5,
+    "mult": 1.935,
+    "p": 0.4837,
+    "edge": 19.89,
+    "proj": 25.13,
+    "h": "34.8 (4)",
+    "note": "+19.9% EV at -107: model 62% vs 48% fair. Projects 25.1.",
+    "m": 0.083,
+    "pm": 0.6196
+   },
+   {
+    "n": "Peyton Watson",
+    "t": "CLE",
+    "st": "pa",
+    "side": "UNDER",
+    "line": 12.5,
+    "mult": 1.862,
+    "p": 0.5031,
+    "edge": 15.41,
+    "proj": 11.44,
+    "h": "10.7 (3)",
+    "note": "+15.4% EV at -116: model 62% vs 50% fair. Projects 11.4.",
+    "m": 0.014,
+    "pm": 0.6198
+   },
+   {
+    "n": "Donovan Mitchell",
+    "t": "CLE",
+    "st": "pr",
+    "side": "UNDER",
+    "line": 29.5,
+    "mult": 1.901,
+    "p": 0.4918,
+    "edge": 12.53,
+    "proj": 26.36,
+    "h": "24.5 (8)",
+    "note": "+12.5% EV at -111: model 59% vs 49% fair. Projects 26.4.",
+    "m": 0.02,
+    "pm": 0.592
+   }
+  ],
+  "locked": true,
+  "first_tip": "2027-01-02T18:00+00:00",
+  "lock_at": "2027-01-02T05:00:00+00:00"
  }
 }
